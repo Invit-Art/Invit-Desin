@@ -7,6 +7,7 @@ import reportWebVitals from './reportWebVitals';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Invitacion2 from './Invitacion2';
 import Invitacion3 from './Invitacion3';
+import InvBoda from './InvBoda';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -14,10 +15,7 @@ root.render(
 <BrowserRouter> 
   <Routes> 
     {/* Para ti: Generar invitaciones */} 
-    <Route path="/" element={<App />} /> 
-    
-    {/* Para invitados: Ver la invitación con nombre */} 
-    <Route path="/:cliente/invitaciones" element={<Invitacion3 />} /> 
+    <Route path="/" element={<InvBoda />} /> 
   </Routes> 
 </BrowserRouter>
 );

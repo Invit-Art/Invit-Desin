@@ -44,6 +44,8 @@ import regalo from "./media/invitacion1/regalo.png";
 import tarjetas from "./media/invitacion1/tarjetas.png";
 import Salon11 from "./media/invitacion1/Salon11.jpg";
 import Salon22 from "./media/invitacion1/Salon22.jpg";
+import SelloCera from "./media/invitacion1/SelloCera.png";
+import blancodorado2 from "./media/invitacion1/blancodorado2.jpg";
 
 const imagenes = {
     portada,
@@ -92,7 +94,9 @@ const imagenes = {
     regalo,
     tarjetas,
     Salon11,
-    Salon22
+    Salon22, 
+    SelloCera,
+    blancodorado2
 };
 
 export default imagenes;
