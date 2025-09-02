@@ -15,7 +15,7 @@ root.render(
 <BrowserRouter> 
   <Routes> 
     {/* Para ti: Generar invitaciones */} 
-    <Route path="/" element={<InvBoda />} /> 
+    <Route path="/" element={<Invitacion3 />} /> 
   </Routes> 
 </BrowserRouter>
 );

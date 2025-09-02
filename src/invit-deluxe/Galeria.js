@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import imagenes from "../assets/imagenes";
-import "../prueba.css";
+import "../Galery.css";
+import AnimacionScroll from "./AnimacionScroll";
 
 const GaleriaSimple = () => {
   const imageKeys = [
@@ -53,18 +54,18 @@ const GaleriaSimple = () => {
 
   return (
     <>
-      <div className="galeria-container">
+      <AnimacionScroll className="galeria-container show-p-x">
         {imageKeys.map((key, index) => (
-          <div key={index} className="galeria-item">
+          <AnimacionScroll key={index} className="galeria-item show-p-x">
             <img
               src={imagenes[key]}
               alt={`Imagen ${index + 1}`}
               onClick={() => abrirModal(index)}
               className="galeria-thumb"
             />
-          </div>
+          </AnimacionScroll>
         ))}
-      </div>
+      </AnimacionScroll>
 
       {modalOpen && (
         <div className="modal-overlay" onClick={cerrarModal}>

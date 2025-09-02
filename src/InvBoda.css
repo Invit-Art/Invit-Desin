@@ -19,8 +19,9 @@
     --separacion:7%;
     --color-principal: #fcf9f6;
     --color-sobre: #fff;
-    --text-sello-shadow1: #823d3f9a;
-    --text-sello-shadow2: #7e141691;
+    --color-sobre-borde: #ba8100; 
+    --text-sello-shadow1: #82773d9a;
+    --text-sello-shadow2: #82773d9a;
     --padding-bottom: 10%;
 
     /* POSICIONES */
@@ -117,7 +118,7 @@
 /* MARK: Animacion */
 
 .InvBoda{
-    background-color: #fec9cf;
+    background-color: #fcf9f6;
 }
 
 /* Right to Left */
@@ -208,7 +209,7 @@
     position: absolute;
     top: 0;
     z-index: 1;
-    border-bottom: #b87c7c  solid 2px;
+    border-bottom: var(--color-sobre-borde)  solid 2px;
     transform: translateY(0%);
     transition: transform 3s ease-in-out;
 }
@@ -220,7 +221,7 @@
     position: absolute;
     bottom: 0;
     z-index: 1;
-    border-top: #b87c7c  solid 2px;
+    border-top: var(--color-sobre-borde)   solid 2px;
     transform: translateY(0%);
     transition: transform 3s ease-in-out;
 }
@@ -454,6 +455,27 @@ h3.eventoBD{
     padding-bottom: var(--espacio-abajo);
 }
 
+.fondoElegante {
+  background-image: url("./assets/media/invitacion1/blancodorado2.jpg"); /* o usa import si está en src */
+  background-repeat: repeat-y;         /* 🔁 Repite solo en vertical */
+  background-size: contain; /* cambia de 'cover' a 'contain' si es muy grande */
+  background-position: top center;     /* 📍 Empieza desde arriba y centrado */
+  background-attachment: scroll;       /* 🧭 Se mueve con el contenido */
+  z-index: 0; /* asegúrate que no esté encima */
+}
+
+.fondoElegante::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2); /* blanco semitransparente */
+  pointer-events: none; /* permite clics en el contenido debajo */
+  z-index: 0;
+}
+
 .invertirBD{
     filter: var(--invertir-img) !important;
 }
@@ -534,14 +556,14 @@ h3.eventoBD{
     top: 51%;
 }
 
-.FechaBD {
+.DateMD{
     display: flex;
     justify-content: flex-start;
-    background-color: #000;
-    width: 70%;
+    position: relative;
+    left: 46%;
+    transform: translateX(-50%);
+    width: 100%;
     border-radius: 50%;
-    margin-top: -13%;
-    margin-bottom:5%;
 }
 
 
@@ -1128,7 +1150,25 @@ h2.ith2BD{
     font-weight: 800;
     font-style: normal;
     white-space: nowrap;
-    font-size: 8.5dvw;
+    font-size: 10dvw;
+    color: var(--nombre-color);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    z-index: 1;
+}
+
+h1.ith1BD{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: var(--nombre-fuente);
+    letter-spacing: 1px;
+    font-weight: 800;
+    font-style: normal;
+    white-space: nowrap;
+    font-size: 12dvw;
     color: var(--nombre-color);
     text-align: center;
     margin-top: 20px;

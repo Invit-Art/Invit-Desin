@@ -11,6 +11,8 @@ import AnimacionScroll from "./invit-deluxe/AnimacionScroll";
 import FotoSection from "./FotoSection";
 import Confirmacion from "./invit-deluxe/Confirmacion";
 import AudioController from "./invit-deluxe/AudioController";
+import FechaDelux from "./componentes/FechaDelux";
+import GoodWhises from "./componentes/GoodWhises";
 
 const Separador = () => (
     <div className="icono-inv" data-icono="ornamento2"
@@ -58,6 +60,13 @@ const cuenta = "651651618681"; // Número de cuenta
 const copiarCuenta = () => {
   navigator.clipboard.writeText(cuenta)
     .then(() => alert("Número de cuenta copiado 📋"))
+    .catch((err) => console.error("Error al copiar: ", err));
+};
+
+const ClabeInter = " xxxxxxxxxxxxxxxxxx"; // Número de cuenta
+const copiarClabeInter = () => {
+  navigator.clipboard.writeText(ClabeInter)
+    .then(() => alert("Número de CLABE Interbancaria copiada 📋"))
     .catch((err) => console.error("Error al copiar: ", err));
 };
 
@@ -181,6 +190,7 @@ function Invitacion3({ totalInvitadosInvitacion }) {
               }}
             />
             <h5 className="click">¡Haz Click aqui!</h5>
+            <img className="sello" src={imagenes.SelloCera} alt="Sello de cera" />
 
           </button>
 
@@ -198,7 +208,7 @@ function Invitacion3({ totalInvitadosInvitacion }) {
         
       }}
     >
-      {<div className="contenido" translate="no">
+      {<div className="contenido fondoEleganteXV" style={{ backgroundImage: `url(${imagenes.FondRose})` }} translate="no">
           {/* MARK: Decoraciones */}
           <div className="extremos">
             <div className="top">
@@ -222,12 +232,19 @@ function Invitacion3({ totalInvitadosInvitacion }) {
             <img className="aro-foto" src={imagenes.AroFlor} alt="Aro decorativo" />
           </div>
 
-          <div className="Contend">
-            <img className="Fecha" src={imagenes.fecha2} alt="fecha" />
+          <div className="Date">
+            <FechaDelux
+              colorMes="#000"
+              colorNumero="#000"
+              colorExtra="#000"
+              colorDia="#000"
+              colorLineas="#000"
+              fondo="transparent"
+            />
           </div>
 
-          <h1 className="reloj">¡Cuenta regresiva para el evento!</h1>
-          <Countdown day={0} month={"diciembre"} year={0} time={"0"} />
+          <h1 className="reloj">¡Solo Falta!</h1>
+          <Countdown day={28} month={"diciembre"} year={2025} time={"12:00pm"} />
           <Separador3 />
 
           {/* MARK: Frases */}
@@ -238,9 +255,10 @@ function Invitacion3({ totalInvitadosInvitacion }) {
             y en compañía de mis familiares."
           </AnimacionScroll>
 
-          <Separador3 />
 
           {/* MARK: Ubicaciones */}
+          <h2 className="ith2">Ceremonia Religiosa</h2>
+          <Separador3/>
           <AnimacionScroll className="iglesia show-p-x">
           <Ubicacion
             titulo="Rectoría Nuestra Señora Del Refugio"
@@ -251,6 +269,8 @@ function Invitacion3({ totalInvitadosInvitacion }) {
           />
           </AnimacionScroll>
 
+          <h2 className="ith2">Recepción </h2>
+          <Separador3/>
           <AnimacionScroll className="recepcion show-n-x">
           <Ubicacion
             titulo="Jardín El Paraíso"
@@ -265,16 +285,32 @@ function Invitacion3({ totalInvitadosInvitacion }) {
 
           {/* MARK: Familia*/}
           <div className="familia">
-            <AnimacionScroll className="Padres show-n-x">
+            <AnimacionScroll className="Padres show-p-y">
               <h1 className="frase2">Con la bendicion de Dios<br/>&<br/>en compañia de:</h1>
+              
+              <AnimacionScroll className="show-n-x">
               <h1 className="nombre">Mis Padres</h1>
+              </AnimacionScroll>
+
               <Separador3 />
-              <p className="parent texto">Angel Ortega Paredez<br />&<br />Jazmin Vazquez</p>
+
+              <AnimacionScroll className="show-p-x">
+              <p className="parent texto">Angel Ortega Paredez<br />&<br />Jazmin Vazquez Martinez</p>
+              </AnimacionScroll>
+
             </AnimacionScroll>
-            <AnimacionScroll className="Padrinos show-p-x">
+
+            <AnimacionScroll className="Padrinos show-p-y">
+              <AnimacionScroll className="show-n-x">
               <h1 className="nombre">Mis Padrinos</h1>
+              </AnimacionScroll>
+
               <Separador3 />
-              <p className="parent texto">Jose Miguel Monroy<br />&<br />Aracely Ortega Paredez</p>
+
+              <AnimacionScroll className="show-p-x">
+              <p className="parent texto">Jose Miguel Monroy Herrera<br />&<br />Aracely Ortega Paredez</p>
+              </AnimacionScroll>
+
             </AnimacionScroll>
           </div>
 
@@ -283,9 +319,11 @@ function Invitacion3({ totalInvitadosInvitacion }) {
             <img className="decoracion imagen-v" src={imagenes.img12} alt="Decoración" />
           </div>
 
-          {/* MARK: Separador*/}
+          {/* MARK: Album*/}
+          <AnimacionScroll className="show-p-y">
+          <h2 className="Album ith2">Album de Fotos</h2>
+          </AnimacionScroll>
           <Separador3 />
-
           <Galeria />
           <Separador3 />
 
@@ -308,61 +346,82 @@ function Invitacion3({ totalInvitadosInvitacion }) {
           <AnimacionScroll className="MesaRegalos show-n-y">
             <h2 className="ith2 textstyle">Mesa de Regalos</h2>
             <Separador3/>
-            <p>Gracias por ser parte de este momento único. Si deseas regalarme algo
+            <p className="shadowtext">Gracias por ser parte de este momento único. Si deseas regalarme algo
               pero no tienes algo en mente aquí te dejamos algunas opciones disponibles:
             </p>
             <div className="Opciones">
-              <div className="Efectivo">
+              <AnimacionScroll className="Efectivo show-n-x">
                 <img src={imagenes.Efectivo}></img>
-                <p>Efectivo</p>
-              </div>
-              <div className="Regalo">
+                <p className="shadowtext">Efectivo</p>
+              </AnimacionScroll>
+              <AnimacionScroll className="Regalo show-p-x">
                 <img src={imagenes.regalo}></img>
-                <p>Regalo</p>
-              </div>
+                <p className="shadowtext">Regalo</p>
+              </AnimacionScroll>
             </div>
-            <p className="Nota">Si deseas regalar efectivo, en el evento habrá una pequeña cajita con sobres
+            <AnimacionScroll className="show-p-x">
+            <p className="Nota shadowtext">Si deseas regalar efectivo, en el evento habrá una pequeña cajita con sobres
               donde podrás dejar un gesto especial.
             </p>
+            </AnimacionScroll>
 
-            {/* <div className="banco">
-              <h2 className="ith2 textstyle">Mesa de Regalos</h2>
-              <Separador3/>
-              <p>No es necesario estar cerca para hacer sentir el amor y cariño.
+          
+            {/* <AnimacionScroll className="show-p-y">
+            <h2 className="ith2 textstyle">Datos Bancarios</h2>
+            </AnimacionScroll>
+            <Separador3/>
+            <p className="shadowtext">No es necesario estar cerca para hacer sentir el amor y cariño.
                 Si lo prefieres, puedes hacer una transferencia bancaria como regalo 
                 a la siguiente cuenta:
-              </p>
-              <h1 className="textstyle">Datos Bancarios</h1>
-              <div className="tarjetas" data-icono="tarjetas"
-                style={{
-                  marginTop: "5%",
-                  marginBottom: "5%",
-                  width: "85%",
-                  maskImage: `url(${imagenes.tarjetas})`,
-                  WebkitMaskImage: `url(${imagenes.tarjetas})` // ✅ Para compatibilidad en Chrome/Safari
-                }}
-              ></div>              
-              <h2 className="textstyle">Cuenta BBVA:</h2>
-              <h2 className="copy textstyle">{cuenta}</h2>
-              <button className="boton-copiar" onClick={copiarCuenta}>Copiar</button>
-              <h2 className="textstyle">Beneficiaria:</h2>
-              <h1 className="textstyle">Briseyda Ortega Vazquez</h1>
+            </p>
+            <div className="tarjetas" data-icono="tarjetas"
+            style={{
+                marginTop: "5%",
+                marginBottom: "5%",
+                width: "85%",
+                maskImage: `url(${imagenes.tarjetas})`,
+                WebkitMaskImage: `url(${imagenes.tarjetas})` // ✅ Para compatibilidad en Chrome/Safari
+            }}
+            ></div>
+            <div className="cash-card">
+                <h2 className="cash-title">Datos Bancarios</h2>
+                <div className="cash-details">
+                    <p><span className="label">Número de Cuenta:</span>{cuenta}</p>
+                    <button className="boton-copiar" onClick={copiarCuenta}>Copiar</button>
+                    <p><span className="label">CLABE Interbancaria:</span>{ClabeInter}</p>
+                    <button className="boton-copiar" onClick={copiarClabeInter}>Copiar</button>
+                    <p><span className="label">Banco:</span> Nombre del Banco</p>
+                    <p><span className="label">Titular:</span> [Nombre del Titular]</p>
+                </div>
             </div> */}
           </AnimacionScroll>
+
+          {/* MARK: GoodWhises */}
+          <AnimacionScroll className="show-p-y">
+          <h1 className="ith1">GoodWhises</h1>
+          </AnimacionScroll>
           <Separador3/>
+          <GoodWhises
+            colorFondo="#fff"
+            colorTexto="#a74c4cff"
+            colorBoton="#ff829f"
+            colorBotonTexto="#ffffff"
+            />
+
           {/* MARK: Confirmacion */}
-          <AnimacionScroll className="frase show-p-y">
+          <AnimacionScroll className="show-p-y">
           <h2 className="ith2">Confirme su Asistencia</h2>
           </AnimacionScroll>
+          <Separador3/>
           <div className="extra">
             <h1 className="informacion" >Favor de confirmar su asistencia antes del 10 de Diciembre</h1>
           </div>
           
           <Confirmacion
             buttonText11="Confirmar asistencia"
-            buttonLink11="https://api.whatsapp.com/send?phone=+5619060019&text=Asistire"
+            buttonLink11="https://api.whatsapp.com/send?phone=+5619060019&text=Con gusto estaré presente para compartir este momento tan especial."
             buttonText22="No puedo asistir"
-            buttonLink22="https://api.whatsapp.com/send?phone=+5619060019&text=No%20Asistir%C3%A9%20"
+            buttonLink22="https://api.whatsapp.com/send?phone=+5619060019&text=Gracias por la invitación. Me encantaría estar presente, pero esta vez no será posible."
             
           />
           {/* <Separador3/> */}

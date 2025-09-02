@@ -11,6 +11,8 @@
     import FotoSection from "./FotoSection";
     import Confirmacion from "./invit-deluxe/Confirmacion";
     import AudioController from "./invit-deluxe/AudioController";
+    import FechaDelux from "./componentes/FechaDelux";
+    import GoodWhises from "./componentes/GoodWhises";
     
     const Separador = () => (
         <div className="icono-inv" data-icono="ornamento2"
@@ -159,8 +161,7 @@
     
       obtenerNombre();
     }, [idInvitacion, cliente]);
-      
-    
+
       return (
       <>
         <div className="InvBoda">
@@ -205,7 +206,7 @@
             
           }}
         >
-          {<div className="contenidoBD" translate="no">
+          {<div className="contenidoBD fondoElegante" style={{ backgroundImage: `url(${imagenes.blancodorado2})` }} translate="no">
               {/* MARK: Decoraciones */}
               <div className="extremosBD">
                 <div className="topBD">
@@ -229,8 +230,15 @@
                 <img className="aro-fotoBD" src={imagenes.AroFlor} alt="Aro decorativo" />
               </div>
     
-              <div className="ContendBD">
-                <img className="FechaBD" src={imagenes.fecha2} alt="fecha" />
+              <div className="DateMD">
+                <FechaDelux
+                  colorMes="#ba8100"
+                  colorNumero="#000"
+                  colorExtra="#000"
+                  colorDia="#ba8100"
+                  colorLineas="#000"
+                  fondo="#fdfdfd07"
+                />
               </div>
     
               <h1 className="relojBD">¡Solo Faltan!</h1>
@@ -240,9 +248,12 @@
               {/* MARK: Frases */}
               <AnimacionScroll className="fraseBD show-p-y">
                 <h1 className="invitBD">Estan invitado a<br/> nuestra Boda</h1>
-                "Hoy quiero invitarte a un día lleno de alegría, música y celebración.
-                Mis XV años son un momento que atesoraré para siempre, y quiero vivirlo contigo
-                y en compañía de mis familiares."
+                "Hoy quiero invitarte a un día que marcará nuestras vidas para siempre. 
+                Una celebración de amor, unión y esperanza, rodeados de quienes más queremos. 
+                Nuestra boda no es solo un evento, es el inicio de una historia compartida, y no sería 
+                completa sin tu presencia, tu alegría y tu cariño.
+                Acompáñanos en este momento único, donde cada mirada, cada abrazo y cada sonrisa 
+                serán parte de un recuerdo que guardaremos por siempre en el corazón."
               </AnimacionScroll>
     
               <Separador3Bd />
@@ -372,7 +383,17 @@
                     </div>
                 </div>
               </AnimacionScroll>
+
+              {/* MARL: GoodWhises */}
+              <h1 className="ith1BD">GoodWhises</h1>
               <Separador3Bd/>
+              <GoodWhises
+                colorFondo="#fff"
+                colorTexto="#ba8100"
+                colorBoton="#ba8100"
+                colorBotonTexto="#ffffff"
+              />
+
 
               {/* MARK: Confirmacion */}
               <AnimacionScroll className="fraseBD show-p-y">

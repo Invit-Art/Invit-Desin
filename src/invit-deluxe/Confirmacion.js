@@ -4,7 +4,7 @@ import AnimacionScroll from "./AnimacionScroll";
 const Confirmacion = ({buttonText11, buttonLink11, buttonText22, buttonLink22, buttonText33, buttonLink33, buttonText44, buttonLink44, invitacion }) => {
   return (
     <section className="Confirmar">
-      <div className="styleBD contenedor-confirmacion">        
+      <div className="style contenedor-confirmacion">        
         {invitacion && (
           <div className="contasis">
             <div id="nombreInvitacion">
@@ -25,10 +25,10 @@ const Confirmacion = ({buttonText11, buttonLink11, buttonText22, buttonLink22, b
           </div>
         )}
 
-        <div className="contenedor-botonesBD">
+        <div className="contenedor-botones">
           <AnimacionScroll className="show-n-x">
           {buttonText11 && buttonLink11 && (
-            <button className="Confirmar1BD " onClick={() => window.open(buttonLink11, "_blank")}>
+            <button className="Confirmar1 " onClick={() => window.open(buttonLink11, "_blank")}>
               {buttonText11}
             </button>
           )}
@@ -36,7 +36,7 @@ const Confirmacion = ({buttonText11, buttonLink11, buttonText22, buttonLink22, b
 
           <AnimacionScroll className="show-p-x">
           {buttonText22 && buttonLink22 && (
-            <button className="No-asistir1BD" onClick={() => window.open(buttonLink22, "_blank")}>
+            <button className="No-asistir1" onClick={() => window.open(buttonLink22, "_blank")}>
               {buttonText22}
             </button>
           )}

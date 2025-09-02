@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.fa8eb317.css",
-    "main.js": "/static/js/main.c39696f0.js",
+    "main.css": "/static/css/main.70b0c29d.css",
+    "main.js": "/static/js/main.f3f78a7f.js",
     "static/js/453.5230bce3.chunk.js": "/static/js/453.5230bce3.chunk.js",
     "static/media/confirmar.png": "/static/media/confirmar.bf7b418d4ebe2ace118c.png",
     "static/media/NetFond.png": "/static/media/NetFond.d759a87e2442f404823c.png",
@@ -14,14 +14,18 @@
     "static/media/mensaje.png": "/static/media/mensaje.8215e2ed062e8c168fca.png",
     "static/media/recepcion.png": "/static/media/recepcion.5779cf510699b6e28b1b.png",
     "static/media/Flor2.png": "/static/media/Flor2.cfc8d639fb403a1e8dc4.png",
+    "static/media/SelloCera.png": "/static/media/SelloCera.f15455225a002d073980.png",
     "static/media/AroFlor.png": "/static/media/AroFlor.dbb7f9db2aa4b2546ec9.png",
     "static/media/Flor1.png": "/static/media/Flor1.a3e25125384bd4150c21.png",
+    "static/media/Salon22.jpg": "/static/media/Salon22.ff8bd90c6917f8d9c6d6.jpg",
     "static/media/img32.jpg": "/static/media/img32.30b4e47fbac50e6f0e4c.jpg",
+    "static/media/Salon11.jpg": "/static/media/Salon11.62e5a6308ab24cfa814a.jpg",
     "static/media/aroefecto.gif": "/static/media/aroefecto.6a9292d05d2836373e0d.gif",
     "static/media/img51.jpg": "/static/media/img51.291a00046b30546fdf9d.jpg",
     "static/media/img12.jpeg": "/static/media/img12.f67c64335d56d5548a03.jpeg",
     "static/media/iglesia.jpg": "/static/media/iglesia.34c2d6e13159cf95031f.jpg",
     "static/media/xv1.jpeg": "/static/media/xv1.13694bb06771fa988122.jpeg",
+    "static/media/Efectivo.png": "/static/media/Efectivo.aaeaf1fdf0c6cca9c261.png",
     "static/media/img11.jpeg": "/static/media/img11.4900ee2ea331f1308484.jpeg",
     "static/media/img22.jpg": "/static/media/img22.7d0aaf07dc12eebb0ad4.jpg",
     "static/media/salon.jpg": "/static/media/salon.8806cd870fb717f30ae3.jpg",
@@ -33,6 +37,7 @@
     "static/media/tarjetas.png": "/static/media/tarjetas.a455c05d1a71d8799c43.png",
     "static/media/iglesia2.png": "/static/media/iglesia2.bb803d6c7a730cdf8fa4.png",
     "static/media/ornamento3.png": "/static/media/ornamento3.b5a5e71ef6751152862c.png",
+    "static/media/blancodorado2.jpg": "/static/media/blancodorado2.45503a34f0802ea4ba6e.jpg",
     "static/media/fin.png": "/static/media/fin.daa3c0a58a05218e534a.png",
     "static/media/comida.png": "/static/media/comida.505cc0685dd43ab6f5fd.png",
     "static/media/ornamento2.png": "/static/media/ornamento2.fbdd32e63513ab92a3f5.png",
@@ -46,12 +51,12 @@
     "static/media/img21.jpeg": "/static/media/img21.abe486431719ee7049ca.jpeg",
     "static/media/vals.png": "/static/media/vals.b2bb65fa90d2e56cd5da.png",
     "index.html": "/index.html",
-    "main.fa8eb317.css.map": "/static/css/main.fa8eb317.css.map",
-    "main.c39696f0.js.map": "/static/js/main.c39696f0.js.map",
+    "main.70b0c29d.css.map": "/static/css/main.70b0c29d.css.map",
+    "main.f3f78a7f.js.map": "/static/js/main.f3f78a7f.js.map",
     "453.5230bce3.chunk.js.map": "/static/js/453.5230bce3.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.fa8eb317.css",
-    "static/js/main.c39696f0.js"
+    "static/css/main.70b0c29d.css",
+    "static/js/main.f3f78a7f.js"
   ]
 }

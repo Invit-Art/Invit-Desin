@@ -2,7 +2,8 @@
   "projects": {
     "default": "confirmacionesevento-44ba5",
     "firebase use --add": "confirmacionesevento-44ba5",
-    "form-gen": "confirmacionesevento-44ba5"
+    "form-gen": "confirmacionesevento-44ba5",
+    "inv-boda": "confirmacionesevento-44ba5"
   },
   "targets": {
     "confirmacionesevento-44ba5": {
@@ -12,6 +13,9 @@
         ],
         "invitacion-cn": [
           "invitacion-cn"
+        ],
+        "inv-boda": [
+          "inv-boda"
         ]
       }
     }

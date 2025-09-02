@@ -15,7 +15,7 @@
 
 :root{
     --espacio-arriba:5%;
-    --espacio-abajo:18%;
+    --espacio-abajo: 50%;
     --separacion:7%;
     --color-principal: #fec9cf;
     --color-sobre: #fec9cf;
@@ -78,7 +78,7 @@
 
     /* BOTON */
     --boton:3vw;
-    --boton-color:#fff;
+    --boton-color:#ff829f;
     --boton-texto-color:#000;
 
     /* ICONOS */
@@ -90,7 +90,7 @@
     
     /* ITINERARIO */
     --itinerario-silueta-evento:rgba(255, 100, 100, 0.175);
-    --itinerario-silueta-icono: var(--boton-color);
+    --itinerario-silueta-icono: #fff;
     --itinerario-hora: #aa2748;
 
     
@@ -115,10 +115,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Coiny&family=Cormorant:ital,wght@0,300..700;1,300..700&family=DM+Serif+Text:ital@0;1&family=Dancing+Script:wght@400..700&family=Kablammo:MORF@22&family=Miss+Fajardose&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&family=Rye&family=Sacramento&family=Tangerine:wght@400;700&display=swap');
 
 /* MARK: Animacion */
-
-.invitacion3{
-    background-color: #fec9cf;
+.invitacion3 {
+  background-image: url("../assets/media/invitacion1/FondRose.png"); /* o usa import si está en src */
+  background-repeat: repeat-y;         /* 🔁 Repite solo en vertical */
+  background-size: contain; /* cambia de 'cover' a 'contain' si es muy grande */
+  background-position: top center;     /* 📍 Empieza desde arriba y centrado */
+  background-attachment: scroll;       /* 🧭 Se mueve con el contenido */
+  z-index: 0; /* asegúrate que no esté encima */
 }
+
+.invitacion3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2); /* blanco semitransparente */
+  pointer-events: none; /* permite clics en el contenido debajo */
+  z-index: 0;
+}
+
 
 /* Right to Left */
 .show-n-x{
@@ -186,6 +203,17 @@
   height: 100%;
   z-index: 100;
   overflow: hidden;
+}
+
+.sello {
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 8;
+    /* filter: hue-rotate(0deg); */
 }
 
 .sobre .up {
@@ -296,7 +324,6 @@
   right: 0;
 }
 
-
 .invit { 
     display: flex; 
     justify-content: center; /* Centra horizontalmente */ 
@@ -327,15 +354,17 @@
     text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
     color : #fff; 
     line-height: 1;
-    margin-top: 20%;
 }
 
 .nombre-centrado {
+
   display: block;
   text-align: center;
   justify-content: center;
+  align-items: center;
   color : #fff; 
   margin-top: 1rem;
+  z-index: 9;
 }
 
 h5.click{
@@ -390,7 +419,7 @@ h1.evento{
     font-size: var(--nombre-evento);
     color: var(--nombre-evento-color);
     text-align: center;
-    margin-top: 0px;
+    margin-top: var(--espacio-arriba);
     margin-bottom: 0px;
     z-index: 1;
 }
@@ -429,7 +458,6 @@ h3.evento{
     background-size: contain;
     background-position: center;
     width: 100%;
-    padding: 0%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -438,8 +466,28 @@ h3.evento{
     2px 2px 2px var(--text-shadow),
     -2px -2px 2px var(--text-shadow),
     0 2px 2px var(--text-shadow);
-    padding-top: var(--espacio-arriba);
-    padding-bottom: var(--espacio-abajo);
+    
+}
+
+.fondoEleganteXV {
+  background-image: url("../assets/media/invitacion1/FondRose.png"); /* o usa import si está en src */
+  background-repeat: repeat-y;         /* 🔁 Repite solo en vertical */
+  background-size: contain; /* cambia de 'cover' a 'contain' si es muy grande */
+  background-position: top center;     /* 📍 Empieza desde arriba y centrado */
+  background-attachment: scroll;       /* 🧭 Se mueve con el contenido */
+  z-index: 0; /* asegúrate que no esté encima */
+}
+
+.fondoEleganteXV::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2); /* blanco semitransparente */
+  pointer-events: none; /* permite clics en el contenido debajo */
+  z-index: 0;
 }
 
 .invertir{
@@ -521,15 +569,15 @@ h3.evento{
     top: -29%;
 }
 
-.Fecha {
+.Date{
     display: flex;
-    justify-content: flex-start;    
-    width: 70%;
+    justify-content: flex-start;
+    position: relative;
+    left: 46%;
+    transform: translateX(-50%);
+    width: 100%;
     border-radius: 50%;
-    margin-top: -12%;
-    margin-bottom:5%;
 }
-
 
 /* MARK: Frase */
 .frase{
@@ -566,6 +614,7 @@ h3.evento{
     justify-content: center;
     align-items: center; /* Centra los elementos horizontalmente */
     gap: 20px; /* Espacio entre botones */
+    margin-bottom: var(--espacio-abajo);
     
 }
 
@@ -599,8 +648,8 @@ h3.evento{
     position: relative;
     bottom: 0px;
     left: 0%;
-    width: 200px;
-    font-size: 1em;
+    width: 190px;
+    font-size: 0.9em;
     background-color: #ff829f; /* Fondo transparente */
     border: 3px solid #ff3164; /* Borde con color definido */
     color: white; /* Color del texto */
@@ -608,7 +657,7 @@ h3.evento{
     transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
 
-.style button:hover {
+.style button:active {
     transform: scale(1.08);
     background-color: #555;
 }
@@ -1128,6 +1177,25 @@ h2.ith2{
     z-index: 1;
 }
 
+h1.ith1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: var(--nombre-fuente);
+    letter-spacing: 1px;
+    font-weight: 800;
+    font-style: normal;
+    white-space: nowrap;
+    font-size: 12dvw;
+    color: var(--nombre-color);
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    z-index: 1;
+}
+
 /* MARK: Regalos */
 .MesaRegalos{
     display: flex;
@@ -1138,7 +1206,6 @@ h2.ith2{
     font-family: Mangoline;
     letter-spacing: 1px;
     font-weight: 500;
-    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
     font-size: 4vw;
     color: #fff;
     margin-top: 5vw;
@@ -1161,6 +1228,8 @@ h2.ith2{
 .MesaRegalos .Nota{
     font-size: 3.5vw;
     margin-top: 20px;
+    margin-bottom: 5rem;
+    margin-Left: 2rem;
 }
 
 .MesaRegalos .tarjetas{
@@ -1185,10 +1254,12 @@ h2.ith2{
     margin-bottom: 4vw;
 }
 
-.MesaRegalos p{
+.MesaRegalos p.shadowtext{
     text-align: center;
     font-size: 5vw;
     width: 80%;
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
+
 
 }
 
@@ -1199,36 +1270,64 @@ h2.ith2{
     font-size: var(--boton);
     text-shadow: none;
     margin: auto;
-    margin-top: 5vw;
-    margin-bottom: 2vw;
+    margin-top: 5dvw;
+    margin-bottom: 2dvw;
     background: var(--boton-color);
     color: var(--boton-texto-color);
-    padding: 2vw 4vw;
-    border-radius: 2vw;
+    padding: 2dvw 4dvw;
+    border-radius: 2dvw;
     width: 25%;
 }
 
 
-/* MARK: Banco */
-.banco{
-    display: flex;
+/* MARK: Banco2 */
+.cash-card {
+    display: Flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
     flex-direction: column;
-    font-family: Mangoline;
-    letter-spacing: 1px;
-    font-weight: 500;
-    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
-    font-size: 4vw;
-    color: #fff;
-    margin-top: 5vw;
-    margin-bottom: 0;
+    background-color: #ffffff;
+    padding: 1rem;
+    margin-Bottom: 5rem;
+    border-radius: 1rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
 }
 
+.cash-title {
+  font-family: 'Georgia', serif;
+  font-size: 1.5rem;
+  color: #a74c4cff; /* dorado elegante */
+  margin-bottom: 1rem;
+}
+
+.cash-subtitle {
+  font-size: 1rem;
+  color: #1a2a3a; /* azul marino */
+  margin-bottom: 2rem;
+}
+
+.cash-details {
+    display: Flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    color: #1a2a3a;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.label {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #a74c4cff;
+}
 
 /* MARK: Despedida */
-/* DESPEDIDA */
 .despedida{
     z-index: var(--extremos);
     font-size: var(--despedida);
@@ -1420,25 +1519,18 @@ h2.ith2{
 }
 
 /* MARK: Musica */
-
-#toggleButton:focus {
-  outline: none;
-  box-shadow: none;
-  
-}
-
 #toggleButton {
   position: fixed;
-  left: 2%;
-  bottom: 1%;
+  left: -4%;
+  bottom: 70%;
   width: var(--item-img-size);
   height: var(--item-img-size);
   border: none;
   background: rgba(255, 255, 255, 0.7);
   border-radius: 50%;
+  border: 3px solid #ba8200;
   padding: 0;
   cursor: pointer;
-  box-shadow: 0px 0px 7px rgba(255, 255, 255, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1446,18 +1538,20 @@ h2.ith2{
   z-index: 10;
 }
 
+#toggleButton:focus {
+  outline: none;
+  box-shadow: none;
+}
 
 #toggleButton img {
     outline: none;
     position: absolute;
     object-fit: contain;
-    width: 12vw;
-    height: 12vw;
-    border-radius: 50%;
-    -webkit-box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.7);
-    box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.7);
-    padding: 5px;
+    width: 14dvw;
+    height: 15dvw;
+    border-radius: 10%;
     background: rgba(255, 255, 255, 0.7);
+    padding: 5px;
     cursor: pointer;
 }
 
