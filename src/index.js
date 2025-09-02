@@ -2,12 +2,12 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import FormGen from "./componentes/FormGen"
+import FormGen from "./ClientUser/FormGen"
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Invitacion2 from './Invitacion2';
-import Invitacion3 from './Invitacion3';
-import InvBoda from './InvBoda';
+import XVDelux from './XV/XVDelux';
+import InvBoda from './Boda/InvBoda';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -15,7 +15,7 @@ root.render(
 <BrowserRouter> 
   <Routes> 
     {/* Para ti: Generar invitaciones */} 
-    <Route path="/" element={<Invitacion3 />} /> 
+    <Route path="/" element={<XVDelux />} /> 
   </Routes> 
 </BrowserRouter>
 );

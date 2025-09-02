@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import imagenes from "../assets/imagenes";
-import "../invit-deluxe/Invit2.css";
+import "../XV/XVDelux.css";
 
 const AudioController = () => {
   const audioRef = useRef(null);

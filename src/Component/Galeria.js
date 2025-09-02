@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import imagenes from "../assets/imagenes";
-import "../Galery.css";
+import "./Galery.css";
 import AnimacionScroll from "./AnimacionScroll";
 
 const GaleriaSimple = () => {

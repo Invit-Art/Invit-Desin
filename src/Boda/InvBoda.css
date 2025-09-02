@@ -456,7 +456,7 @@ h3.eventoBD{
 }
 
 .fondoElegante {
-  background-image: url("./assets/media/invitacion1/blancodorado2.jpg"); /* o usa import si está en src */
+  background-image: url("../assets/media/invitacion1/blancodorado2.jpg"); /* o usa import si está en src */
   background-repeat: repeat-y;         /* 🔁 Repite solo en vertical */
   background-size: contain; /* cambia de 'cover' a 'contain' si es muy grande */
   background-position: top center;     /* 📍 Empieza desde arriba y centrado */

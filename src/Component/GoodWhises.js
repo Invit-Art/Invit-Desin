@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import AnimacionScroll from "../invit-deluxe/AnimacionScroll";
+import AnimacionScroll from "./AnimacionScroll";
 
 
 const GoodWhises = ({

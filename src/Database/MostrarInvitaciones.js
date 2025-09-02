@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../Database/firebaseConfig";
-import { compartirPorWhatsApp, copiarAlPortapapeles } from "../componentes/component";
+import { compartirPorWhatsApp, copiarAlPortapapeles } from "../Component/component";
 
 
 const MostrarInvitaciones = ({ CATEGORIA_EVENTO, NOMBRE_CLIENTE, setListaInvitaciones, setLinkPrevisualizacion }) => {

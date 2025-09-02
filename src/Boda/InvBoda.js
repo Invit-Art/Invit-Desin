@@ -1,18 +1,18 @@
     import React, { useState, useEffect, useCallback, useMemo } from "react";
     import { useLocation,useParams  } from "react-router-dom";
     import { getDoc, doc } from "firebase/firestore"; // ✅ Import correcto
-    import { db } from "./Database/firebaseConfig";
+    import { db } from "../Database/firebaseConfig";
     import "./InvBoda.css";
-    import imagenes from "./assets/imagenes";
-    import Galeria from "./invit-deluxe/Galeria";
-    import Itinerario from "./invit-deluxe/Itinerario";
-    import Countdown from "./invit-deluxe/Countdown";
-    import AnimacionScroll from "./invit-deluxe/AnimacionScroll";
-    import FotoSection from "./FotoSection";
-    import Confirmacion from "./invit-deluxe/Confirmacion";
-    import AudioController from "./invit-deluxe/AudioController";
-    import FechaDelux from "./componentes/FechaDelux";
-    import GoodWhises from "./componentes/GoodWhises";
+    import imagenes from "../assets/imagenes";
+    import Galeria from "../Component/Galeria";
+    import Itinerario from "../Component/Itinerario";
+    import Countdown from "../Component/Countdown";
+    import AnimacionScroll from "../Component/AnimacionScroll";
+    import FotoSection from "../FotoSection";
+    import Confirmacion from "../Component/Confirmacion";
+    import AudioController from "../Component/AudioController";
+    import FechaDelux from "../Component/FechaDelux";
+    import GoodWhises from "../Component/GoodWhises";
     
     const Separador = () => (
         <div className="icono-inv" data-icono="ornamento2"

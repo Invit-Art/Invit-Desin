@@ -4,9 +4,9 @@ import { query, where, collection, doc, setDoc, getDocs } from "firebase/firesto
 
 import axios from "axios";
 import FotoSection from "./FotoSection";
-import FormGen from "./componentes/FormGen";
+import FormGen from "./ClientUser/FormGen";
 import Invitacion from "./Invitacion";
-import Invitacion3 from "./Invitacion3";
+import XVDelux from "./XV/XVDelux";
 import imagenes from "./assets/imagenes";
 import "./invit.css";
 import SendInvitacion from "./Database/SendInvitacion";
