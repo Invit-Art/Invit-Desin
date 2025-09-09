@@ -6,7 +6,7 @@ import axios from "axios";
 import FotoSection from "./FotoSection";
 import FormGen from "./ClientUser/FormGen";
 import Invitacion from "./Invitacion";
-import XVDelux from "./XV/XVDelux";
+import XVDelux from "./XV/RoseGarden";
 import imagenes from "./assets/imagenes";
 import "./invit.css";
 import SendInvitacion from "./Database/SendInvitacion";
@@ -124,7 +124,7 @@ const App = () => {
     if (!usuarioActual?.email) return;
 
     try {
-      const categoriasPosibles = ["XV Años", "Eventos Empresariales", "Bodas", "Baby Shower"]; // ajusta las que uses
+      const categoriasPosibles = ["XV Años", "Empresas", "Bodas", "Baby Shower", "Fiestas"]; // ajusta las que uses
       for (const categoria of categoriasPosibles) {
         const clientesRef = collection(db, "Clientes", "Categorias", categoria);
         const snapshot = await getDocs(clientesRef);
@@ -245,7 +245,7 @@ const App = () => {
       }
 
       try {
-        const categorias = ["XV Años", "Eventos Empresariales", "Bodas", "Baby Shower"];
+        const categorias = ["XV Años", "Empresas", "Bodas", "Baby Shower"];
 
         for (const categoria of categorias) {
           const clientesRef = collection(db, "Clientes", "Categorias", categoria);
