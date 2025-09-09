@@ -97,11 +97,11 @@ const RegistroCliente = ({ onLogin }) => {
       />
       <select value={categoria} onChange={(e) => setCategoria(e.target.value)}>
         <option value="XV Años">XV Años</option>
-        <option value="Eventos Empresariales">Eventos Empresariales</option>
+        <option value="Empresas">Empresas</option>
         <option value="Bodas">Bodas</option>
         <option value="Baby Shower">Baby Shower</option>
         <option value="Graduación">Graduación</option>
-        <option value="Fiestas/Cumpleaños">Fiestas/Cumpleaños</option>
+        <option value="Fiestas">Fiestas/Cumpleaños</option>
       </select>
 
       <input

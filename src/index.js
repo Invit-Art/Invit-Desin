@@ -6,18 +6,19 @@ import FormGen from "./ClientUser/FormGen"
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Invitacion2 from './Invitacion2';
-import XVDelux from './XV/XVDelux';
+import RoseGarden from './XV/RoseGarden';
 import InvBoda from './Boda/InvBoda';
+import ClasicParty from "./Party/ClasicParty";
+import Hallowen from './Party/Hallowen';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-<BrowserRouter> 
-  <Routes> 
-    {/* Para ti: Generar invitaciones */} 
-    <Route path="/" element={<XVDelux />} /> 
-  </Routes> 
-</BrowserRouter>
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<RoseGarden />} />
+    </Routes>
+  </BrowserRouter>
 );
 
 // If you want to start measuring performance in your app, pass a function

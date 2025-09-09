@@ -11,7 +11,7 @@ const Login = ({ onLogin, setVerificandoSesion, setUsuarioActual }) => {
   const [mostrarPassword, setMostrarPassword] = useState(false);
 
   const obtenerDatosCliente = async (email) => {
-    const categorias = ["XV Años", "Eventos Empresariales", "Bodas", "Baby Shower"];
+    const categorias = ["XV Años", "Empresas", "Bodas", "Baby Shower", "Fiestas"];
     for (const categoria of categorias) {
       const clientesRef = collection(db, "Clientes", "Categorias", categoria);
       const snapshot = await getDocs(clientesRef);
