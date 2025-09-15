@@ -11,12 +11,23 @@ import AroFlor from "./media/invitacion1/AroFlor.png";
 import aroefecto from "./media/invitacion1/aroefecto.gif";
 import Flor1 from "./media/invitacion1/Flor1.png";
 import Flor2 from "./media/invitacion1/Flor2.png";
-import xv1 from "./media/invitacion1/xv1.jpeg";
+import xv1 from "./media/invitacion1/xv1.jpg";
 import ornamento2 from "./media/invitacion1/ornamento2.png";
 import ornamento3 from "./media/invitacion1/ornamento3.png";
 import Separador2 from "./media/invitacion1/Separador2.png"
 import salon from "./media/invitacion1/salon.jpg";
 import iglesia from "./media/invitacion1/iglesia.jpg";
+
+import img1 from "./media/invitacion1/img1.jpg";
+import img2 from "./media/invitacion1/img2.jpg";
+import img3 from "./media/invitacion1/img3.jpg";
+import img4 from "./media/invitacion1/img4.jpg";
+import img5 from "./media/invitacion1/img5.jpg";
+import img6 from "./media/invitacion1/img6.jpg";
+import img7 from "./media/invitacion1/img7.jpg";
+import img8 from "./media/invitacion1/img8.jpg";
+import img9 from "./media/invitacion1/img9.jpg";
+import img10 from "./media/invitacion1/img10.jpg";
 import img11 from "./media/invitacion1/img11.jpeg";
 import img12 from "./media/invitacion1/img12.jpeg";
 import img21 from "./media/invitacion1/img21.jpeg";
@@ -70,6 +81,16 @@ const imagenes = {
     Separador2,
     salon,
     iglesia,
+    img1,
+    img2,
+    img3,
+    img4,
+    img5,
+    img6,
+    img7,
+    img8,
+    img9,
+    img10,
     img11,
     img12,
     img21,

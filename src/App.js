@@ -159,7 +159,7 @@ const App = () => {
 
     let nombreLimpio = nuevoNombre.replace(/\s+/g, " ").trim();
     const idInvitacion = generarID(nombreInvitado);
-    const nuevoLink = `https://invitacion-cn.web.app/${NOMBRE_CLIENTE}/invitaciones?id=${idInvitacion}`;
+    const nuevoLink = `https://rose-garden.web.app/${NOMBRE_CLIENTE}/invitaciones?id=${idInvitacion}`;
     const totalInvitadosCalculado = nuevaCantidadAdultos + (incluirNiños ? nuevaCantidadNiños : 0);    
 
     // 📌 Corregir la asignación de estados

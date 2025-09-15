@@ -95,9 +95,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
   const query = new URLSearchParams(location.search);
   const idInvitacion = useMemo(() => query.get("id")?.trim().toLowerCase() || "", [query]);
 
-  const [nombreInvitacion, setNombreInvitacion] = useState(() => {
-    return localStorage.getItem("nombreInvitado") || "Querido invitado";
-  });
+  const [nombreInvitacion, setNombreInvitacion] = useState("Querido invitado");
 
   const nombreNormalizado = nombreInvitacion.trim().toLowerCase();
   const esNombreGenerico = [
@@ -111,8 +109,6 @@ function RoseGarden({ totalInvitadosInvitacion }) {
 
   useEffect(() => {
     // Solo consultar Firestore si NO hay nombre en localStorage
-    if (localStorage.getItem("nombreInvitado")) return;
-
     if (!/^[a-zA-Z0-9_-]{3,}$/.test(idInvitacion)) {
       console.warn("ID inválido detectado");
       setNombreInvitacion("Estas invitado");
@@ -149,7 +145,6 @@ function RoseGarden({ totalInvitadosInvitacion }) {
       if (invitacionSnap.exists()) {
         const nombre = invitacionSnap.data()?.nombre;
         setNombreInvitacion(nombre || "Invitado especial");
-        localStorage.setItem("nombreInvitado", nombre || "Invitado especial");
       } else {
         setNombreInvitacion("Invitado no registrado");
       }
@@ -228,12 +223,19 @@ function RoseGarden({ totalInvitadosInvitacion }) {
 
           {/* MARK: Foto */}
           <div className="foto aparecer">
-            <img className="principal" src={imagenes.XV} alt="Foto de la festejada" />
+            <div className="circle">
+              <img className="principal" src={imagenes.XV} alt="Foto de la festejada" />
+            </div>
             <img className="aro-foto" src={imagenes.AroFlor} alt="Aro decorativo" />
           </div>
 
+
           <div className="Date">
             <FechaDelux
+              mes="SÁBADO"
+              numero="20"
+              extra="DICIEMBRE"
+              dia="10:00HRS"
               colorMes="#000"
               colorNumero="#000"
               colorExtra="#000"
@@ -290,7 +292,10 @@ function RoseGarden({ totalInvitadosInvitacion }) {
           />
           </AnimacionScroll>
 
-          <ImageSep />
+          {/* MARK: SPI */}
+          <div className="imagensepa">
+            <img className="decoracion imagen-v" src={imagenes.img7} alt="Decoración" />
+          </div>
 
           {/* MARK: Familia*/}
           <div className="familia">
@@ -325,7 +330,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
 
           {/* MARK: SPI */}
           <div className="imagensepa">
-            <img className="decoracion imagen-v" src={imagenes.img12} alt="Decoración" />
+            <img className="decoracion imagen-v" src={imagenes.img6} alt="Decoración" />
           </div>
 
           {/* MARK: Album*/}
@@ -338,7 +343,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
 
           {/* MARK: SPI */}
           <div className="imagensepa">
-            <img className="decoracion imagen-v" src={imagenes.img12} alt="Decoración" />
+            <img className="decoracion imagen-v" src={imagenes.img10} alt="Decoración" />
           </div>
           {/* MARK: Itinerario */}
           <AnimacionScroll className="show-p-y">
@@ -350,7 +355,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
 
           {/* MARK: SPI */}
           <div className="imagensepa">
-            <img className="decoracion imagen-v" src={imagenes.img12} alt="Decoración" />
+            <img className="decoracion imagen-v" src={imagenes.img1} alt="Decoración" />
           </div>
 
           {/* MARK: Regalos */}
@@ -430,9 +435,9 @@ function RoseGarden({ totalInvitadosInvitacion }) {
           
           <Confirmacion
             buttonText11="Confirmar asistencia"
-            buttonLink11="https://api.whatsapp.com/send?phone=+5619060019&text=Con gusto estaré presente para compartir este momento tan especial."
+            buttonLink11="https://api.whatsapp.com/send?phone=+5646271416&text=Con gusto estaré presente para compartir este momento tan especial."
             buttonText22="No puedo asistir"
-            buttonLink22="https://api.whatsapp.com/send?phone=+5619060019&text=Gracias por la invitación. Me encantaría estar presente, pero esta vez no será posible."
+            buttonLink22="https://api.whatsapp.com/send?phone=+5646271416&text=Gracias por la invitación. Me encantaría estar presente, pero esta vez no será posible."
             
           />
           {/* <Separador3/> */}
