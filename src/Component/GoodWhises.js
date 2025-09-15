@@ -12,7 +12,7 @@ const GoodWhises = ({
 
   const enviarPorWhatsApp = () => {
     const textoCodificado = encodeURIComponent(mensaje);
-    const numeroDestino = '';
+    const numeroDestino = '5646271416';
     const url = numeroDestino
       ? `https://wa.me/${numeroDestino}?text=${textoCodificado}`
       : `https://wa.me/?text=${textoCodificado}`;

@@ -8,14 +8,14 @@
   "targets": {
     "confirmacionesevento-44ba5": {
       "hosting": {
-        "form-gen": [
-          "form-gen"
-        ],
         "invitacion-cn": [
           "invitacion-cn"
         ],
         "inv-boda": [
           "inv-boda"
+        ],
+        "form-gen": [
+          "form-gen"
         ],
         "rose-garden": [
           "rose-garden"

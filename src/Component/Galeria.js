@@ -5,11 +5,11 @@ import AnimacionScroll from "./AnimacionScroll";
 
 const GaleriaSimple = () => {
   const imageKeys = [
-    "img11", "img12",
-    "img21", "img22",
-    "img31", "img32",
-    "img51", "img52",
-    "img53",
+    "img1", "img2",
+    "img3", "img4",
+    "img5", "img6",
+    "img7", "img8",
+    "img9",
   ];
 
   const [modalOpen, setModalOpen] = useState(false);
