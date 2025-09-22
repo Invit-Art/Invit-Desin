@@ -3,12 +3,12 @@ import AnimacionScroll from "./AnimacionScroll"; // 🔥 Importamos la animació
 import imagenes from "../assets/imagenes"; // ✅ Importamos el álbum de imágenes
 
 const eventos = [
-  { nombre: "Misa", hora: "3:45 PM", icono: "iglesia2" },
-  { nombre: "Recepción", hora: "5:10 PM", icono: "recepcion2" },
-  { nombre: "Comida", hora: "5:45 PM", icono: "comida" },
+  { nombre: "Misa", hora: "2:30 PM", icono: "iglesia2" },
+  { nombre: "Recepción", hora: "4:00 PM", icono: "recepcion2" },
+  { nombre: "Comida", hora: "5:30 PM", icono: "comida" },
+  { nombre: "Baile", hora: "6:30 PM", icono: "baile" },
   { nombre: "Vals", hora: "9:30 PM", icono: "vals" },
-  { nombre: "Baile", hora: "10:30 PM", icono: "baile" },
-  { nombre: "Fin del Evento", hora: "1:00 AM", icono: "fin" }
+  { nombre: "Fin del Evento", hora: "12:00 AM", icono: "fin" }
 ];
 
 const Itinerario = () => {

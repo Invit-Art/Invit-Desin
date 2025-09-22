@@ -408,6 +408,20 @@ h5.click{
 
 
 /* MARK:Evento */
+h1.Title{
+    font-family: var(--nombre-evento-fuente);
+    letter-spacing: 1px;
+    font-weight: 500;
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
+    font-style: normal;
+    font-size: var(--nombre-evento);
+    color: var(--nombre-evento-color);
+    text-align: center;
+    margin-top: var(--espacio-arriba);
+    margin-top: 10px;
+    z-index: 1;
+}
+
 h1.evento{
     font-family: var(--nombre-evento-fuente);
     letter-spacing: 1px;
@@ -418,7 +432,7 @@ h1.evento{
     color: var(--nombre-evento-color);
     text-align: center;
     margin-top: var(--espacio-arriba);
-    margin-bottom: 0px;
+    margin: -9px;
     z-index: 1;
 }
 
@@ -550,7 +564,7 @@ h3.evento{
 }
 
 .circle {
-  width: 200px;
+  width: 65dvw;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
@@ -559,8 +573,8 @@ h3.evento{
 }
 
 .principal {
-  width: 100%;  
-  height: 100%;
+  width: 98%;  
+  height: 98%;
   object-fit: cover;
   object-position: center center; /* Puedes ajustar esto */
 }
@@ -584,7 +598,7 @@ h3.evento{
     transform: translateX(-50%);
     width: 100%;
     border-radius: 50%;
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
 }
 
 /* MARK: Frase */
@@ -1571,14 +1585,14 @@ h1.ith1{
 /* MARK: Musica */
 #toggleButton {
   position: fixed;
-  left: -4%;
-  bottom: 70%;
+  left: 0%;
+  bottom: -1%;
   width: var(--item-img-size);
   height: var(--item-img-size);
   border: none;
   background: rgba(255, 255, 255, 0.7);
   border-radius: 50%;
-  border: 3px solid #ba8200;
+  border: transparent;
   padding: 0;
   cursor: pointer;
   display: flex;
@@ -1599,7 +1613,7 @@ h1.ith1{
     object-fit: contain;
     width: 14dvw;
     height: 15dvw;
-    border-radius: 10%;
+    border-radius: 50%;
     background: rgba(255, 255, 255, 0.7);
     padding: 5px;
     cursor: pointer;

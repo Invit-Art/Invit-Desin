@@ -57,6 +57,7 @@ import Salon11 from "./media/invitacion1/Salon11.jpg";
 import Salon22 from "./media/invitacion1/Salon22.jpg";
 import SelloCera from "./media/invitacion1/SelloCera.png";
 import blancodorado2 from "./media/invitacion1/blancodorado2.jpg";
+import SelloCera2 from "./media/invitacion1/SelloCera2.svg";
 import FondRose from "./media/invitacion1/FondRose.png";
 import FondRose2 from "./media/invitacion1/FondRose2.png";
 
@@ -119,6 +120,7 @@ const imagenes = {
     Salon11,
     Salon22, 
     SelloCera,
+    SelloCera2,
     blancodorado2,
     FondRose,
     FondRose2,
