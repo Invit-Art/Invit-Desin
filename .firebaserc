@@ -1,0 +1,42 @@
+{
+  "projects": {
+    "default": "invitdesingart-invitations",
+    "firebase use --add": "invitdesingart-invitations",
+    "form-gen": "invitdesingart-invitations",
+    "inv-boda": "invitdesingart-invitations"
+  },
+  "targets": {
+    "invitdesingart-invitations": {
+      "hosting": {
+        "invitacion-cn": [
+          "invitacion-cn"
+        ],
+        "inv-boda": [
+          "inv-boda"
+        ],
+        "form-gen": [
+          "form-gen"
+        ],
+        "god-garden": [
+          "god-garden"
+        ],
+        "rose-garden": [
+          "rose-garden"
+        ],
+        "van-gogh": [
+          "van-gogh"
+        ],
+        "golden-birthday": [
+          "golden-birthday"
+        ],
+        "form-invit": [
+          "form-invit"
+        ],
+        "invit-form": [
+          "invit-form"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

@@ -1,0 +1,55 @@
+.fecha-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  color: #BA8100;
+  text-align: center;
+  transform: scale(1.1); /* reduce todo el bloque */
+  padding: 4rem 0;
+}
+
+.fecha-dia,
+.fecha-mes {
+  font-size: 1rem; /* antes 1.3rem */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 0.1rem;
+}
+
+.fecha-central {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.3rem;
+  margin: 0 0.4rem ;
+}
+
+.fecha-numero {
+  font-size: 3rem; /* antes 4rem */
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fecha-extra {
+  font-size: 0.85rem; /* antes 1rem */
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.linea-decorativa {
+  width: 80px;
+  height: 1.5px; /* antes 2px */
+  background: #000;
+  border: none;
+  margin: 0.3rem 0;
+}
+
+
+.bloque-fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.3rem 0;
+}

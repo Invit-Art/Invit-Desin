@@ -1,0 +1,629 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Ballet:opsz@16..72&family=Coiny&family=Cormorant:ital,wght@0,300..700;1,300..700&family=DM+Serif+Text:ital@0;1&family=Dancing+Script:wght@400..700&family=Kablammo:MORF@22&family=Lora:ital,wght@0,400..700;1,400..700&family=Marcellus&family=Miss+Fajardose&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&family=Rye&family=Sacramento&family=Tangerine:wght@400;700&display=swap');
+
+/* MARK: Contenido */
+.Contendo-GoldenBirthday {
+  position: relative;   /* para que el ::before no se “coma” el flujo */
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;    /* que siempre ocupe al menos la pantalla */
+}
+
+
+.FondMarmol {
+  background-image: url("../assets/media/Bautizo/FondMarmol.png"); /* o usa import si está en src */
+  background-repeat: repeat-y;         /* 🔁 Repite solo en vertical */
+  background-size: contain; /* cambia de 'cover' a 'contain' si es muy grande */
+  background-position: top center;     /* 📍 Empieza desde arriba y centrado */
+  background-attachment: scroll;       /* 🧭 Se mueve con el contenido */
+  z-index: 0; /* asegúrate que no esté encima */
+}
+
+.FondMarmol::before {
+  content: "";
+  position: absolute;
+  inset: 0;             /* top:0; left:0; right:0; bottom:0 */
+  background-color: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* MARK: Decoraciones */
+.sobreBday {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.sello {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  /* filter: hue-rotate(0deg); */
+}
+
+.sobreBday .upBday {
+  background-color: #f3f3f3;
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  border-bottom: #000  solid 2px;
+  transform: translateY(0%);
+  transition: transform 3s ease-in-out;
+}
+
+.sobreBday .downBday {
+  background-color: #f3f3f3;
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  border-top: #000  solid 2px;
+  transform: translateY(0%);
+  transition: transform 3s ease-in-out;
+}
+
+.sobreBday.abierto .upBday {
+  transform: translateY(-100%);
+}
+
+.sobreBday.abierto .downBday {
+  transform: translateY(100%);
+}
+
+.sobreBday button {
+  z-index: 2;
+  border: none;
+  border-radius: 50%;
+}
+
+.sobre.oculto {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blason {
+  background: #fff;
+  border: none;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .3rem;
+  text-align: center;
+  outline: none;
+  cursor: pointer;
+  transition: .2s ease-in-out;
+  box-shadow: -6px -6px 14px #3e3e3e, -6px -6px 10px #3e3e3e, 6px 6px 8px rgba(255, 255, 255, .075), 6px 6px 10px rgba(0, 0, 0, .15);
+  -webkit-box-shadow: -6px -6px 14px #3e3e3e, -6px -6px 10px #3e3e3e, 6px 6px 8px rgba(255, 255, 255, .075), 6px 6px 10px rgba(0, 0, 0, .15);
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: 2s booms infinite;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blason.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blason:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+
+.blason:hover {
+  background-color: var(--color-sobre);
+}
+
+/* MARK:Flower */
+.flowers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Posicionamiento personalizado */
+.above {
+  position: fixed;
+  top: -5%;
+  right: 38%;
+  width: 100%;
+  text-align: center;
+  font-size: 2px;
+  transform: rotate(10deg);
+}
+
+.blow {
+  position: fixed;
+  bottom: -7%;
+  right: 38%;
+  width: 100%;
+  text-align: center;
+  font-size: 2px;
+  transform: rotate(-30deg);
+}
+
+.left {
+  position: fixed;
+  bottom: -6%;
+  left: 35%;
+  width: 100%;
+  text-align: center;
+  font-size: 2px;
+  transform: rotate(200deg);
+}
+
+.right {
+  position: fixed;
+  top: -6%;
+  left: 35%;
+  width: 100%;
+  text-align: center;
+  font-size: 2px;
+  transform: rotate(165deg);
+}
+
+/* Tamaño y animación */
+.above img,
+.blow img,
+.left img,
+.right img {
+  width: 45%;
+  height: auto;
+  animation: floatLeaf 6s ease-in-out infinite;
+}
+
+/* MARK:First Section */
+.FirtSection{
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.details-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+h1.TitleBday{
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 3rem;
+  color: #997852;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  margin-top: -100px;
+}
+
+h2.Caption{
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: weight;
+  font-style: normal;
+  font-size: 1.5rem;
+  color: #997852;
+  margin-top: -10px;
+}
+
+h1.NameBaby{
+  font-family: "Alex Brush", cursive;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 15dvw;
+  white-space: nowrap;
+  color: #000;
+  position: relative;
+  top: 12%;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 0;
+}
+
+/* MARK: Foto */
+.main-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  top: 20%;
+  background: none !important;
+}
+
+.circleBday {
+  position: relative; /* Necesario para posicionar Baby dentro */
+  width: 80dvw;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.Aro {
+  width: 85%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.Baby {
+  position: absolute;
+  top: 60%;              /* Centra verticalmente */
+  left: 50%;             /* Centra horizontalmente */
+  transform: translate(-50%, -50%);
+  width: 80%;            /* Igual que el aro */
+  height: 80%;           /* Mantén proporción */
+  border-radius: 50%;    /* Recorta en círculo */
+  object-fit: cover;     /* Ajusta la imagen dentro */
+  object-position: center center;
+  z-index: 0;            /* Queda detrás del aro */
+}
+
+
+
+/* MARK: Details */
+.PositonNumberOld{
+  position: absolute;
+  object-fit: cover;
+  top: 1%;
+  left: -5%;
+  z-index: 4;
+}
+.PositonNumberOld img{
+  width: 60%;
+
+}
+
+.Positontype img{
+  width: 80dvw;
+
+}
+
+.Positontype{
+  position: absolute;
+  object-fit: cover;
+  top: 23%;
+  left: 10%;
+  z-index: 1;
+}
+
+.PositonCruzFlor{
+  position: absolute;
+  object-fit: cover;
+  top: 22%;
+  left: 12%;
+  z-index: 1;
+}
+
+.PositonCruzFlor img{
+  width: 70dvw;
+
+}
+
+.PositonPaloma img{
+  width: 70dvw;
+
+}
+
+.PositonPaloma{
+  position: absolute;
+  object-fit: cover;
+  bottom: -30%;
+  left: 12%;
+  z-index: 1;
+}
+
+.icono-Bday{
+  width: 11vw;
+  height: 11vw;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background: #997852;
+  mask-position: center center;
+  margin-top: 0px;
+  margin-bottom: 10px;
+}
+
+/* MARK: Phrase */
+.Phrase{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 7.5vw;
+  color: #997852;
+  width: 90%;
+  line-height: 1;
+  margin: 5% 0; /* elimina el margin-top que empuja hacia abajo */
+  text-shadow: 0.1vw 0.1vw 0.1vw;
+}
+
+.Phrase2{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: justify;
+  text-align-last: center;
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 6vw;
+  color: #997852;
+  width: 90%;
+  line-height: 1;
+  margin-left: 5%;
+  text-shadow: 0.1vw 0.1vw 0.1vw;
+}
+
+/* MARK: Oracion */
+.Oracion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0% 0 10% 0;
+  position: relative;
+}
+
+.TextOracion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: weight;
+  font-style: normal;
+  font-size: 6vw;
+  color: #997852;
+  width: 90%;
+  line-height: 1;
+  margin: 0; /* elimina el margin-top que empuja hacia abajo */
+  text-shadow: 0.1vw 0.1vw 0.1vw;
+}
+
+/* MARK: Countdown */
+.Countdown {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* centra vertical */
+  text-align: center;
+  width: 100%;
+  height: auto;         /* ocupa casi toda la pantalla */
+  position: relative;
+  z-index: 1;               /* que quede encima del fondo */
+}
+
+.Fecha{
+  font-size: 5rem;
+}
+
+
+/* MARK:SectionsTitle */
+h2.SectionsTitle{
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 1px;
+  /* text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, 
+                rgba(0, 0, 0, 0.5) 1px 1px 1px, 
+                rgba(0, 0, 0, 0.75) 3px 3px 3px, 
+                rgba(0, 0, 0, 0.4) 3px 3px 3px, 
+                rgba(0, 0, 0, 0.2) -2px -2px 5px, 
+                rgba(0, 0, 0, 0.2) 1px 1px 1px !important; */
+  white-space: nowrap;
+  font-size: 9vw;
+  color: #997852;
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  z-index: 1;
+}
+
+/* MARK:Family */
+.Family{
+  height: auto;
+  margin-top: 3rem;
+}
+
+.GodParent{
+  height: auto;
+  margin-top: 3rem;
+}
+
+.Name {
+  font-family: Mangoline;
+  text-align: center;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 10dvw;
+  color: #997852;
+  margin-top: 5vw;
+  margin-bottom: 0;
+}
+
+.Name2 {
+  font-family: Mangoline;
+  text-align: center;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 7dvw;
+  color: #997852;
+  margin-top: 5vw;
+  margin-bottom: 0;
+}
+
+p.parents {
+  color: #997852;
+  font-size: 7.5vw;
+  text-align: center;
+  font-family: "Old Standard TT", serif;
+  margin-top: 1vw;
+  margin-bottom: 15vw;
+  line-height: 1.3;
+}
+
+.FotoCircular {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #d4cfc9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin: -20px auto 0;
+  display: block;
+}
+
+
+/* MARK: Places */
+.Places{
+  height: auto;
+  margin-top: 3.5rem;
+}
+
+.ubicacionBD .fotoBD {
+    display: block;
+    filter: invert(0);
+    margin-bottom: 1dvw;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    border-radius: 2dvw 2dvw 2dvw 2dvw / 2dvw 2dvw 2dvw 2dvw;
+}
+
+.ubicacionBD .lugarBD {
+    color: #ffc94bd7;
+    font-family: var(--subtitulos-fuente);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 4dvw;
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px;
+}
+
+.Places .direccionBD{
+  font-size: 1.2rem;
+}
+
+.ubicacionBD .horaBD {
+    color: #fff;
+    font-size: 1.4rem;
+    font-family: var(--subtitulos-fuente);
+    font-weight: 800;
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px;
+}
+
+.Places .botonBD {
+    color: var(--boton-texto-color);
+    font-size: 0.8rem;
+    text-shadow: none;
+    width: 36%;
+    background: #ba8100;
+    border-radius: 2dvw 2dvw 2dvw 2dvw / 2dvw 2dvw 2dvw 2dvw;
+    margin: 5dvw auto 2dvw;
+    padding: 2dvw 4dvw 2dvw 4dvw;
+}
+
+.Places img{
+  width: 80%;         /* Puedes ajustar entre 10% y 100% según lo que necesites */
+  max-width: 250px;   /* Limita el tamaño máximo */
+  height: auto;       /* Mantiene la proporción */
+  display: block;
+  margin: 0;     /* Centra horizontalmente */
+}
+
+/* MARK: Photo-Album */
+.Photo-Album{
+  height: auto;
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Despedida */
+.Despedida {
+  display: flex;
+  justify-content: center;     /* Centra horizontalmente */
+  align-items: center;         /* Centra verticalmente */
+  flex-direction: column;
+  margin: 20% 0 60% 0;
+}
+
+.DespText {
+  text-align: center;
+  font-size: 10vw;
+  color: #ae7534;
+}
+
+/* MARK: Music */
+#toggleButton {
+  position: fixed;
+  left: -5%;
+  bottom: 12%;
+  width: var(--item-img-size);
+  height: var(--item-img-size);
+  border: none;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  border: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  z-index: 10;
+}
+
+#toggleButton:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+#toggleButton img {
+  outline: none;
+  position: absolute;
+  object-fit: contain;
+  width: 14dvw;
+  height: 15dvw;
+  border-radius: 20%;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 5px;
+  cursor: pointer;
+}
