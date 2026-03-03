@@ -123,6 +123,7 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
     const [isSubmitted, setIsSubmitted] = useState(localStorage.getItem(submissionKey) === 'true');
     const [showConfirmModal, setShowConfirmModal] = useState(false);
     const [uploadStatus, setUploadStatus] = useState(""); // Feedback visual literal
+    const [isAlbumEditing, setIsAlbumEditing] = useState(false); // Seguimiento del modo edición del álbum
 
     // UTILIDAD: Compresión de Imágenes (Canvas)
     const compressImage = async (file, maxWidth = 1200, quality = 0.7) => {
@@ -515,6 +516,13 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
     const handleEnviarClick = (e) => {
         if (e) e.preventDefault();
 
+        // 0. Validar si el álbum está en modo edición
+        if (isAlbumEditing) {
+            alert("⚠️ Tienes una edición de fotos pendiente en el álbum. Por favor, haz clic en el botón rojo '✓ Guardar y Terminar Edición' antes de enviar el formulario.");
+            document.getElementById('upload-section-album')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
         // 1. Validar campos visualmente (burbujas)
         if (formRef.current && !formRef.current.reportValidity()) return;
 
@@ -726,7 +734,15 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
     };
 
     const renderForm = () => {
-        const commonProps = { state, handleChange, handleBlur, handleImageAdd, handleImageRemove, handleImageUpdate };
+        const commonProps = {
+            state,
+            handleChange,
+            handleBlur,
+            handleImageAdd,
+            handleImageRemove,
+            handleImageUpdate,
+            onEditingModeChange: setIsAlbumEditing
+        };
         switch (tipoEvento) {
             case "boda": return <FormularioBoda {...commonProps} />;
             case "xv": return <FormularioXV {...commonProps} />;

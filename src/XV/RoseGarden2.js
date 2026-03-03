@@ -201,6 +201,7 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
         album: [],
         separadores: []
     });
+    const [musicaC, setMusicaC] = useState("/Songs/joansebastian-masalladeelsol.mp3");
 
     // Estado para ajustes de Canva de la portada (usado solo en modo Live/Firebase)
     const [ajustePortadaLive, setAjustePortadaLive] = useState({ x: 0, y: 0, zoom: 1 });
@@ -549,6 +550,10 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                             separadores: (data.separadores || []).map(img => img.url || img)
                         });
 
+                        if (data.urlCancionFondo) {
+                            setMusicaC(data.urlCancionFondo);
+                        }
+
                         return;
                     } else {
                         console.warn("⚠️ No se encontró formulario en Form_XV para cliente:", cliente);
@@ -693,6 +698,10 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                             separadores: (data.separadores || []).map(img => img.url || img)
                         });
 
+                        if (data.urlCancionFondo) {
+                            setMusicaC(data.urlCancionFondo);
+                        }
+
                     } else {
                         console.warn("⚠️ Documento Form_XV no existe para ID:", idFormulario);
                     }
@@ -709,7 +718,7 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
     return (
         <div className="rosegarden-theme">
             <div className="invitacion3">
-                <AudioController audioFile="./Songs/joansebastian-masalladeelsol.mp3" />
+                <AudioController key={musicaC} audioFile={musicaC} />
                 {mostrarSobre && (
                     <div className={`sobre ${sobreAbierto ? "abierto" : ""}`} translate="no">
                         <div className="up" id="sobre_hoja1"></div>
@@ -721,7 +730,7 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                                 setTimeout(() => setMostrarSobre(false), 3400);
                             }}
                         >
-                            <ConfirmacionMemo
+                            {/* <ConfirmacionMemo
                                 invitacion={{
                                     nombre: (
                                         <div className={esNombreGenerico ? "nombre-centrado" : ""} translate="no">
@@ -731,8 +740,8 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                                         </div>
                                     ),
                                 }}
-                            />
-                            <h5 className="click">¡Haz Click aqui!</h5>
+                            /> */}
+                            <h5 className="click">¡Toca el sello para abrir!</h5>
                             <img className="sello" src={imagenes.SelloCera} alt="Sello de cera" />
 
                         </button>

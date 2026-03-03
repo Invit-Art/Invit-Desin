@@ -51,8 +51,7 @@ const AudioController = ({ audioFile }) => {
       <button id="toggleButton" className="btn-music" onClick={toggleMusic}>
         <img id="soundIcon" src={icon} alt="Sound Icon" className="print" />
       </button>
-      <audio ref={audioRef} id="music" loop preload="auto">
-        <source src={audioFile} type="audio/mpeg" />
+      <audio ref={audioRef} id="music" loop preload="auto" src={audioFile}>
         Tu navegador no soporta la reproducción de audio.
       </audio>
     </section>

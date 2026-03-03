@@ -2,7 +2,7 @@ import React from 'react';
 import { SectionHeader, FormInput, ImageUploadSection, CheckboxGroup, FormSelect } from './SeccionesCompartidas';
 import AlbumGrid from './AlbumGrid';
 
-const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleImageRemove, handleImageUpdate }) => {
+const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleImageRemove, handleImageUpdate, onEditingModeChange }) => {
   return (
     <div className="form-flow">
       {/* MARK:DATOS PRINCIPALES --- */}
@@ -145,8 +145,27 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
         <div id="upload-section-album" className="section-container" style={{ borderLeft: 'none', padding: 0, boxShadow: 'none', marginTop: '30px' }}>
           <SectionHeader
             title="Fotos Álbum / Collage"
-            subtitle="Arrastra las fotos para ordenar tu collage. Haz clic en una foto cargada para ajustar su posición o zoom."
+            subtitle="Sigue estos pasos para configurar tu álbum:"
           />
+
+          <div className="instrucciones-album" style={{
+            background: '#f8f9fa',
+            padding: '20px',
+            borderRadius: '12px',
+            marginBottom: '20px',
+            border: '1px solid #e9ecef',
+            fontSize: '0.9rem',
+            color: '#495057'
+          }}>
+            <p style={{ marginBottom: '10px', fontWeight: 'bold', color: '#D4AF37' }}>¿Cómo funciona el álbum?</p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              <li style={{ marginBottom: '8px' }}><strong>1. Sube fotos:</strong> Usa el botón <strong>"+ Agregar Fotos"</strong> (máximo 9).</li>
+              <li style={{ marginBottom: '8px' }}><strong>2. Ordena:</strong> Arrastra fotos a los cuadros (1-9). Solo se mueven fuera del modo edición.</li>
+              <li style={{ marginBottom: '8px' }}><strong>3. Edita:</strong> Pulsa el botón verde <strong>"Editar Posiciones del Álbum"</strong> para ajustar zoom y encuadre.</li>
+              <li style={{ marginBottom: '8px' }}><strong>4. Guarda fotos:</strong> En modo edición, ajusta cada foto y pulsa <strong>"Listo"</strong> para salvar cada cambio.</li>
+              <li style={{ marginBottom: '8px' }}><strong>5. Termina:</strong> Presiona el botón rojo <strong>"Guardar y Terminar Edición"</strong> para aplicar todo y poder enviar.</li>
+            </ul>
+          </div>
 
           <AlbumGrid
             images={state.albumRaw || []}
@@ -157,6 +176,7 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
             }}
             onRemoveThumbnail={(index) => handleImageRemove('albumRaw', index)}
             onAddThumbnail={handleImageAdd}
+            onEditingModeChange={onEditingModeChange}
           />
         </div>
       </section>

@@ -166,7 +166,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
   return (
     <div className="rosegarden-theme">
       <div className="invitacion3">
-        <AudioController audioFile="./Songs/joansebastian-masalladeelsol.mp3" />
+        <AudioController audioFile="/Songs/joansebastian-masalladeelsol.mp3" />
         {mostrarSobre && (
           <div className={`sobre ${sobreAbierto ? "abierto" : ""}`} translate="no">
             <div className="up" id="sobre_hoja1"></div>

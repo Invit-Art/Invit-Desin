@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import imagenesXV from "../assets/imagenesXV";
 import imagenes from "../assets/imagenes.js"
 import "./Galery.css";
@@ -38,6 +38,18 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
     }
   }, [previewImages]);
 
+  // Bloquear scroll al abrir modal
+  useEffect(() => {
+    if (modalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [modalOpen]);
+
   const abrirModal = (index) => {
     // Solo abrir modal si NO estamos en modo edición
     if (!isEditingMode) {
@@ -48,38 +60,83 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
 
   const cerrarModal = () => setModalOpen(false);
 
-  // Determinar las imágenes a mostrar (Preview vs Live vs Default)
-  const displayImages = (previewImages && previewImages.length > 0)
-    ? previewImages.map(img => {
-      if (!img) return null;
-      return (typeof img === 'string' ? img : (img.preview || img.url));
-    })
-    : imageKeys.map(key => imagenes[key]);
+  // Memorizar displayImages para evitar cálculos innecesarios y filtrar nulos
+  const displayImages = useMemo(() => {
+    const images = (previewImages && previewImages.length > 0)
+      ? previewImages.map(img => {
+        if (!img) return null;
+        return (typeof img === 'string' ? img : (img.preview || img.url));
+      })
+      : imageKeys.map(key => imagenes[key]);
 
-  const imagenActual = displayImages[currentIndex];
+    // Filtrar nulos para evitar errores 404 en la precarga
+    return images.filter(src => src !== null && src !== undefined);
+  }, [previewImages]);
+
+  // Precarga agresiva con decodificación
+  useEffect(() => {
+    if (displayImages.length > 0) {
+      displayImages.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+        if (img.decode) {
+          img.decode().catch(() => { });
+        }
+      });
+    }
+  }, [displayImages]);
+
+  // Usar una referencia para la imagen actual para evitar parpadeos
+  const imagenActual = displayImages[currentIndex] || "";
+
+  const [prevIndex, setPrevIndex] = useState(null);
 
   const siguienteImagen = (e) => {
     e.stopPropagation();
+    if (animacion) return;
+
+    setPrevIndex(currentIndex);
     setAnimacion("animate-left-out");
+
+    // Cambiamos el índice de la imagen principal inmediatamente
+    const nextIdx = (currentIndex + 1) % displayImages.length;
+    setCurrentIndex(nextIdx);
+
+    // Pequeño delay solo para activar la animación de entrada
     setTimeout(() => {
-      setCurrentIndex((prev) => (prev + 1) % displayImages.length);
       setAnimacion("animate-in");
-    }, 300);
+    }, 10);
+
+    // Limpiar estado de animación después de terminar
+    setTimeout(() => {
+      setAnimacion("");
+      setPrevIndex(null);
+    }, 250);
   };
 
   const imagenAnterior = (e) => {
     e.stopPropagation();
+    if (animacion) return;
+
+    setPrevIndex(currentIndex);
     setAnimacion("animate-right-out");
+
+    const prevIdx = currentIndex === 0 ? displayImages.length - 1 : currentIndex - 1;
+    setCurrentIndex(prevIdx);
+
     setTimeout(() => {
-      setCurrentIndex((prev) =>
-        prev === 0 ? displayImages.length - 1 : prev - 1
-      );
       setAnimacion("animate-in-left");
-    }, 300);
+    }, 10);
+
+    setTimeout(() => {
+      setAnimacion("");
+      setPrevIndex(null);
+    }, 250);
   };
 
+
   useEffect(() => {
-    if (animacion === "animate-in") {
+    if (animacion === "animate-in" || animacion === "animate-in-left") {
       const timeout = setTimeout(() => setAnimacion(""), 300);
       return () => clearTimeout(timeout);
     }
@@ -175,20 +232,39 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
       </AnimacionScroll>
 
       {modalOpen && (
-        <div className="modal-overlay" onClick={cerrarModal}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" onClick={cerrarModal} style={{ cursor: 'zoom-out' }}>
+          <div className="modal" style={{ cursor: 'default' }}>
             <span className="close-btn" onClick={cerrarModal}>
               &times;
             </span>
-            <span className="prev-btn" onClick={imagenAnterior}>
+            <span className="prev-btn" onClick={(e) => { e.stopPropagation(); imagenAnterior(e); }}>
               ‹
             </span>
-            <img
-              className={`modal-img ${animacion}`}
-              src={imagenActual}
-              alt="Imagen ampliada"
-            />
-            <span className="next-btn" onClick={siguienteImagen}>
+            {/* Renderizado persistente (Keep-Alive) de TODAS las imágenes */}
+            {displayImages.map((src, index) => {
+              const isCurrent = index === currentIndex;
+              const isPrev = index === prevIndex;
+
+              return (
+                <img
+                  key={index}
+                  className={`modal-img ${isCurrent ? (animacion.includes('in') ? animacion : 'active') : (isPrev ? (animacion.includes('out') ? animacion : 'inactive') : 'inactive')}`}
+                  src={src}
+                  alt={`Imagen ${index + 1}`}
+                  onClick={(e) => e.stopPropagation()} // Evita que al tocar la imagen se cierre
+                  style={{
+                    position: 'absolute',
+                    zIndex: isCurrent ? 10 : 5,
+                    opacity: isCurrent || isPrev ? 1 : 0,
+                    visibility: isCurrent || isPrev ? 'visible' : 'hidden',
+                    transition: 'opacity 0.2s ease',
+                    pointerEvents: isCurrent ? 'auto' : 'none'
+                  }}
+                  decoding="sync"
+                />
+              );
+            })}
+            <span className="next-btn" onClick={(e) => { e.stopPropagation(); siguienteImagen(e); }}>
               ›
             </span>
           </div>

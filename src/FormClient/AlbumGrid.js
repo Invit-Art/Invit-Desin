@@ -3,7 +3,7 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import CanvaPhotoEditor from '../Component/CanvaPhotoEditor';
 import './FormClient.css';
 
-const AlbumGrid = ({ images, gridState, onGridChange, onRemoveThumbnail, onAddThumbnail }) => {
+const AlbumGrid = ({ images, gridState, onGridChange, onRemoveThumbnail, onAddThumbnail, onEditingModeChange }) => {
     const [localGrid, setLocalGrid] = useState(gridState || Array(9).fill(null));
     const [thumbnails, setThumbnails] = useState(images || []);
     const [isEditingMode, setIsEditingMode] = useState(false); // Global edit mode state
@@ -12,6 +12,13 @@ const AlbumGrid = ({ images, gridState, onGridChange, onRemoveThumbnail, onAddTh
 
     useEffect(() => { setThumbnails(images); }, [images]);
     useEffect(() => { if (gridState) setLocalGrid(gridState); }, [gridState]);
+
+    // Notificar al padre cuando cambia el modo edición
+    useEffect(() => {
+        if (onEditingModeChange) {
+            onEditingModeChange(isEditingMode);
+        }
+    }, [isEditingMode, onEditingModeChange]);
 
     const handleFileChange = (e) => {
         const files = Array.from(e.target.files);
