@@ -2,6 +2,21 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
 
+html,
+body {
+    overflow-x: hidden !important;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
 .form-client-container {
     --gold-main: #C5A059;
     --gold-secondary: #D4AF37;
@@ -17,6 +32,8 @@
 
 .form-client-container * {
     box-sizing: border-box;
+    overflow-wrap: break-word;
+    /* Evita que URLs largas rompan el layout */
 }
 
 .form-client-container {
@@ -26,29 +43,44 @@
     margin: 40px auto;
     padding: 20px;
     max-width: 850px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
 }
 
 .form-client-title {
     text-align: center;
     font-family: 'Playfair Display', serif;
     color: var(--gold-main);
-    font-size: 2.8rem;
-    margin-bottom: 50px;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    /* Tamaño fluido */
+    margin-bottom: clamp(30px, 8vw, 50px);
     letter-spacing: 1px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.2;
 }
 
 /* SECCIONES ESTILO DATAFORM */
 .form-client-container section,
 .form-client-container .section-container {
     background: var(--white);
-    border-radius: var(--border-radius);
-    padding: 35px;
-    box-shadow: var(--shadow);
-    border-left: 6px solid var(--gold-main);
-    margin-bottom: 30px;
+    border-radius: 16px;
+    padding: clamp(20px, 4vw, 35px);
+    /* Padding fluido */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05), 0 5px 15px rgba(0, 0, 0, 0.02);
+    border-left: 5px solid var(--gold-main);
+    margin-bottom: clamp(20px, 5vw, 35px);
     border-top: none;
     border-right: none;
     border-bottom: none;
+    box-sizing: border-box;
+    width: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-client-container section:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
 .form-client-container .section-header {
@@ -168,16 +200,20 @@
 .form-client-container .btn-gold {
     background: linear-gradient(135deg, var(--gold-main), var(--gold-secondary));
     color: var(--white);
-    padding: 16px 45px;
+    padding: 14px 40px;
+    /* Reducido de 60px para que no sean tan largos */
     border: none;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+    display: inline-block;
+    min-width: 180px;
+    /* Reducido de 220px */
 }
 
 .form-client-container .btn-gold:hover {
@@ -188,15 +224,18 @@
 .form-client-container .btn-outline-gold {
     background: transparent;
     color: var(--gold-main);
-    padding: 14px 40px;
-    border: 2px solid var(--gold-main);
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 1rem;
+    padding: 12px 35px;
+    /* Reducido de 55px */
+    border: 1.5px solid var(--gold-main);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    min-width: 180px;
+    /* Reducido de 220px */
 }
 
 .form-client-container .btn-outline-gold:hover {
@@ -577,13 +616,39 @@
     .form-client-container .btn-gold,
     .form-client-container .btn-outline-gold {
         width: 100%;
-        padding: 14px;
-        font-size: 0.95rem;
+        padding: 15px 20px;
+        font-size: 0.85rem;
+        min-width: auto;
     }
 
     .form-client-container .form-sub-group {
-        padding-left: 12px;
-        margin-left: 5px;
+        padding-left: 10px;
+        margin-left: 2px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Ajustes específicos para pantallas muy pequeñas */
+    @media (max-width: 480px) {
+        .form-client-container {
+            padding: 10px;
+            margin: 10px auto;
+        }
+
+        .form-client-container section {
+            padding: 20px 15px;
+        }
+
+        .btn-container {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-client-container .btn-gold,
+        .form-client-container .btn-outline-gold {
+            width: 100%;
+            min-width: 0;
+        }
     }
 
     .form-client-container .galeria-layout-grid {
@@ -656,7 +721,8 @@
     }
 
     .form-client-container .preview-box {
-        width: calc(33.33% - 10px);
+        width: calc(32% - 10px);
+        /* Margen de seguridad para redondeo */
         aspect-ratio: 1;
         height: auto;
     }
@@ -696,8 +762,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(5px);
     z-index: 11000;
@@ -781,8 +847,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     background: white;
     z-index: 12000;
     display: flex;

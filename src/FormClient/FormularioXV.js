@@ -88,7 +88,7 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
                 />
               </>
             ) : (
-              <div style={{ background: '#ffffffff', padding: '15px', borderRadius: '5px' }}>
+              <div style={{ background: '#ffffffff', padding: '15px', borderRadius: '5px', boxSizing: 'border-box', width: '100%' }}>
                 <p style={{ color: '#D4AF37', fontWeight: 'bold' }}>La ceremonia se llevará a cabo en el lugar del evento.</p>
                 <FormInput
                   label="Hora de la Ceremonia"
@@ -155,7 +155,8 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
             marginBottom: '20px',
             border: '1px solid #e9ecef',
             fontSize: '0.9rem',
-            color: '#495057'
+            color: '#495057',
+            boxSizing: 'border-box'
           }}>
             <p style={{ marginBottom: '10px', fontWeight: 'bold', color: '#D4AF37' }}>¿Cómo funciona el álbum?</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
@@ -247,7 +248,7 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
                 )}
 
                 {state.metodoWishlist === 'sistema' && (
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-light)', fontStyle: 'italic', paddingLeft: '20px', borderLeft: '2px solid var(--gold-secondary)', marginTop: '10px' }}>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-light)', fontStyle: 'italic', paddingLeft: '20px', borderLeft: '2px solid var(--gold-secondary)', marginTop: '10px', boxSizing: 'border-box' }}>
                     ¡Perfecto! Te contactaremos y nosotros generaremos un espacio en tu invitación para que los invitados vean tu lista de regalos sugerida.
                   </p>
                 )}
@@ -351,7 +352,7 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
         {state.mostrarItinerario && (
           <div className="form-sub-group">
             {/* Botones de Acceso Rápido */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px', width: '100%', boxSizing: 'border-box' }}>
               {[
                 { label: 'Misa', icono: 'iglesia2' },
                 { label: 'Recepción', icono: 'recepcion2' },
@@ -506,7 +507,7 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
               };
               if (state.codigoVestimenta && descriptions[state.codigoVestimenta]) {
                 return (
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-light)', fontStyle: 'italic', padding: '10px', background: '#f9f9f9', borderRadius: '5px', marginTop: '10px' }}>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-light)', fontStyle: 'italic', padding: '10px', background: '#f9f9f9', borderRadius: '5px', marginTop: '10px', boxSizing: 'border-box' }}>
                     <strong>Sugerencia para invitados:</strong> {descriptions[state.codigoVestimenta]}
                   </p>
                 );

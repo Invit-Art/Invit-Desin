@@ -822,22 +822,76 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
         <div className="form-client-container">
             <h1 className="form-client-title">Personaliza tu Invitación</h1>
 
-            {/* Selector de Prueba (Solo para Desarrollo)
-            <div style={{ marginBottom: '20px', textAlign: 'center', background: '#fcf8e3', padding: '10px', borderRadius: '8px', border: '1px solid #faebcc' }}>
-                <span style={{ marginRight: '10px', fontWeight: 'bold' }}>Modo de Prueba:</span>
-                <select
-                    value={tipoEvento}
-                    onChange={(e) => setTipoEvento(e.target.value)}
-                    style={{ padding: '5px', borderRadius: '4px', border: '1px solid var(--gold)' }}
-                >
-                    <option value="boda">Boda</option>
-                    <option value="xv">XV Años</option>
-                    <option value="bautizo">Bautizo</option>
-                    <option value="cumple">Cumpleaños</option>
-                    <option value="babyshower">Baby Shower</option>
-                </select>
-                <p style={{ fontSize: '12px', color: '#8a6d3b', marginTop: '5px' }}>También puedes usar el URL: <code>?tipo=boda</code></p>
-            </div> */}
+            {/* Información del pedido (Solo Lectura) */}
+            <div className="order-info-grid" style={{
+                display: 'grid',
+                width: '100%',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+                gap: '20px',
+                marginBottom: '40px',
+                padding: '20px',
+                background: 'rgba(197, 160, 89, 0.05)',
+                borderRadius: '12px',
+                border: '1px solid rgba(197, 160, 89, 0.2)',
+                boxSizing: 'border-box'
+            }}>
+                <div className="info-item">
+                    <label style={{
+                        display: 'block',
+                        color: '#C5A059',
+                        fontSize: '0.8rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px',
+                        marginBottom: '8px',
+                        fontWeight: '600'
+                    }}>Categoría de Evento</label>
+                    <input
+                        type="text"
+                        value={accessData?.tipoEvento?.toUpperCase() || 'XV AÑOS'}
+                        readOnly
+                        style={{
+                            width: '100%',
+                            padding: '12px 15px',
+                            background: 'white',
+                            border: '1px solid #e2e2e2',
+                            borderRadius: '8px',
+                            color: '#333',
+                            fontSize: '1rem',
+                            cursor: 'not-allowed',
+                            boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
+                            boxSizing: 'border-box'
+                        }}
+                    />
+                </div>
+                <div className="info-item">
+                    <label style={{
+                        display: 'block',
+                        color: '#C5A059',
+                        fontSize: '0.8rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px',
+                        marginBottom: '8px',
+                        fontWeight: '600'
+                    }}>Diseño Seleccionado</label>
+                    <input
+                        type="text"
+                        value={accessData?.tipoInvitacion || 'RoseGarden'}
+                        readOnly
+                        style={{
+                            width: '100%',
+                            padding: '12px 15px',
+                            background: 'white',
+                            border: '1px solid #e2e2e2',
+                            borderRadius: '8px',
+                            color: '#333',
+                            fontSize: '1rem',
+                            cursor: 'not-allowed',
+                            boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.02)',
+                            boxSizing: 'border-box'
+                        }}
+                    />
+                </div>
+            </div>
 
             <form ref={formRef} onSubmit={(e) => e.preventDefault()}>
                 {renderForm()}

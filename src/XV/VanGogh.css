@@ -46,7 +46,7 @@
     /* FRASE */
     --frase: 6.5dvw;
     --frase-fuente: "Pinyon Script", cursive;
-    --frase-ancho: 80%;
+    --frase-ancho: 90%;
 
     /* SUBTITULOS */
     --subtitulos: 5vw;
@@ -89,9 +89,10 @@
     --icono-itinerario-size: 9vw;
 
     /* ITINERARIO */
-    --itinerario-silueta-evento: rgba(255, 100, 100, 0.175);
+    --itinerario-silueta-evento: rgba(255, 255, 255, 0.4);
     --itinerario-silueta-icono: #fff;
     --itinerario-hora: #fff;
+    --itinerario-textos-color: #fff;
 
 
     /* BOCINA */
@@ -213,7 +214,6 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 8;
-    /* filter: hue-rotate(0deg); */
 }
 
 .vangogh-theme .sobre .up {
@@ -359,11 +359,8 @@
 .vangogh-theme .invit {
     display: flex;
     justify-content: center;
-    /* Centra horizontalmente */
     align-items: center;
-    /* Centra verticalmente */
     width: 100%;
-    /* Asegura que ocupe todo el ancho disponible */
     text-align: center;
     font-family: var(--nombre-fuente);
     font-size: 10vw;
@@ -372,7 +369,7 @@
     text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
     color: #fff;
     line-height: 1;
-    margin-top: -10%;
+    margin-top: 5%;
 }
 
 .vangogh-theme .nombre-centrado h4.portada {
@@ -658,15 +655,6 @@ h2.nombre-principal {
     top: -15%;
 }
 
-.vangogh-theme .Date {
-    display: flex;
-    justify-content: flex-start;
-    position: relative;
-    left: 70%;
-    transform: translateX(-50%);
-    width: 100%;
-    margin-bottom: 4rem;
-}
 
 /* MARK: Frase */
 .vangogh-theme .frase {
@@ -1279,7 +1267,6 @@ h2.nombre-principal {
 }
 
 /* MARK: Itinerario */
-/* ITINERARIO */
 .vangogh-theme .itinerario {
     z-index: var(--contenido);
     width: 70%;
@@ -1297,7 +1284,7 @@ h2.nombre-principal {
     grid-template-columns: 45% 45%;
     column-gap: 10%;
     margin-top: 2vw;
-    background: var(--itinerario-silueta-evento);
+    background: rgba(185, 185, 185, 0.4);
     border-radius: 5vw;
     padding: 3vw;
     backdrop-filter: blur(1vw);
@@ -1334,7 +1321,8 @@ h2.nombre-principal {
 
 .vangogh-theme .itinerario .evento .item .nombre {
     font-size: var(--textos);
-    color: var(--textos-color);
+    color: var(--itinerario-textos-color);
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
     font-family: var(--textos-fuente);
     margin: auto;
 }
@@ -1342,6 +1330,7 @@ h2.nombre-principal {
 .vangogh-theme .itinerario .evento .item .hora {
     font-size: var(--subtitulos);
     color: var(--itinerario-hora);
+    text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
     font-family: var(--subtitulos-fuente);
     margin: auto;
 }
@@ -1475,66 +1464,83 @@ h2.nombre-principal {
     z-index: var(--contenido);
     font-family: var(--subtitulos-fuente);
     font-weight: 800;
-    font-size: var(--boton);
+    font-size: 0.9rem;
     text-shadow: none;
-    margin: auto;
-    margin-top: 5dvw;
-    margin-bottom: 2dvw;
-    background: var(--boton-color);
-    color: var(--boton-texto-color);
-    padding: 2dvw 4dvw;
-    border-radius: 2dvw;
-    width: 25%;
+    margin: 1rem auto;
+    background: var(--color-dorado);
+    color: #fff;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.vangogh-theme .MesaRegalos .boton-copiar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 
 /* MARK: Banco2 */
 .vangogh-theme .cash-card {
-    display: Flex;
-    justify-content: center;
-    align-items: center;
+    display: flex;
     flex-direction: column;
+    align-items: center;
     background-color: #ffffff;
-    padding: 1rem;
-    margin-Bottom: 5rem;
-    border-radius: 1rem;
-    max-width: 500px;
-    width: 90%;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem 1.5rem;
+    margin: 2rem auto 4rem auto;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 85%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     text-align: center;
-    font-family: 'Segoe UI', sans-serif;
+    border: 1px solid rgba(196, 134, 2, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.vangogh-theme .cash-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--color-dorado);
 }
 
 .vangogh-theme .cash-title {
     font-family: 'Georgia', serif;
-    font-size: 1.5rem;
-    color: #a74c4cff;
-    /* dorado elegante */
-    margin-bottom: 1rem;
-}
-
-.vangogh-theme .cash-subtitle {
-    font-size: 1rem;
-    color: #1a2a3a;
-    /* azul marino */
-    margin-bottom: 2rem;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
 }
 
 .vangogh-theme .cash-details {
-    display: Flex;
-    justify-content: center;
-    align-items: center;
+    display: flex;
     flex-direction: column;
-    text-align: center;
-    color: #1a2a3a;
+    gap: 1rem;
+    width: 100%;
+    color: #444;
+}
+
+.vangogh-theme .cash-details p {
+    margin: 0;
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.4;
 }
 
 .vangogh-theme .label {
-    font-weight: bold;
-    font-size: 1rem;
-    color: #a74c4cff;
+    font-weight: 700;
+    color: #c48602;
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
 }
 
 /* MARK: Despedida */
@@ -1695,6 +1701,15 @@ h2.nombre-principal {
     font-size: 3vw;
 }
 
+.vangogh-theme .Date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
 .vangogh-theme .confirmacion-asistencia select {
     border-radius: 2vw;
     font-size: 3vw;
@@ -1704,7 +1719,9 @@ h2.nombre-principal {
 
 /* MARK: MSG Final */
 .vangogh-theme .MSGfinal {
-    height: 85dvh;
+    height: auto;
+    min-height: 40dvh;
+    padding-top: 10%;
     display: flex;
     justify-content: center;
     /* Centra verticalmente */
@@ -1715,6 +1732,12 @@ h2.nombre-principal {
     color: #fff;
     font-family: 'Cormorant Garamond', serif;
     z-index: 1;
+}
+
+.vangogh-theme .MSGfinal-full {
+    height: 100dvh;
+    min-height: 100dvh;
+    justify-content: center;
 }
 
 
@@ -1805,4 +1828,72 @@ h2.nombre-principal {
     z-index: 1000;
     transition: opacity 5s ease-out;
     /* 📌 Suavizar la desaparición */
+}
+
+/* MARK: Vestimenta Custom */
+.vangogh-theme .vestimenta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.vangogh-theme .vestimenta .icono-inv {
+    margin: 5% auto !important;
+}
+
+.vangogh-theme .vestimenta-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.vangogh-theme .vestimenta-icon {
+    width: 80px;
+    height: 80px;
+    background-color: #fff;
+    /* This defines the color of the mask */
+    mask-image: url('../assets/media/invitacion1/vestimenta.png');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-image: url('../assets/media/invitacion1/vestimenta.png');
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+}
+
+.vangogh-theme .vestimenta-tipo {
+    color: #fff !important;
+    font-family: var(--nombre-fuente);
+    font-size: 10vw;
+    margin-top: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.vangogh-theme .vestimenta-desc {
+    color: #fff !important;
+    font-size: 4vw;
+    width: 80%;
+    margin: auto;
+}
+
+/* MARK: RSVP Button Overrides */
+.vangogh-theme .style button.Confirmar1,
+.vangogh-theme .style button.No-asistir1 {
+    background-color: var(--color-principal) !important;
+    border: 2px solid #fff !important;
+    color: #fff !important;
+    font-family: var(--subtitulos-fuente);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.vangogh-theme .style button.Confirmar1:active,
+.vangogh-theme .style button.No-asistir1:active {
+    background-color: #fff !important;
+    color: var(--color-principal) !important;
 }

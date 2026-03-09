@@ -6,18 +6,28 @@ import IframeContent from './IframeContent';
 // Mapeo de componentes por diseño
 const COMPONENTS_MAP = {
     'rosegarden': RoseGarden2,
+    'RoseGarden': RoseGarden2,
     'vangogh': VanGogh,
+    'VanGogh': VanGogh,
     // Agregar más diseños aquí
 };
 
 const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
-    const { portada, album, separadores, diseño } = data; // Asumimos que podría venir un campo 'diseño' o usamos lógica por defecto
+    // Buscamos tanto 'tipoInvitacion' como el antiguo 'diseño'
+    const { portada, album, separadores, diseño, tipoInvitacion } = data;
+    const template = tipoInvitacion || diseño || 'RoseGarden';
 
     // Lógica para determinar el componente de la invitación
     const getInvitationComponent = () => {
         // 1. Si hay un diseño explícito en los datos, usarlo
-        if (diseño && COMPONENTS_MAP[diseño.toLowerCase()]) {
-            const Component = COMPONENTS_MAP[diseño.toLowerCase()];
+        if (template && COMPONENTS_MAP[template]) {
+            const Component = COMPONENTS_MAP[template];
+            return <Component previewData={data} />;
+        }
+
+        // Fallback para minúsculas
+        if (template && COMPONENTS_MAP[template.toLowerCase()]) {
+            const Component = COMPONENTS_MAP[template.toLowerCase()];
             return <Component previewData={data} />;
         }
 
@@ -25,7 +35,7 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
         // Por ahora, default a RoseGarden2 para XV
         if (tipoEvento === 'xv') return <RoseGarden2 previewData={data} />;
 
-        // Retornar un default genérico o null
+        // Retornar un default genérico
         return <RoseGarden2 previewData={data} />;
     };
 
@@ -68,8 +78,8 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
             position: 'fixed',
             top: 0,
             left: 0,
-            width: '100vw',
-            height: '100vh',
+            width: '100%',
+            height: '100%',
             backgroundColor: 'rgba(0,0,0,0.8)',
             display: 'flex',
             justifyContent: 'center',
@@ -79,8 +89,8 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
                 className={tipoEvento === 'xv' ? "modal-fullscreen-isolated" : "modal-frame"}
                 onClick={e => e.stopPropagation()}
                 style={tipoEvento === 'xv' ? {
-                    width: '100vw',
-                    height: '100vh',
+                    width: '100%',
+                    height: '100%',
                     background: 'white',
                     overflow: 'hidden',
                     borderRadius: 0,

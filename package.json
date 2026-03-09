@@ -29,8 +29,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
-    "postbuild": "react-snap",
+    "build": "set GENERATE_SOURCEMAP=false&& react-scripts build",
+    "postbuild": "javascript-obfuscator ./build/static/js --output ./build/static/js --compact true --self-defending true --control-flow-flattening true --string-array true --string-array-encoding 'base64' --unicode-escape-sequence true",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "convert-images": "node convert.js"
@@ -53,5 +53,8 @@
       "last 1 safari version"
     ]
   },
-  "proxy": "https://us-central1-invitdesingart-invitations.cloudfunctions.net"
+  "proxy": "https://us-central1-invitdesingart-invitations.cloudfunctions.net",
+  "devDependencies": {
+    "javascript-obfuscator": "^5.3.0"
+  }
 }
