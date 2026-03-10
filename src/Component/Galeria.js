@@ -112,8 +112,11 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
           // Entra al viewport al hacer scroll hacia abajo → activar animación
           setGaleriaVisible(true);
         } else if (!entry.isIntersecting) {
-          // Sale del viewport → resetear para que re-anime al volver a bajar
-          setGaleriaVisible(false);
+          // Si sale por ABAJO (boundingClientRect.top > 0), reseteamos para que vuelva a animar al bajar
+          if (entry.boundingClientRect.top > 0) {
+            setGaleriaVisible(false);
+          }
+          // Si sale por ARRIBA, no hacemos nada, dejándolo activo para que al bajar de nuevo esté fijo.
         }
       },
       { threshold: 0.05 }

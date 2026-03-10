@@ -125,19 +125,78 @@ const copiarClabeInter = () => {
 };
 
 // Componente Ubicacion
-const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => (
-    <div className="rosegarden-theme">
-        <a className="ubicacion" href={link} target="_blank" rel="noopener noreferrer">
-            <div>
-                <img className="foto aparecer" src={imagen} alt={`Ubicación: ${titulo}`} />
-                <p className="lugar">{titulo}</p>
-                <span className="direccion">{direccion}</span>
-                <span className="hora aparecer">{hora}</span>
-                <div className="boton aparecer">Ir al Mapa</div>
-            </div>
-        </a>
-    </div>
-);
+const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
+    const srcImagenInicial = Array.isArray(imagen) && imagen.length > 0
+        ? (imagen[0]?.url || imagen[0])
+        : imagen;
+
+    const [imgSrc, setImgSrc] = React.useState(srcImagenInicial || null);
+    const [finalTitulo, setFinalTitulo] = React.useState(titulo);
+    const [finalDireccion, setFinalDireccion] = React.useState(direccion);
+
+    React.useEffect(() => {
+        // Imagen válida = URL de Firebase Storage u otra URL https que no sea placeholder de Maps
+        const isValidUrl = srcImagenInicial &&
+            typeof srcImagenInicial === 'string' &&
+            srcImagenInicial.startsWith('http') &&
+            !srcImagenInicial.includes('maps.googleapis.com');
+
+        if (isValidUrl) {
+            setImgSrc(srcImagenInicial);
+        } else if (titulo || link) {
+            // No hay imagen válida → buscar via API
+            const fetchMapPhoto = async () => {
+                try {
+                    const response = await fetch(
+                        `/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`
+                    );
+                    if (response.ok) {
+                        const result = await response.json();
+                        if (result.photoUrl) setImgSrc(result.photoUrl);
+                        if (result.name && !titulo) setFinalTitulo(result.name);
+                        if (result.address && !direccion) setFinalDireccion(result.address);
+                    }
+                } catch (err) {
+                    console.error('[RoseGarden2] Error obteniendo foto de ubicación:', err);
+                }
+            };
+            fetchMapPhoto();
+        }
+    }, [titulo, link, srcImagenInicial]);
+
+    return (
+        <div className="rosegarden-theme">
+            <a className="ubicacion" href={link} target="_blank" rel="noopener noreferrer">
+                <div>
+                    {imgSrc ? (
+                        <img
+                            className="foto aparecer"
+                            src={imgSrc}
+                            alt={`Ubicación: ${finalTitulo}`}
+                            onError={(e) => {
+                                console.warn(`[RoseGarden2] Error cargando imagen de API para ${finalTitulo}. Cayendo a versión original.`);
+                                if (imgSrc !== srcImagenInicial && srcImagenInicial) {
+                                    setImgSrc(srcImagenInicial);
+                                } else {
+                                    // Si no hay default, forzar ocultarlo para no mostrar icono roto
+                                    e.target.style.display = 'none';
+                                }
+                            }}
+                        />
+                    ) : (
+                        <div className="foto aparecer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#e0e0e0' }} >
+                            <span>🌍 Cargando Mapa...</span>
+                        </div>
+                    )}
+                    <p className="lugar">{finalTitulo || titulo}</p>
+                    <span className="direccion">{finalDireccion || direccion}</span>
+                    <span className="hora aparecer">{hora}</span>
+                    <div className="boton aparecer">Ir al Mapa</div>
+                </div>
+            </a>
+        </div>
+    );
+};
 
 const ConfirmacionMemo = React.memo(Confirmacion);
 
@@ -525,7 +584,8 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
 
                         setCodigoVestimenta({
                             mostrar: data.agregarCodigoVestimenta === true || data.agregarCodigoVestimenta === "true",
-                            texto: data.codigoVestimenta || ""
+                            tipo: data.codigoVestimenta || "",
+                            detalle: data.codigoVestimentaDetalle || ""
                         });
 
                         setMostrarItinerario(data.mostrarItinerario === true || data.mostrarItinerario === "true");
@@ -672,7 +732,8 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
 
                         setCodigoVestimenta({
                             mostrar: data.agregarCodigoVestimenta === true || data.agregarCodigoVestimenta === "true",
-                            texto: data.codigoVestimenta || ""
+                            tipo: data.codigoVestimenta || "",
+                            detalle: data.codigoVestimentaDetalle || ""
                         });
 
                         setMostrarItinerario(data.mostrarItinerario === true || data.mostrarItinerario === "true");

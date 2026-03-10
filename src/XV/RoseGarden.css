@@ -35,7 +35,7 @@
     --nombre-evento-color: #fff;
 
     /* NOMBRE O NOMBRES */
-    --nombre: clamp(8vw, 161pt, 21vw);
+    --nombre: clamp(8vw, 160pt, 20vw);
     --nombre-fuente: "Pinyon Script", cursive;
     --nombre-color: #fff;
 
@@ -138,61 +138,61 @@
 
 /* Right to Left */
 .show-n-x {
-    opacity: 0;
-    transform: translateX(150px);
-    transition: all 2s ease;
+    opacity: 0 !important;
+    transform: translateX(150px) !important;
+    transition: 2s ease !important;
 }
 
 .active-n-x {
-    transform: translateX(0px);
-    opacity: 1;
+    transform: translateX(0px) !important;
+    opacity: 1 !important;
 }
 
 /*Pasitive X Left to Right */
 .show-p-x {
-    opacity: 0;
-    transform: translateX(-150px);
-    transition: all 2s ease;
+    opacity: 0 !important;
+    transform: translateX(-150px) !important;
+    transition: 2s ease !important;
 }
 
 .active-p-x {
-    transform: translateX(0px);
-    opacity: 1;
+    transform: translateX(0px) !important;
+    opacity: 1 !important;
 }
 
 
 /*Positive Y Bottom to Top */
 .show-p-y {
-    opacity: 0;
-    transform: translateY(150px);
-    transition: all 2s ease;
+    opacity: 0 !important;
+    transform: translateY(150px) !important;
+    transition: 2s ease !important;
 }
 
 .active-p-y {
-    transform: translateY(0px);
-    opacity: 1;
+    transform: translateY(0px) !important;
+    opacity: 1 !important;
 }
 
 /*Negative Y Top to Bottom */
 .show-n-y {
-    opacity: 0;
-    transform: translateY(-150px);
-    transition: all 2s ease;
+    opacity: 0 !important;
+    transform: translateY(-150px) !important;
+    transition: 2s ease !important;
 }
 
 .active-n-y {
-    transform: translateY(0px);
-    opacity: 1;
+    transform: translateY(0px) !important;
+    opacity: 1 !important;
 }
 
 /*None to Show */
 .show {
-    opacity: 0;
-    transition: all 4s ease;
+    opacity: 0 !important;
+    transition: 4s ease !important;
 }
 
 .active {
-    opacity: 1;
+    opacity: 1 !important;
 }
 
 /* MARK: Decoraciones */
@@ -378,7 +378,7 @@
 
 .rosegarden-theme h5.click {
     transform: translate(-50%, -50%);
-    top: 50%;
+    top: 40%;
     left: 50%;
     width: 70%;
     text-align: center;
@@ -468,9 +468,7 @@
     font-size: var(--nombre);
     color: var(--nombre-color);
     text-align: center;
-    padding: 0px 0px;
-    margin-top: 20px;
-    margin-bottom: 10px;
+    margin: 10px 0px 20px;
     z-index: 1;
 }
 
@@ -673,8 +671,9 @@
     display: flex;
     justify-content: flex-start;
     position: relative;
-    left: 46%;
+    right: 5%;
     transform: translateX(-50%);
+    transform: scale(0.85);
     width: 90%;
     margin-bottom: 4rem;
 }
@@ -934,7 +933,7 @@
 
 .rosegarden-theme .cuenta .numero {
     font-size: 6vw;
-    font-weight: 900;
+    font-weight: 500;
     margin-right: 2vw;
 }
 
@@ -1374,7 +1373,7 @@ body[style*="overflow: hidden"] .btn-music {
 }
 
 .rosegarden-theme .MesaRegalos .Nota {
-    font-size: 3.5vw;
+    font-size: 4.5vw;
     margin-top: 20px;
     margin-bottom: 5rem;
 }
@@ -1706,8 +1705,8 @@ body[style*="overflow: hidden"] .btn-music {
     outline: none;
     position: absolute;
     object-fit: contain;
-    width: 16dvw;
-    height: 16dvw;
+    width: 12dvw;
+    height: 12dvw;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.9);
     padding: 5px;

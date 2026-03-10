@@ -968,7 +968,12 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
             {showPreview && (
                 <ModalPrevisualizacion
                     onClose={() => setShowPreview(false)}
-                    data={{ ...state, ...previewEnrichedData }} // Fusionamos estado + datos de API
+                    data={{
+                        ...state,
+                        ...previewEnrichedData,
+                        tipoInvitacion: accessData?.tipoInvitacion,
+                        diseño: accessData?.plantilla || accessData?.diseño
+                    }}
                     tipoEvento={tipoEvento}
                 />
             )}

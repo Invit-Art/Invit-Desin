@@ -22,7 +22,7 @@ const formatTime = (timeStr) => {
   const [hours, minutes] = timeStr.split(":");
   if (hours && minutes) {
     let h = parseInt(hours);
-    const ampm = h >= 12 ? "PM" : "AM";
+    const ampm = h >= 12 ? "pm" : "am";
     h = h % 12 || 12;
     return `${h}:${minutes} ${ampm}`;
   }

@@ -200,8 +200,10 @@ function RoseGarden({ totalInvitadosInvitacion }) {
 
         {/* Contenido cargado desde el inicio pero oculto hasta abrir el sobre */}
         <div
+          key={sobreAbierto ? "open" : "closed"}
           className="contenido invitacion3-tema" translate="no"
           style={{
+            display: sobreAbierto ? "block" : "none",
             opacity: sobreAbierto ? 1 : 0,
             pointerEvents: sobreAbierto ? "auto" : "none",
             transition: "opacity 0.5s ease"
@@ -282,7 +284,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
                 <h1 className="ImportantINF">Información Importante</h1>
                 <h1 className="informacion" >Les invitamos a acompañarnos en la misa,
                   que tendrá lugar en el salón de fiestas como parte de nuestra celebración.</h1>
-                <p className="hora2">Hora: 14:30 pm</p>
+                <p className="hora2">Hora: 2:30 pm</p>
               </div>
             </AnimacionScroll>
 
@@ -292,7 +294,7 @@ function RoseGarden({ totalInvitadosInvitacion }) {
               <Ubicacion
                 titulo="Jardín El Paraíso"
                 direccion="Av Ignacio Zaragoza 9, Sta Maria Tianguistengo, 54710 Cuautitlán Izcalli, Méx."
-                hora="16:00 PM"
+                hora="4:00 pm"
                 imagen={imagenes.Salon22}
                 link="https://maps.app.goo.gl/j22ygmXXVu367w5u5"
               />

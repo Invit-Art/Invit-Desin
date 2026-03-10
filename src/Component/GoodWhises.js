@@ -27,9 +27,9 @@ const GoodWhises = ({
       borderRadius: '1rem',
       boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
       width: '90%',
-      maxWidth: '500px',
+      maxWidth: '220px',
       marginBottom: '5rem',
-      marginLeft: '1rem',
+      margin: '0 auto 5rem auto',
     },
     titulo: {
       fontSize: '1rem',
