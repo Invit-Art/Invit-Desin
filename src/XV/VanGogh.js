@@ -125,34 +125,59 @@ const copiarClabeInter = () => {
     .catch((err) => console.error("Error al copiar: ", err));
 };
 
+// Componente Ubicacion
 const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
-  // LOG de depuración para cada ubicación renderizada
-  console.log(`🗺️ [VanGogh] Renderizando Ubicación: ${titulo}`, { imagen, link });
+  const srcImagenInicial = Array.isArray(imagen) && imagen.length > 0
+    ? (imagen[0]?.url || imagen[0])
+    : imagen;
+
+  const [imgSrc, setImgSrc] = React.useState(srcImagenInicial);
+  const [finalTitulo, setFinalTitulo] = React.useState(titulo);
+  const [finalDireccion, setFinalDireccion] = React.useState(direccion);
+
+  React.useEffect(() => {
+    const fetchMapOriginal = async () => {
+      // Si la imagen es un blob local o una cadena vacía, no cancelamos la búsqueda:
+      const hasValidImage = srcImagenInicial && typeof srcImagenInicial === 'string' && srcImagenInicial.startsWith('http') && !srcImagenInicial.includes('maps.googleapis.com');
+
+      if (!hasValidImage && (titulo || link)) {
+        try {
+          const response = await fetch(`/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
+          if (response.ok) {
+            const result = await response.json();
+            if (result.photoUrl) setImgSrc(result.photoUrl);
+            if (result.name) setFinalTitulo(result.name);
+            if (result.address) setFinalDireccion(result.address);
+          }
+        } catch (err) {
+          console.error("Error fetching map photo:", err);
+        }
+      } else {
+        setImgSrc(srcImagenInicial);
+      }
+    };
+
+    fetchMapOriginal();
+  }, [titulo, link, srcImagenInicial]);
 
   return (
     <div className="vangogh-theme">
       <a className="ubicacion" href={link || "#"} target="_blank" rel="noopener noreferrer">
         <div>
-          {imagen && (
+          {imgSrc && (
             <img
-              className="foto"
-              src={imagen}
-              alt={`Ubicación: ${titulo}`}
+              className="foto aparecer"
+              src={imgSrc}
+              alt={`Ubicación: ${finalTitulo}`}
               onError={(e) => {
-                console.error(`❌ [VanGogh] Error al cargar imagen de ${titulo}:`, imagen);
-                // Fallback local si el src falla (evita imagen rota)
-                if (titulo?.toLowerCase().includes("misa") || titulo?.toLowerCase().includes("ceremonia")) {
-                  e.target.src = imagenesXV.IglesiaXV;
-                } else {
-                  e.target.src = imagenesXV.evento2;
-                }
+                console.error(`❌ [VanGogh] Error al cargar imagen de ${finalTitulo}:`, imgSrc);
               }}
             />
           )}
-          <p className="lugar">{titulo || "Ubicación"}</p>
-          <span className="direccion">{direccion}</span>
-          <span className="hora">{hora}</span>
-          <div className="boton">Ir al Mapa</div>
+          <p className="lugar">{finalTitulo || "Ubicación"}</p>
+          <span className="direccion">{finalDireccion}</span>
+          <span className="hora aparecer">{hora}</span>
+          <div className="boton aparecer">Ir al Mapa</div>
         </div>
       </a>
     </div>

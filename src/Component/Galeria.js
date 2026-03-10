@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import imagenesXV from "../assets/imagenesXV";
 import imagenes from "../assets/imagenes.js"
 import "./Galery.css";
-import AnimacionScroll from "./AnimacionScroll";
 import CanvaPhotoEditor from "./CanvaPhotoEditor";
 
 const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
@@ -17,8 +16,11 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [animacion, setAnimacion] = useState("");
-  const [isEditingMode, setIsEditingMode] = useState(false); // Global edit mode state
-  const [editingIndex, setEditingIndex] = useState(null); // Track which specific photo is being edited
+  const [isEditingMode, setIsEditingMode] = useState(false);
+  const [editingIndex, setEditingIndex] = useState(null);
+  const [galeriaVisible, setGaleriaVisible] = useState(false);
+  const containerRef = useRef(null);
+  const prevScrollY = useRef(0);
 
   // Estado local para los ajustes de cada imagen en la galería
   const [ajustes, setAjustes] = useState({});
@@ -60,18 +62,27 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
 
   const cerrarModal = () => setModalOpen(false);
 
-  // Memorizar displayImages para evitar cálculos innecesarios y filtrar nulos
-  const displayImages = useMemo(() => {
-    const images = (previewImages && previewImages.length > 0)
-      ? previewImages.map(img => {
+  // Para el GRID: mantener exactamente 9 slots con los valores en su posición original
+  // Esto es CRÍTICO para que el nth-child del CSS funcione correctamente.
+  const gridImages = useMemo(() => {
+    const TOTAL_SLOTS = 9;
+    if (previewImages && previewImages.length > 0) {
+      const mapped = previewImages.map(img => {
         if (!img) return null;
-        return (typeof img === 'string' ? img : (img.preview || img.url));
-      })
-      : imageKeys.map(key => imagenes[key]);
-
-    // Filtrar nulos para evitar errores 404 en la precarga
-    return images.filter(src => src !== null && src !== undefined);
+        return (typeof img === 'string' ? img : (img.preview || img.url || null));
+      });
+      // Rellenar hasta 9 slots con null si hacen falta
+      while (mapped.length < TOTAL_SLOTS) mapped.push(null);
+      return mapped.slice(0, TOTAL_SLOTS);
+    }
+    // Modo demo: usar imágenes de assets
+    return imageKeys.map(key => imagenes[key] || null);
   }, [previewImages]);
+
+  // Para el MODAL lightbox: solo las imágenes válidas (sin nulls)
+  const displayImages = useMemo(() => {
+    return gridImages.filter(src => src !== null && src !== undefined && typeof src === 'string' && src.trim() !== "");
+  }, [gridImages]);
 
   // Precarga agresiva con decodificación
   useEffect(() => {
@@ -85,6 +96,32 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
       });
     }
   }, [displayImages]);
+
+  // IntersectionObserver para animar items individualmente al hacer scroll
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const currentY = window.scrollY;
+        const scrollingDown = currentY >= prevScrollY.current;
+        prevScrollY.current = currentY;
+
+        if (entry.isIntersecting && scrollingDown) {
+          // Entra al viewport al hacer scroll hacia abajo → activar animación
+          setGaleriaVisible(true);
+        } else if (!entry.isIntersecting) {
+          // Sale del viewport → resetear para que re-anime al volver a bajar
+          setGaleriaVisible(false);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Usar una referencia para la imagen actual para evitar parpadeos
   const imagenActual = displayImages[currentIndex] || "";
@@ -202,9 +239,12 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
           </button>
         </div>
       )}
-      <AnimacionScroll className="galeria-container show-p-x">
-        {displayImages.map((src, index) => (
-          <AnimacionScroll key={index} className="galeria-item show-p-x" style={{ zIndex: editingIndex === index ? 100 : 5 }}>
+      <div
+        ref={containerRef}
+        className={`galeria-container${galeriaVisible ? ' galeria-visible' : ''}`}
+      >
+        {gridImages.map((src, index) => (
+          <div key={index} className="galeria-item" style={{ zIndex: editingIndex === index ? 100 : 5 }}>
             <div style={{ position: 'relative', width: '100%', height: '100%' }}>
               {src ? (
                 <CanvaPhotoEditor
@@ -218,18 +258,18 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
                   initialAjuste={ajustes[index] || { x: 0, y: 0, zoom: 1 }}
                   onSave={(newAjuste) => {
                     setAjustes(prev => ({ ...prev, [index]: newAjuste }));
-                    setEditingIndex(null); // Terminar edición al guardar
+                    setEditingIndex(null);
                   }}
                   onEditEnd={handleEditEnd}
                   onPhotoClick={() => handlePhotoClick(index)}
                 />
               ) : (
-                <div className="empty-slot-placeholder" style={{ width: '100%', height: '100%', background: 'rgba(255,255,255,0.05)' }}></div>
+                <div className="empty-slot-placeholder" style={{ width: '100%', height: '100%', background: 'transparent' }}></div>
               )}
             </div>
-          </AnimacionScroll>
+          </div>
         ))}
-      </AnimacionScroll>
+      </div>
 
       {modalOpen && (
         <div className="modal-overlay" onClick={cerrarModal} style={{ cursor: 'zoom-out' }}>
@@ -251,7 +291,7 @@ const GaleriaSimple = ({ previewImages, showEditButton = false }) => {
                   className={`modal-img ${isCurrent ? (animacion.includes('in') ? animacion : 'active') : (isPrev ? (animacion.includes('out') ? animacion : 'inactive') : 'inactive')}`}
                   src={src}
                   alt={`Imagen ${index + 1}`}
-                  onClick={(e) => e.stopPropagation()} // Evita que al tocar la imagen se cierre
+                  onClick={(e) => e.stopPropagation()}
                   style={{
                     position: 'absolute',
                     zIndex: isCurrent ? 10 : 5,

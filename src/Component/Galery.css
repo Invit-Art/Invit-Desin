@@ -102,6 +102,82 @@
   grid-column: 1 / 2;
 }
 
+/* ═══════════════════════════════════════════════════════
+   ANIMACIONES INDIVIDUALES DE CADA ITEM DEL GRID
+   Activadas vía clase galeria-visible (IntersectionObserver propio).
+   Cada item entra desde su dirección con delay escalonado.
+═══════════════════════════════════════════════════════ */
+
+/* Estado inicial: todos los items invisibles */
+.galeria-container .galeria-item {
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+/* Items columna izquierda → entran desde la izquierda */
+.galeria-container .galeria-item:nth-child(1),
+.galeria-container .galeria-item:nth-child(5),
+.galeria-container .galeria-item:nth-child(9) {
+  transform: translateX(-60px);
+}
+
+/* Items columna derecha → entran desde la derecha */
+.galeria-container .galeria-item:nth-child(4),
+.galeria-container .galeria-item:nth-child(6),
+.galeria-container .galeria-item:nth-child(7) {
+  transform: translateX(60px);
+}
+
+/* Items centro → entran desde abajo */
+.galeria-container .galeria-item:nth-child(2),
+.galeria-container .galeria-item:nth-child(3),
+.galeria-container .galeria-item:nth-child(8) {
+  transform: translateY(50px);
+}
+
+/* Cuando la galería es visible → todos van a su posición */
+.galeria-container.galeria-visible .galeria-item {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1);
+}
+
+/* Delays escalonados */
+.galeria-container.galeria-visible .galeria-item:nth-child(1) {
+  transition-delay: 0.00s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(9) {
+  transition-delay: 0.15s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(5) {
+  transition-delay: 0.30s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(3) {
+  transition-delay: 0.10s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(2) {
+  transition-delay: 0.25s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(8) {
+  transition-delay: 0.45s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(4) {
+  transition-delay: 0.08s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(6) {
+  transition-delay: 0.22s;
+}
+
+.galeria-container.galeria-visible .galeria-item:nth-child(7) {
+  transition-delay: 0.38s;
+}
+
 .modal {
   position: relative;
   display: flex;
