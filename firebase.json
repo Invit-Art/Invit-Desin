@@ -10,7 +10,7 @@
     "source": "functions"
   },
   "hosting": {
-    "target": "invit-form",
+    "target": "invitdesingart-xv",
     "public": "build",
     "ignore": [
       "firebase.json",

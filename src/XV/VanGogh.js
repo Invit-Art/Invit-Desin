@@ -142,13 +142,11 @@ const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
 
       if (!hasValidImage && (titulo || link)) {
         try {
-          const response = await fetch(`https://us-central1-invitdesingart-invitations.cloudfunctions.net/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
+          const response = await fetch(`/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
           if (response.ok) {
             const result = await response.json();
             if (result.photoUrl) {
-              // Ensure absolute URL to bypass React Proxy timeouts
-              const absolutePhotoUrl = result.photoUrl.startsWith('/') ? `https://us-central1-invitdesingart-invitations.cloudfunctions.net${result.photoUrl}` : result.photoUrl;
-              setImgSrc(absolutePhotoUrl);
+              setImgSrc(result.photoUrl);
             }
             if (result.name) setFinalTitulo(result.name);
             if (result.address) setFinalDireccion(result.address);
@@ -1231,7 +1229,7 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
                   />
                 </>
               ) : (
-                <div style={{ width: "100vw", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <div style={{ width: "100%", alignSelf: "stretch", display: "flex", flexDirection: "column", alignItems: "center" }}>
                   <Separador3 />
                   <div className="extra">
                     <h1 className="informacion" style={{ fontStyle: 'italic' }}>
