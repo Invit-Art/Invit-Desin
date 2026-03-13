@@ -142,10 +142,14 @@ const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
 
       if (!hasValidImage && (titulo || link)) {
         try {
-          const response = await fetch(`/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
+          const response = await fetch(`https://us-central1-invitdesingart-invitations.cloudfunctions.net/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
           if (response.ok) {
             const result = await response.json();
-            if (result.photoUrl) setImgSrc(result.photoUrl);
+            if (result.photoUrl) {
+              // Ensure absolute URL to bypass React Proxy timeouts
+              const absolutePhotoUrl = result.photoUrl.startsWith('/') ? `https://us-central1-invitdesingart-invitations.cloudfunctions.net${result.photoUrl}` : result.photoUrl;
+              setImgSrc(absolutePhotoUrl);
+            }
             if (result.name) setFinalTitulo(result.name);
             if (result.address) setFinalDireccion(result.address);
           }
@@ -170,7 +174,12 @@ const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
               src={imgSrc}
               alt={`Ubicación: ${finalTitulo}`}
               onError={(e) => {
-                console.error(`❌ [VanGogh] Error al cargar imagen de ${finalTitulo}:`, imgSrc);
+                console.error(`❌ [VanGogh] Error al cargar imagen de ${finalTitulo}. Cayendo a versión original.`);
+                if (srcImagenInicial && e.target.src !== srcImagenInicial) {
+                  e.target.src = srcImagenInicial;
+                } else {
+                  e.target.style.display = 'none';
+                }
               }}
             />
           )}
@@ -245,7 +254,7 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
     album: [],
     separadores: []
   });
-  const [musicaC, setMusicaC] = useState("/Songs/TaylorSwift%20Enchanted.mp3");
+  const [musicaC, setMusicaC] = useState("/Songs/TaylorSwift_Enchanted.mp3");
 
   // Estado para ajustes de Canva de la portada (usado solo en modo Live/Firebase)
   const [ajustePortadaLive, setAjustePortadaLive] = useState({ x: 0, y: 0, zoom: 1 });
@@ -732,13 +741,15 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
             <div className="up" id="sobre_hoja1"></div>
             <button className={`blason ${!mostrarBoton ? "oculto" : ""}`}
               onClick={() => {
+                const audioEl = document.getElementById("music");
+                if (audioEl) audioEl.play().catch(e => console.log(e));
                 window.dispatchEvent(new Event("reproducir-audio"));
                 setTimeout(() => setMostrarBoton(false), 500); // ⏱️ Aplica clase 'oculto' tras 1s
                 setSobreAbierto(true);
                 setTimeout(() => setMostrarSobre(false), 3400);
               }}
             >
-              <h5 className="click">¡Haz Click aqui!</h5>
+              <h5 className="click">¡Toca el sello para abrir!</h5>
               <img className="sello" src={imagenes.lunaButton3} alt="Sello de cera" />
 
             </button>
@@ -820,24 +831,10 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
 
             {/* MARK: Frases (Opcionales del Formulario) */}
             <AnimacionScroll className="frase show-p-y">
+              <Separador3 />
               <h1 className="invit">Estas invitado a mis<br />XV años</h1>
-              {frases.mostrar ? (
-                <>
-                  {frases.frase1 && <p style={{ fontStyle: 'italic' }}>"{frases.frase1}"</p>}
-                  {!frases.frase1 && (
-                    <p style={{
-                      fontFamily: 'var(--subtitulos-fuente)',
-                      fontSize: '4.5vw',
-                      color: '#fff',
-                      width: '85%',
-                      margin: 'auto',
-                      lineHeight: '1.4',
-                      fontStyle: 'italic'
-                    }}>
-                      "Con gran alegría y respeto, tengo el honor de invitarle a la celebración de mis XV años. Este día representa un momento único en mi vida y será un privilegio compartirlo contigo y con quienes me acompañan en esta ocasión tan significativa"
-                    </p>
-                  )}
-                </>
+              {(frases.mostrar && frases.frase1) ? (
+                <p style={{ fontStyle: 'italic' }}>"{frases.frase1}"</p>
               ) : (
                 <p style={{
                   fontFamily: 'var(--subtitulos-fuente)',
@@ -845,16 +842,14 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
                   color: '#fff',
                   width: '85%',
                   margin: 'auto',
+                  marginBottom: (frases.mostrar && frases.frase1) ? '0%' : '20%',
                   lineHeight: '1.4',
                   fontStyle: 'italic'
                 }}>
-                  "Hoy quiero invitarte a un día lleno de alegría, música y celebración. Mis XV años son un momento que atesoraré para siempre, y quiero vivirlo contigo y en compañía de mis familiares."
+                  "Con gran alegria y respeto, tengo el honor de invitarte a la celebración de mis XV años. Este día representa un momento único en mi vida y será un privilegio compartirlo contigo y con quienes me acompañan en esta ocasión tan significativa"
                 </p>
               )}
             </AnimacionScroll>
-
-            <Separador3 />
-
 
             {/* MARK: Ubicaciones */}
             {(fechaEvento.ceremoniaMismoLugar || notas.lugarCeremonia) && (
@@ -890,7 +885,7 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
               </AnimacionScroll>
             )}
 
-            <h2 className="ith2">Recepción </h2>
+            <h2 className="ith2 Reception">Recepción </h2>
             <Separador3 />
             <AnimacionScroll className="recepcion show-n-x">
               {notas.lugarEvento ? (
@@ -981,7 +976,7 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
             </div>
 
             {/* MARK: Itinerario */}
-            {mostrarItinerario && (
+            {false && mostrarItinerario && (
               <>
                 <AnimacionScroll className="show-p-y">
                   <h2 className="ith2">Programa del Evento</h2>
@@ -992,11 +987,171 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
               </>
             )}
 
+            {/* MARK: Regalos */}
+            {regalos.mostrar && regalos.tipo !== 'none' && (
+              <AnimacionScroll className="MesaRegalos show-n-y">
+                <h2 className="ith2 textstyle">Mesa de Regalos</h2>
+                <Separador3 />
+
+                {/* OPCION 1: EFECTIVO (SOBRES) */}
+                {regalos.tipo === 'efectivo' && (
+                  <>
+                    <p className="shadowtext" style={{ color: '#fff' }}>Gracias por ser parte de este momento único. Si deseas regalarme algo
+                      pero no tienes algo en mente aquí te dejamos algunas opciones disponibles:
+                    </p>
+                    <div className="Opciones">
+                      <AnimacionScroll className="Efectivo show-n-x">
+                        <img src={imagenesXV.Efectivo} alt="Sobre de efectivo"></img>
+                        <p className="shadowtext" style={{ color: '#fff' }}>Efectivo</p>
+                      </AnimacionScroll>
+                      <AnimacionScroll className="Regalo show-p-x">
+                        <img src={imagenesXV.regalo} alt="Caja de regalo"></img>
+                        <p className="shadowtext" style={{ color: '#fff' }}>Regalo</p>
+                      </AnimacionScroll>
+                    </div>
+                    <AnimacionScroll className="show-p-x">
+                      <p className="Nota shadowtext" style={{ color: '#fff' }}>Si deseas regalar efectivo, en el evento habrá una pequeña cajita con sobres
+                        donde podrás dejar un gesto especial.
+                      </p>
+                    </AnimacionScroll>
+                  </>
+                )}
+
+                {/* OPCION 2: TRANSFERENCIA */}
+                {regalos.tipo === 'transferencia' && (
+                  <div className="transferencia-section" style={{ textAlign: 'center', marginBottom: '20px' }}>
+                    <p className="shadowtext" style={{ color: '#fff' }}>Tu presencia es nuestro mejor regalo<br />
+                      Si deseas obsequiarnos algo y no sabes qué elegir, también puedes hacerlo a través de una transferencia.</p>
+                    <div style={{ marginTop: '15px' }}>
+                      <AnimacionScroll className="Efectivo show-p-y">
+                        <img src={imagenes.tarjetas} alt="Transferencia" style={{ width: '80px' }}></img>
+                        <p className="shadowtext" style={{ color: '#fff' }}>Transferencia</p>
+                      </AnimacionScroll>
+                    </div>
+                    <div className="cash-card" style={{ padding: '20px', background: 'rgba(255, 255, 255, 0.9)', borderRadius: '15px', display: 'inline-block', minWidth: '300px', border: '3px solid #c99335', textAlign: 'center' }}>
+                      <div className="cash-details">
+                        {regalos.datos.banco && <p className="shadowtext" style={{ fontSize: '1rem', margin: '10px 0', color: '#fff', fontWeight: 'bold' }}>{regalos.datos.banco}</p>}
+
+                        {regalos.datos.cuenta && (
+                          <div style={{ margin: '15px 0' }}>
+                            <p className="shadowtext" style={{ fontSize: '0.9rem', color: '#fff' }}><span style={{ fontWeight: 'bold' }}>Cuenta/CLABE: </span><br />{regalos.datos.cuenta}</p>
+                            <button
+                              className="boton-copiar"
+                              style={{ padding: '15px 20px', minWidth: '240px', fontSize: '0.9rem', marginTop: '10px', cursor: 'pointer', background: '#c99335', color: '#fff', border: 'none', borderRadius: '30px', boxShadow: '0 4px 10px rgba(0,0,0,0.5)', fontWeight: 'bold', textAlign: 'center', display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}
+                              onClick={() => {
+                                navigator.clipboard.writeText(regalos.datos.cuenta);
+                                alert("Número copiado 📋");
+                              }}
+                            >
+                              Copiar Cuenta
+                            </button>
+                          </div>
+                        )}
+
+                        {regalos.datos.titular && (
+                          <div style={{ margin: '15px 0' }}>
+                            <p className="shadowtext" style={{ fontSize: '0.9rem', color: '#fff' }}><span style={{ fontWeight: 'bold' }}>Titular: </span><br />{regalos.datos.titular}</p>
+                            <button
+                              className="boton-copiar"
+                              style={{ padding: '15px 20px', minWidth: '240px', fontSize: '0.9rem', marginTop: '10px', cursor: 'pointer', background: '#c99335', color: '#fff', border: 'none', borderRadius: '30px', boxShadow: '0 4px 10px rgba(0,0,0,0.5)', fontWeight: 'bold', textAlign: 'center', display: 'inline-flex', justifyContent: 'center', alignItems: 'center' }}
+                              onClick={() => {
+                                navigator.clipboard.writeText(regalos.datos.titular);
+                                alert("Nombre copiado 📋");
+                              }}
+                            >
+                              Copiar Titular
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* OPCION 3: WISHLIST */}
+                {regalos.tipo === 'wishlist' && (
+                  <div className="wishlist-section" style={{ textAlign: 'center', padding: '10px 0 20px 0' }}>
+                    <AnimacionScroll className="Regalo show-p-y">
+                      <img src={imagenesXV.regalo} alt="Caja de regalo" style={{ width: '80px', marginBottom: '15px' }}></img>
+                    </AnimacionScroll>
+                    <p className="shadowtext" style={{ marginBottom: '20px', padding: '0 20px', color: '#fff' }}>
+                      Si deseas regalarme algo de mi lista de deseos, puedes verla aquí:
+                    </p>
+                    {regalos.datos.url && (
+                      <a
+                        href={regalos.datos.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          padding: '15px 20px',
+                          minWidth: '240px',
+                          marginBottom: '2rem',
+                          background: '#c99335',
+                          color: '#fff',
+                          textDecoration: 'none',
+                          borderRadius: '30px',
+                          fontSize: '0.9rem',
+                          fontWeight: 'bold',
+                          boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
+                          textAlign: 'center'
+                        }}
+                      >
+                        Ver lista de deseos
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {/* OPCION 4: OTRO */}
+                {regalos.tipo === 'otro' && (
+                  <div className="otro-regalo-section" style={{ textAlign: 'center', padding: '10px 20px 20px 20px' }}>
+                    <AnimacionScroll className="Regalo show-p-y">
+                      <img src={imagenesXV.regalo} alt="Caja de regalo" style={{ width: '80px', marginBottom: '15px' }}></img>
+                    </AnimacionScroll>
+                    <p className="shadowtext" style={{ fontStyle: 'italic', color: '#fff' }}>
+                      {regalos.datos.otro}
+                    </p>
+                  </div>
+                )}
+
+                {notas.regalos && (
+                  <div style={{ width: '100%', marginTop: '-50px', marginBottom: '40px' }}>
+                    <p className="shadowtext" style={{ padding: '0 10px', textAlign: 'center', color: '#fff' }}>
+                      <span style={{ fontWeight: 'bold' }}>Nota: </span>{notas.regalos}
+                    </p>
+                    <Separador3 />
+                  </div>
+                )}
+              </AnimacionScroll>
+            )}
+
+
+
             {/* MARK: SPI 4 (Entre Itinerario/Álbum y Vestimenta) */}
             <div className="imagensepa">
               <img className="decoracion imagen-v" src={imagenesDinamicas.separadores[3] || imagenesXV.Foto7} alt="Decoración" />
             </div>
-            <Separador3 />
+
+
+            {/* MARK: GoodWhises */}
+            {mostrarGoodWishes && (
+              <>
+                <AnimacionScroll className="show-p-y">
+                  <h1 className="ith1">GoodWhises</h1>
+                </AnimacionScroll>
+                <Separador3 />
+                <GoodWhises
+                  colorFondo="#fff"
+                  colorTexto="#af8113ff"
+                  colorBoton="#bb871fff"
+                  colorBotonTexto="#ffffff"
+                />
+              </>
+            )}
+
 
             {/* MARK: Codigo de Vestimenta */}
             {codigoVestimenta.mostrar && (
@@ -1006,7 +1161,7 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
                 <div className="Opciones">
                   <div className="VestimentaItem" style={{ textAlign: 'center', width: '100%' }}>
                     <div className="vestimenta-icon-wrapper">
-                      <img src={imagenes.vestimenta} alt="Código de vestimenta" className="vestimenta-icon" />
+                      <img src={imagenes.vestimenta2} alt="Código de vestimenta" className="vestimenta-icon" />
                     </div>
                     <h1 className="vestimenta-tipo">{codigoVestimenta.tipo}</h1>
                     {(() => {
@@ -1026,131 +1181,6 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
                   </div>
                 </div>
                 <Separador3 />
-              </AnimacionScroll>
-            )}
-
-            {/* MARK: SPI 5 (Entre Vestimenta y Regalos) */}
-            <div className="imagensepa">
-              <img className="decoracion imagen-v" src={imagenesDinamicas.separadores[4] || imagenesXV.Foto4} alt="Decoración" />
-            </div>
-
-
-            {/* MARK: Regalos */}
-            {regalos.mostrar && regalos.tipo && regalos.tipo !== 'none' && (
-              <AnimacionScroll className="MesaRegalos show-n-y">
-                <h2 className="ith2 textstyle">Mesa de Regalos</h2>
-                <Separador3 />
-
-                {notas.regalos && (
-                  <p className="shadowtext" style={{ padding: '0 20px', marginBottom: '20px', color: '#fff' }}>{notas.regalos}</p>
-                )}
-
-                {/* OPCION 1: EFECTIVO (SOBRES) */}
-                {regalos.tipo === 'efectivo' && (
-                  <>
-                    <div className="Opciones">
-                      <AnimacionScroll className="Efectivo show-n-x">
-                        <img src={imagenes.Efectivo} alt="Sobre de efectivo"></img>
-                        <p className="shadowtext">Efectivo</p>
-                      </AnimacionScroll>
-                      <AnimacionScroll className="Regalo show-p-x">
-                        <img src={imagenes.regalo} alt="Caja de regalo"></img>
-                        <p className="shadowtext">Regalo</p>
-                      </AnimacionScroll>
-                    </div>
-                    {regalos.datos.otro && (
-                      <AnimacionScroll className="show-p-x">
-                        <p className="Nota shadowtext" style={{ color: '#fff' }}>{regalos.datos.otro}</p>
-                      </AnimacionScroll>
-                    )}
-                  </>
-                )}
-
-                {/* OPCION 2: TRANSFERENCIA */}
-                {regalos.tipo === 'transferencia' && (
-                  <div className="transferencia-section" style={{ textAlign: 'center', marginBottom: '20px' }}>
-                    <div style={{ marginTop: '15px' }}>
-                      <AnimacionScroll className="Efectivo show-p-y">
-                        <img src={imagenes.tarjetas} alt="Transferencia" style={{ width: '80px' }}></img>
-                        <p className="shadowtext" style={{ color: '#fff' }}>Transferencia</p>
-                      </AnimacionScroll>
-                    </div>
-                    <div className="cash-card">
-                      <div className="cash-details">
-                        {regalos.datos.banco && <p className="shadowtext" style={{ fontSize: '1.2rem', margin: '10px 0', color: '#333', fontWeight: 'bold' }}>{regalos.datos.banco}</p>}
-
-                        {regalos.datos.cuenta && (
-                          <div style={{ margin: '15px 0' }}>
-                            <p className="shadowtext" style={{ fontSize: '1rem', color: '#444' }}><span className="label">Cuenta/CLABE:</span> {regalos.datos.cuenta}</p>
-                            <button
-                              className="boton-copiar"
-                              onClick={() => {
-                                navigator.clipboard.writeText(regalos.datos.cuenta);
-                                alert("Número copiado 📋");
-                              }}
-                            >
-                              Copiar Cuenta
-                            </button>
-                          </div>
-                        )}
-
-                        {regalos.datos.titular && (
-                          <div style={{ margin: '15px 0' }}>
-                            <p className="shadowtext" style={{ fontSize: '1rem', color: '#444' }}><span className="label">Titular:</span> {regalos.datos.titular}</p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* OPCION 3: WISHLIST */}
-                {regalos.tipo === 'wishlist' && (
-                  <div className="wishlist-section" style={{ textAlign: 'center', padding: '10px 0 20px 0' }}>
-                    <AnimacionScroll className="Regalo show-p-y">
-                      <img src={imagenes.regalo} alt="Caja de regalo" style={{ width: '80px', marginBottom: '15px' }}></img>
-                    </AnimacionScroll>
-                    <p className="shadowtext" style={{ marginBottom: '20px', padding: '0 20px', color: '#fff' }}>
-                      Puedes entrar a mi Wishlist aquí:
-                    </p>
-                    {regalos.datos.url && (
-                      <a
-                        href={regalos.datos.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="boton aparecer"
-                        style={{
-                          display: 'inline-flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          padding: '15px 20px',
-                          minWidth: '240px',
-                          color: 'white',
-                          textDecoration: 'none',
-                          borderRadius: '30px',
-                          fontSize: '0.9rem',
-                          fontWeight: 'bold',
-                          boxShadow: '0 4px 10px rgba(0,0,0,0.2)',
-                          textAlign: 'center'
-                        }}
-                      >
-                        Ver lista de deseos
-                      </a>
-                    )}
-                  </div>
-                )}
-
-                {/* OPCION 4: OTRO */}
-                {regalos.tipo === 'otro' && (
-                  <div className="otro-regalo-section" style={{ textAlign: 'center', padding: '10px 20px 20px 20px' }}>
-                    <AnimacionScroll className="Regalo show-p-y">
-                      <img src={imagenes.regalo} alt="Caja de regalo" style={{ width: '80px', marginBottom: '15px' }}></img>
-                    </AnimacionScroll>
-                    <p className="shadowtext" style={{ fontStyle: 'italic', color: '#fff' }}>
-                      {regalos.datos.otro}
-                    </p>
-                  </div>
-                )}
               </AnimacionScroll>
             )}
 
@@ -1176,27 +1206,9 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
               </>
             )}
 
-
-
-            {/* MARK: GoodWhises */}
-            {mostrarGoodWishes && (
-              <>
-                <AnimacionScroll className="show-p-y">
-                  <h1 className="ith1">GoodWhises</h1>
-                </AnimacionScroll>
-                <Separador3 />
-                <GoodWhises
-                  colorFondo="#fff"
-                  colorTexto="#af8113ff"
-                  colorBoton="#bb871fff"
-                  colorBotonTexto="#ffffff"
-                />
-              </>
-            )}
-
-            {/* MARK: SPI 6 */}
+            {/* MARK: SPI 5 (Entre Vestimenta y Regalos) */}
             <div className="imagensepa">
-              <img className="decoracion imagen-v" src={imagenesDinamicas.separadores[6] || imagenesXV.Foto3} alt="Decoración" />
+              <img className="decoracion imagen-v" src={imagenesDinamicas.separadores[4] || imagenesXV.Foto4} alt="Decoración" />
             </div>
 
 
@@ -1219,8 +1231,14 @@ function VanGogh({ totalInvitadosInvitacion, previewData, idCliente }) {
                   />
                 </>
               ) : (
-                <div className="extra">
-                  <h1 className="informacion" style={{ fontStyle: 'italic' }}>{frases.frase2 || "Con mucha ilusión y cariño, los esperamos para compartir este momento tan especial."}</h1>
+                <div style={{ width: "100vw", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  <Separador3 />
+                  <div className="extra">
+                    <h1 className="informacion" style={{ fontStyle: 'italic' }}>
+                      {(frases.mostrar && frases.frase2) ? frases.frase2 : "Con mucha ilusión y cariño, los esperamos para compartir este momento tan especial."}
+                    </h1>
+                  </div>
+                  <Separador3 />
                 </div>
               )}
             </AnimacionScroll>

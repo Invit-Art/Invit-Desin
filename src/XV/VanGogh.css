@@ -145,7 +145,7 @@
     transition: 2s ease !important;
 }
 
-.active-n-x {
+.vangogh-theme .active-n-x {
     transform: translateX(0px) !important;
     opacity: 1 !important;
 }
@@ -157,7 +157,7 @@
     transition: 2s ease !important;
 }
 
-.active-p-x {
+.vangogh-theme .active-p-x {
     transform: translateX(0px) !important;
     opacity: 1 !important;
 }
@@ -170,7 +170,7 @@
     transition: 2s ease !important;
 }
 
-.active-p-y {
+.vangogh-theme .active-p-y {
     transform: translateY(0px) !important;
     opacity: 1 !important;
 }
@@ -182,7 +182,7 @@
     transition: 2s ease !important;
 }
 
-.active-n-y {
+.vangogh-theme .active-n-y {
     transform: translateY(0px) !important;
     opacity: 1 !important;
 }
@@ -193,7 +193,7 @@
     transition: 4s ease !important;
 }
 
-.active {
+.vangogh-theme .active {
     opacity: 1 !important;
 }
 
@@ -405,20 +405,22 @@
 
 .vangogh-theme h5.click {
     transform: translate(-50%, -50%);
-    top: -20%;
+    top: 40%;
     left: 50%;
+    width: 70%;
     text-align: center;
     position: absolute;
     font-family: "PT Serif", serif;
-    font-size: 3vw;
+    font-size: 4vw;
     letter-spacing: 1px;
     font-weight: 600;
     text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
     color: #fff;
     background-color: rgba(0, 0, 0, 0.5);
-    padding: 10px 5px;
+    padding: 10px 15px;
     border-radius: 30px;
     line-height: 1;
+    z-index: 10;
 }
 
 @keyframes booms {
@@ -698,6 +700,7 @@ h2.nombre-principal {
 }
 
 /* Estilos generales de los botones */
+/* MARK: RSVP Button Overrides */
 .vangogh-theme .style button {
     width: 260px;
     font-size: 1.3em;
@@ -716,9 +719,9 @@ h2.nombre-principal {
     left: 0%;
     width: 190px;
     font-size: 0.9em;
-    background-color: #ff829f !important;
+    background-color: #5871d5 !important;
     /* Fondo transparente */
-    border: 3px solid #ff3164;
+    border: 3px solid #122296;
     /* Borde con color definido */
     color: white;
     /* Color del texto */
@@ -732,9 +735,9 @@ h2.nombre-principal {
     left: 0%;
     width: 190px;
     font-size: 0.9em;
-    background-color: #ff829f;
+    background-color: #5871d5;
     /* Fondo transparente */
-    border: 3px solid #ff3164;
+    border: 3px solid #122296;
     /* Borde con color definido */
     color: white;
     /* Color del texto */
@@ -921,7 +924,7 @@ h2.nombre-principal {
     text-align: center;
     color: #fff;
     text-shadow: rgba(0, 0, 0, 0.9) 1px 1px 1px, rgba(0, 0, 0, 0.5) 1px 1px 1px, rgba(0, 0, 0, 0.75) 3px 3px 3px, rgba(0, 0, 0, 0.4) 3px 3px 3px, rgba(0, 0, 0, 0.2) -2px -2px 5px, rgba(0, 0, 0, 0.2) 1px 1px 1px !important;
-
+    z-index: 10;
 }
 
 
@@ -1038,10 +1041,10 @@ h2.nombre-principal {
 /* MARK: Texto - img */
 /* EXTRA */
 .vangogh-theme .extra {
-    width: 100%;
+    width: 85%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: justify;
     text-align: center;
     text-decoration: none;
     z-index: var(--contenido);
@@ -1353,6 +1356,10 @@ h2.nombre-principal {
     margin-top: 10px;
     margin-bottom: 10px;
     z-index: 1;
+}
+
+.vangogh-theme .Reception {
+    margin-top: 20dvh;
 }
 
 .vangogh-theme h2.ith3 {
@@ -1879,21 +1886,4 @@ h2.nombre-principal {
     font-size: 4vw;
     width: 80%;
     margin: auto;
-}
-
-/* MARK: RSVP Button Overrides */
-.vangogh-theme .style button.Confirmar1,
-.vangogh-theme .style button.No-asistir1 {
-    background-color: var(--color-principal) !important;
-    border: 2px solid #fff !important;
-    color: #fff !important;
-    font-family: var(--subtitulos-fuente);
-    text-transform: uppercase;
-    font-weight: bold;
-}
-
-.vangogh-theme .style button.Confirmar1:active,
-.vangogh-theme .style button.No-asistir1:active {
-    background-color: #fff !important;
-    color: var(--color-principal) !important;
 }

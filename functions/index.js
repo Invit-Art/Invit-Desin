@@ -33,6 +33,7 @@ app.get("/search", async (req, res) => {
     try {
         let placeId = null;
         let finalQuery = query;
+        let coords = null;
 
         console.log(`[SEARCH_DEBUG] START: q="${query || ""}", url="${urlParam || ""}"`);
 
@@ -60,26 +61,28 @@ app.get("/search", async (req, res) => {
                 }
             }
 
-            // 2. Extraer Place ID o CID (Coordenadas / IDs internos de Google)
-            // Priorizamos el Place ID oficial si existe en la URL
-            const placeIdMatch = targetUrl.match(/place_id=([^&]+)/) || targetUrl.match(/!1s([^!&]+)/);
-            if (placeIdMatch) {
-                const candidate = placeIdMatch[1].split("?")[0];
-                // Los Place IDs suelen ser ChI... o cadenas largas con ":" (CID)
-                if (candidate && (candidate.startsWith("ChI") || candidate.includes(":") || candidate.length > 20)) {
-                    placeId = candidate;
-                    console.log("[SEARCH_DEBUG] Extracted Place ID/CID:", placeId);
-                }
+            // 2. Extraer Coordenadas (Crucial para precisión)
+            // Patrones: @lat,lng o !3dLAT!4dLNG
+            const coordsMatch = targetUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || targetUrl.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+            if (coordsMatch) {
+                coords = { lat: coordsMatch[1], lng: coordsMatch[2] };
+                console.log(`[SEARCH_DEBUG] Extracted Coords: ${coords.lat}, ${coords.lng}`);
             }
 
-            // 3. Extraer Nombre del Lugar desde la URL (Especialmente para la Catedral)
-            // Buscamos patrones como /place/Nombre+Del+Lugar/ o query=Nombre+Del+Lugar
-            const urlNameMatch = targetUrl.match(/\/place\/([^\/?@]+)/) || targetUrl.match(/q=([^\/?&]+)/) || targetUrl.match(/query=([^\/?&]+)/);
+            // 3. Extraer Place ID or CID (Priorizamos IDs de Google)
+            const idMatch = targetUrl.match(/place_id=([^&!/]+)/) || targetUrl.match(/!1s([^!&/]+)/) || targetUrl.match(/cid=([^&!/]+)/);
+            if (idMatch) {
+                placeId = idMatch[1];
+                console.log("[SEARCH_DEBUG] Extracted ID candidate from URL:", placeId);
+            }
+
+            // 4. Extraer Nombre del Lugar desde la URL (Suele ser más preciso que el texto libre)
+            const urlNameMatch = targetUrl.match(/\/place\/([^\/?@!]+)/) || targetUrl.match(/\/search\/([^\/?@!]+)/) || targetUrl.match(/[?&]q=([^\/?&!]+)/);
 
             if (urlNameMatch) {
                 const extractedName = decodeURIComponent(urlNameMatch[1].replace(/\+/g, " "));
-                // Filtro para evitar que tome coordenadas como nombre
-                if (extractedName && extractedName.length > 4 && !extractedName.match(/^-?\d+\.\d+,-?\d+\.\d+$/)) {
+                // Filtro para evitar coordenadas o strings muy cortos
+                if (extractedName && extractedName.length > 3 && !extractedName.match(/^-?\d+\.\d+,-?\d+\.\d+$/)) {
                     console.log("[SEARCH_DEBUG] Extracted Name from URL:", extractedName);
                     finalQuery = extractedName;
                 }
@@ -88,26 +91,59 @@ app.get("/search", async (req, res) => {
 
         let place = null;
 
-        // A. Intentar buscar por Place ID si se obtuvo de la URL
-        if (placeId) {
+        // A. Intentar por Place ID (si es formato ChI...)
+        if (placeId && placeId.startsWith("ChI")) {
             console.log("[SEARCH_DEBUG] Using Details API for Place ID:", placeId);
-            const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=name,formatted_address,place_id,photos&key=${apiKey}&language=es`;
+            const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=name,formatted_address,place_id,photos,geometry&key=${apiKey}&language=es`;
             const detailsRes = await axios.get(detailsUrl);
             if (detailsRes.data.status === "OK") {
                 place = detailsRes.data.result;
-                console.log("[SEARCH_DEBUG] Found via Details API:", place.name);
-            } else {
-                console.warn("[SEARCH_DEBUG] Details API search failed with status:", detailsRes.data.status);
             }
         }
 
-        // B. Buscar por Texto (Fallback si no hay Place ID o si falló el Details)
+        // B. Intentar por CID (si el ID contiene ':' o es un CID directo)
+        if (!place && placeId && (placeId.includes(":") || placeId.match(/^\d+$/) || placeId.startsWith("0x"))) {
+            let cid = placeId;
+            if (placeId.includes(":")) {
+                cid = placeId.split(":")[1]; // Parte después del : suele ser el CID hex
+            }
+
+            // Convertir hex a decimal si es necesario (Google API prefiere decimal para CID en queries)
+            if (cid.startsWith("0x")) {
+                try {
+                    cid = BigInt(cid).toString();
+                } catch (e) {
+                    console.warn("[SEARCH_DEBUG] Could not convert hex CID to decimal:", cid);
+                }
+            }
+
+            console.log("[SEARCH_DEBUG] Trying Find Place by CID:", cid);
+            const findUrl = `https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input=cid:${cid}&inputtype=textquery&fields=name,formatted_address,place_id,photos,geometry&key=${apiKey}&language=es`;
+            const findRes = await axios.get(findUrl);
+            if (findRes.data.status === "OK" && findRes.data.candidates.length > 0) {
+                place = findRes.data.candidates[0];
+                console.log("[SEARCH_DEBUG] Found via CID Search:", place.name);
+            }
+        }
+
+        // C. Buscar por Texto (con Sesgo de Ubicación si tenemos coordenadas)
         if (!place && finalQuery) {
             console.log("[SEARCH_DEBUG] Using Text Search for:", finalQuery);
-            const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(finalQuery)}&key=${apiKey}&language=es`;
+            let searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(finalQuery)}&key=${apiKey}&language=es`;
+            
+            if (coords) {
+                // Si tenemos coordenadas, sesgamos fuertemente la búsqueda a ese punto
+                searchUrl += `&location=${coords.lat},${coords.lng}&radius=500`; // 500m de radio
+            }
+
             const searchRes = await axios.get(searchUrl);
             if (searchRes.data.status === "OK" && searchRes.data.results.length > 0) {
-                place = searchRes.data.results[0];
+                // Si tenemos coordenadas, intentamos encontrar el resultado más cercano (por si el nombre es común)
+                if (coords) {
+                    place = searchRes.data.results[0]; // Por ahora el primero, Google suele ordenar por relevancia/distancia
+                } else {
+                    place = searchRes.data.results[0];
+                }
                 console.log("[SEARCH_DEBUG] Found via Text Search:", place.name);
             }
         }
@@ -117,7 +153,7 @@ app.get("/search", async (req, res) => {
             return res.status(404).json({ error: "Lugar no encontrado" });
         }
 
-        // 4. Construir respuesta final
+        // 5. Construir respuesta final
         const result = {
             name: place.name,
             address: place.formatted_address,

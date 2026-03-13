@@ -340,134 +340,136 @@ const FormularioXV = ({ state, handleChange, handleBlur, handleImageAdd, handleI
       </section>
 
       {/* MARK:ITINERARIO --- */}
-      <section id="itinerario-section">
-        <SectionHeader title="Itinerario" subtitle="Define los momentos clave de tu evento" />
-        <CheckboxGroup
-          label="¿Desea agregar itinerario?"
-          name="mostrarItinerario"
-          checked={state.mostrarItinerario}
-          onChange={handleChange}
-        />
+      {false && (
+        <section id="itinerario-section">
+          <SectionHeader title="Itinerario" subtitle="Define los momentos clave de tu evento" />
+          <CheckboxGroup
+            label="¿Desea agregar itinerario?"
+            name="mostrarItinerario"
+            checked={state.mostrarItinerario}
+            onChange={handleChange}
+          />
 
-        {state.mostrarItinerario && (
-          <div className="form-sub-group">
-            {/* Botones de Acceso Rápido */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px', width: '100%', boxSizing: 'border-box' }}>
-              {[
-                { label: 'Misa', icono: 'iglesia2' },
-                { label: 'Recepción', icono: 'recepcion2' },
-                { label: 'Banquete', icono: 'comida' },
-                { label: 'Baile', icono: 'baile' },
-                { label: 'Vals', icono: 'vals' },
-                { label: 'Fin del Evento', icono: 'fin' },
-                { label: 'Otro', icono: 'EventGeneral' }
-              ].map((btn, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className="btn-outline-gold"
-                  style={{ fontSize: '0.8rem', padding: '5px 10px' }}
-                  onClick={() => {
-                    const newItinerary = [...(state.itinerario || []), { nombre: btn.label, hora: '', icono: btn.icono }];
-                    handleChange({ target: { name: 'itinerario', value: newItinerary } });
-                  }}
-                >
-                  + {btn.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="itinerary-items-container">
-              {state.itinerario && state.itinerario.map((item, index) => (
-                <div key={index} className="form-sub-group" style={{ borderLeftColor: 'var(--gold-main)', position: 'relative' }}>
+          {state.mostrarItinerario && (
+            <div className="form-sub-group">
+              {/* Botones de Acceso Rápido */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px', width: '100%', boxSizing: 'border-box' }}>
+                {[
+                  { label: 'Misa', icono: 'iglesia2' },
+                  { label: 'Recepción', icono: 'recepcion2' },
+                  { label: 'Banquete', icono: 'comida' },
+                  { label: 'Baile', icono: 'baile' },
+                  { label: 'Vals', icono: 'vals' },
+                  { label: 'Fin del Evento', icono: 'fin' },
+                  { label: 'Otro', icono: 'EventGeneral' }
+                ].map((btn, i) => (
                   <button
+                    key={i}
                     type="button"
+                    className="btn-outline-gold"
+                    style={{ fontSize: '0.8rem', padding: '5px 10px' }}
                     onClick={() => {
-                      const newItinerary = [...state.itinerario];
-                      newItinerary.splice(index, 1);
+                      const newItinerary = [...(state.itinerario || []), { nombre: btn.label, hora: '', icono: btn.icono }];
                       handleChange({ target: { name: 'itinerario', value: newItinerary } });
-                    }}
-                    style={{
-                      position: 'absolute',
-                      top: '5px',
-                      right: '5px',
-                      background: 'var(--error)',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '50%',
-                      width: '24px',
-                      height: '24px',
-                      cursor: 'pointer',
-                      fontSize: '1rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
-                      zIndex: 10
                     }}
                   >
-                    &times;
+                    + {btn.label}
                   </button>
-                  <FormInput
-                    label="Nombre del Evento"
-                    value={item.nombre}
-                    onChange={(e) => {
-                      const newItinerary = [...state.itinerario];
-                      newItinerary[index].nombre = e.target.value;
-                      handleChange({ target: { name: 'itinerario', value: newItinerary } });
-                    }}
-                    placeholder="Ej: Misa, Recepción, Vals..."
-                    required
-                  />
-                  <FormInput
-                    label="Hora"
-                    type="time"
-                    value={item.hora}
-                    onChange={(e) => {
-                      const newItinerary = [...state.itinerario];
-                      newItinerary[index].hora = e.target.value;
-                      handleChange({ target: { name: 'itinerario', value: newItinerary } });
-                    }}
-                    required
-                  />
+                ))}
+              </div>
 
-                  {/* Icono automático basado en el nombre */}
-                  {(() => {
-                    const name = (item.nombre || '').toLowerCase();
-                    let icon = 'EventGeneral'; // Default general si no coincide nada
-                    if (name.includes('misa') || name.includes('iglesia') || name.includes('religios')) icon = 'iglesia2';
-                    else if (name.includes('recep') || name.includes('salon') || name.includes('festejo')) icon = 'recepcion2';
-                    else if (name.includes('comida') || name.includes('banquete') || name.includes('cena')) icon = 'comida';
-                    else if (name.includes('baile') || name.includes('fiesta')) icon = 'baile';
-                    else if (name.includes('vals')) icon = 'vals';
-                    else if (name.includes('fin') || name.includes('termin')) icon = 'fin';
+              <div className="itinerary-items-container">
+                {state.itinerario && state.itinerario.map((item, index) => (
+                  <div key={index} className="form-sub-group" style={{ borderLeftColor: 'var(--gold-main)', position: 'relative' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const newItinerary = [...state.itinerario];
+                        newItinerary.splice(index, 1);
+                        handleChange({ target: { name: 'itinerario', value: newItinerary } });
+                      }}
+                      style={{
+                        position: 'absolute',
+                        top: '5px',
+                        right: '5px',
+                        background: 'var(--error)',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '50%',
+                        width: '24px',
+                        height: '24px',
+                        cursor: 'pointer',
+                        fontSize: '1rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
+                        zIndex: 10
+                      }}
+                    >
+                      &times;
+                    </button>
+                    <FormInput
+                      label="Nombre del Evento"
+                      value={item.nombre}
+                      onChange={(e) => {
+                        const newItinerary = [...state.itinerario];
+                        newItinerary[index].nombre = e.target.value;
+                        handleChange({ target: { name: 'itinerario', value: newItinerary } });
+                      }}
+                      placeholder="Ej: Misa, Recepción, Vals..."
+                      required
+                    />
+                    <FormInput
+                      label="Hora"
+                      type="time"
+                      value={item.hora}
+                      onChange={(e) => {
+                        const newItinerary = [...state.itinerario];
+                        newItinerary[index].hora = e.target.value;
+                        handleChange({ target: { name: 'itinerario', value: newItinerary } });
+                      }}
+                      required
+                    />
 
-                    // Actualizar el estado del icono si cambió (sin causar loop infinito)
-                    if (item.icono !== icon) {
-                      const newItinerary = [...state.itinerario];
-                      newItinerary[index].icono = icon;
-                      setTimeout(() => handleChange({ target: { name: 'itinerario', value: newItinerary } }), 0);
-                    }
+                    {/* Icono automático basado en el nombre */}
+                    {(() => {
+                      const name = (item.nombre || '').toLowerCase();
+                      let icon = 'EventGeneral'; // Default general si no coincide nada
+                      if (name.includes('misa') || name.includes('iglesia') || name.includes('religios')) icon = 'iglesia2';
+                      else if (name.includes('recep') || name.includes('salon') || name.includes('festejo')) icon = 'recepcion2';
+                      else if (name.includes('comida') || name.includes('banquete') || name.includes('cena')) icon = 'comida';
+                      else if (name.includes('baile') || name.includes('fiesta')) icon = 'baile';
+                      else if (name.includes('vals')) icon = 'vals';
+                      else if (name.includes('fin') || name.includes('termin')) icon = 'fin';
 
-                    return null;
-                  })()}
-                </div>
-              ))}
+                      // Actualizar el estado del icono si cambió (sin causar loop infinito)
+                      if (item.icono !== icon) {
+                        const newItinerary = [...state.itinerario];
+                        newItinerary[index].icono = icon;
+                        setTimeout(() => handleChange({ target: { name: 'itinerario', value: newItinerary } }), 0);
+                      }
+
+                      return null;
+                    })()}
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="btn-outline-gold"
+                onClick={() => {
+                  const newItinerary = [...(state.itinerario || []), { nombre: '', hora: '', icono: 'EventGeneral' }];
+                  handleChange({ target: { name: 'itinerario', value: newItinerary } });
+                }}
+                style={{ marginTop: '10px' }}
+              >
+                + Agregar personalizado
+              </button>
             </div>
-            <button
-              type="button"
-              className="btn-outline-gold"
-              onClick={() => {
-                const newItinerary = [...(state.itinerario || []), { nombre: '', hora: '', icono: 'EventGeneral' }];
-                handleChange({ target: { name: 'itinerario', value: newItinerary } });
-              }}
-              style={{ marginTop: '10px' }}
-            >
-              + Agregar personalizado
-            </button>
-          </div>
-        )}
-      </section>
+          )}
+        </section>
+      )}
 
       {/* MARK:Vestimenta --- */}
       <section id="CodeVest-section">

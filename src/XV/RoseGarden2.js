@@ -320,17 +320,17 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                     anio: date.getFullYear() || 2025,
                     horaCountdown: isNaN(horas) ? "12:00pm" : `${horas12}:${minutos}${ampm}`,
                     horaFechaDelux: isNaN(horas) ? "14:30HRS" : `${horas.toString().padStart(2, '0')}:${minutos}HRS`,
-                    ceremoniaMismoLugar: previewData.ceremoniaMismoLugar || false
+                    ceremoniaMismoLugar: previewData.ceremoniaMismoLugar === true || previewData.ceremoniaMismoLugar === "true"
                 });
             } else {
                 // Actualizar bandera incluso si no hay fecha aún
-                setFechaEvento(prev => ({ ...prev, ceremoniaMismoLugar: previewData.ceremoniaMismoLugar || false }));
+                setFechaEvento(prev => ({ ...prev, ceremoniaMismoLugar: previewData.ceremoniaMismoLugar === true || previewData.ceremoniaMismoLugar === "true" }));
             }
 
             setFamilia({
                 padresNovia: previewData.padresNovia || "",
                 padresNovio: previewData.padresNovio || "",
-                mostrarPadrinos: previewData.mostrarPadrinos,
+                mostrarPadrinos: previewData.mostrarPadrinos === true || previewData.mostrarPadrinos === "true",
                 nombresMadrina: previewData.nombresMadrina || "",
                 nombresPadrino: previewData.nombresPadrino || ""
             });
@@ -343,7 +343,7 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
             });
 
             setRegalos({
-                mostrar: previewData.agregarMesaRegalos || false,
+                mostrar: previewData.agregarMesaRegalos === true || previewData.agregarMesaRegalos === "true",
                 tipo: previewData.tipoMesaRegalo || "efectivo",
                 datos: {
                     banco: previewData.bancoTransferencia,
@@ -354,7 +354,7 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                 }
             });
 
-            setMostrarGoodWishes(previewData.incluirGoodWishes || false);
+            setMostrarGoodWishes(previewData.incluirGoodWishes === true || previewData.incluirGoodWishes === "true");
 
             // Actualizar ajuste de portada (para compatibilidad, preferible usar currentAjustePortada)
             if (Array.isArray(previewData.portada) && previewData.portada.length > 0 && previewData.portada[0].ajuste) {
@@ -378,39 +378,40 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                 horaCeremoniaF = helperFormatTime(sourceTime);
             }
 
-            setNotas({
-                ceremonia: previewData.ceremoniaNota || "", // ✅ Corregido: antes buscaba lugarCeremoniaNota
+            setNotas(prev => ({
+                ...prev,
+                ceremonia: previewData.ceremoniaNota || "",
                 recepcion: previewData.lugarEventoNota || "",
-                regalos: previewData.regalosNota || "", // ✅ Agregado: para mostrar notas de regalos
+                regalos: previewData.regalosNota || "",
                 lugarEvento: previewData.lugarEvento,
                 direccionEvento: previewData.direccionEvento,
                 fotoEvento: (previewData.fotoEventoRaw && previewData.fotoEventoRaw.length > 0)
                     ? previewData.fotoEventoRaw[0].preview
-                    : previewData.fotoEvento,
-                mapsUrlEvento: previewData.mapsUrlEvento,
+                    : (previewData.fotoEvento || prev.fotoEvento || ""),
+                mapsUrlEvento: previewData.mapsUrlEvento || previewData.urlEvento || "",
                 lugarCeremonia: previewData.lugarCeremonia,
                 direccionCeremonia: previewData.direccionCeremonia,
                 fotoCeremonia: (previewData.fotoCeremoniaRaw && previewData.fotoCeremoniaRaw.length > 0)
                     ? previewData.fotoCeremoniaRaw[0].preview
-                    : previewData.fotoCeremonia,
-                mapsUrlCeremonia: previewData.mapsUrlCeremonia,
+                    : (previewData.fotoCeremonia || prev.fotoCeremonia || ""),
+                mapsUrlCeremonia: previewData.mapsUrlCeremonia || previewData.urlCeremonia || "",
                 horaCeremonia: horaCeremoniaF
-            });
+            }));
 
             setAnuncios({
-                mostrar: previewData.agregarAnuncio,
+                mostrar: previewData.agregarAnuncio === true || previewData.agregarAnuncio === "true",
                 anuncio1: previewData.anuncio || "",
                 anuncio2: previewData.anuncio2 || "",
                 ubicacion: previewData.anuncioUbicacion || "importante"
             });
 
             setCodigoVestimenta({
-                mostrar: previewData.agregarCodigoVestimenta,
+                mostrar: previewData.agregarCodigoVestimenta === true || previewData.agregarCodigoVestimenta === "true",
                 tipo: previewData.codigoVestimenta || "",
                 detalle: previewData.codigoVestimentaDetalle || ""
             });
 
-            setMostrarItinerario(previewData.mostrarItinerario);
+            setMostrarItinerario(previewData.mostrarItinerario === true || previewData.mostrarItinerario === "true");
             setItinerarioData(previewData.itinerario || []);
 
             // RSVP (Preview)
@@ -1031,7 +1032,7 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                             <img className="decoracion imagen-v" src={imagenesDinamicas.separadores[2] || imagenes.img10} alt="Decoración" />
                         </div>
                         {/* MARK: Itinerario */}
-                        {mostrarItinerario && (
+                        {false && mostrarItinerario && (
                             <>
                                 <AnimacionScroll className="show-p-y">
                                     <h2 className="ith2">Programa del Evento</h2>

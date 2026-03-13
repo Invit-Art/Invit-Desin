@@ -47,6 +47,7 @@ import recepcion2 from "./media/invitacion1/recepcion2.png";
 import vals from "./media/invitacion1/vals.png";
 import sobre from "./media/invitacion1/sobre.png";
 import vestimenta from "./media/invitacion1/vestimenta.png";
+import vestimenta2 from "./media/invitacion1/vestimenta2.png";
 import soundOffIcon from "./media/invitacion1/soundOffIcon.png";
 import soundOnIcon from "./media/invitacion1/soundOnIcon.png"
 import buzon from "./media/invitacion1/buzon.png";
@@ -124,6 +125,7 @@ const imagenes = {
     vals,
     sobre,
     vestimenta,
+    vestimenta2,
     muteIcon: soundOffIcon,
     soundOnIcon,
     buzon,
