@@ -13,7 +13,7 @@ import ModalPrevisualizacion from './ModalPrevisualizacion';
 import './FormClient.css';
 
 const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
-    const { slugToken } = useParams();
+    const { slugToken, tipoInvitacion } = useParams();
     const params = new URLSearchParams(window.location.search);
     const urlTipo = params.get("tipo");
     const [tipoEvento, setTipoEvento] = useState(null); // Empezamos en null para validar
@@ -86,6 +86,10 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
 
         // Bautizo
         nombreNino: '',
+        padresbaby: '',
+        madresbaby: '',
+        padrinobaby: '',
+        madrinababy: '',
         lugarMisa: '',
         lugarFestejo: '',
         mostrarPadrinos: false,
@@ -224,7 +228,11 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
 
                     // Guardar ID real para el update posterior
                     setAccessData({ ...data, actualDocId: accessID });
-                    setTipoEvento(data.tipoEvento || 'xv');
+                    // Detectar tipo de evento: Prioridad Firestore > URL Params > Default 'xv'
+                    const templateParam = tipoInvitacion?.toLowerCase();
+                    const urlType = (templateParam === 'bautizo' || templateParam === 'godgarden' || templateParam === 'nuvoleblu') ? 'bautizo' : 'xv';
+                    const detectType = data.tipoEvento || urlType;
+                    setTipoEvento(detectType);
                 } else {
                     setErrorAccess("Acceso inválido.");
                 }
@@ -454,6 +462,10 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
         }
         if (tipo !== 'bautizo') {
             delete cleaned.nombreNino;
+            delete cleaned.padresbaby;
+            delete cleaned.madresbaby;
+            delete cleaned.padrinobaby;
+            delete cleaned.madrinababy;
             delete cleaned.lugarMisa;
             delete cleaned.lugarFestejo;
             delete cleaned.mostrarPadrinos;
@@ -529,7 +541,9 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
         // 2. Validar conteo de imágenes (Obligatorio para producción)
         const numPortada = state.portada.length;
         const numSeparadores = state.separadores.length;
-        const numAlbum = state.albumGrid ? state.albumGrid.filter(f => f).length : 0;
+        const numAlbum = (tipoEvento === 'xv')
+            ? (state.albumGrid ? state.albumGrid.filter(f => f).length : 0)
+            : state.album.length;
 
         if (numPortada < 1) {
             alert("⚠️ La foto de portada es obligatoria.");
@@ -537,14 +551,15 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
             return;
         }
 
-        if (numSeparadores < 5) {
+        if (tipoEvento === 'xv' && numSeparadores < 5) {
             alert(`⚠️ Faltan fotos de separadores. Debes subir las 5 fotos requeridas (llevas ${numSeparadores}/5).`);
             document.getElementById('upload-section-separadores')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
-        if (numAlbum < 9) {
-            alert(`⚠️ El álbum debe estar completo con las 9 fotos (llevas ${numAlbum}/9).`);
+        const requiredAlbumCount = (tipoEvento === 'xv') ? 9 : 3; // En Bautizo pedimos al menos 3
+        if (numAlbum < requiredAlbumCount) {
+            alert(`⚠️ El álbum debe tener al menos ${requiredAlbumCount} fotos (llevas ${numAlbum}).`);
             document.getElementById('upload-section-album')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
@@ -746,10 +761,12 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
         switch (tipoEvento) {
             case "boda": return <FormularioBoda {...commonProps} />;
             case "xv": return <FormularioXV {...commonProps} />;
-            case "bautizo": return <FormularioBautizo {...commonProps} />;
+            case "bautizo":
+            case "Bautizo": // Fallback case insensitive
+                return <FormularioBautizo {...commonProps} />;
             case "cumple": return <FormularioCumple {...commonProps} />;
             case "babyshower": return <FormularioBabyShower {...commonProps} />;
-            default: return <div>Tipo de evento no soportado</div>;
+            default: return <div>Tipo de evento no soportado ({tipoEvento})</div>;
         }
     };
 
@@ -847,7 +864,14 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
                     }}>Categoría de Evento</label>
                     <input
                         type="text"
-                        value={accessData?.tipoEvento?.toUpperCase() || 'XV AÑOS'}
+                        value={
+                            tipoEvento === 'bautizo' ? 'Bautizo' :
+                            tipoEvento === 'xv' ? 'XV Años' :
+                            tipoEvento === 'boda' ? 'Boda' :
+                            tipoEvento === 'cumple' ? 'Cumpleaños' :
+                            tipoEvento === 'babyshower' ? 'Baby Shower' :
+                            tipoEvento || 'XV Años'
+                        }
                         readOnly
                         style={{
                             width: '100%',
@@ -875,7 +899,7 @@ const FormularioMaestro = ({ tipoEvento: propTipoEvento }) => {
                     }}>Diseño Seleccionado</label>
                     <input
                         type="text"
-                        value={accessData?.tipoInvitacion || 'RoseGarden'}
+                        value={accessData?.tipoInvitacion || tipoInvitacion || 'RoseGarden'}
                         readOnly
                         style={{
                             width: '100%',

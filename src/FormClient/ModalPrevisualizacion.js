@@ -1,6 +1,8 @@
 import React from 'react';
 import RoseGarden2 from '../XV/RoseGarden2';
-import VanGogh from '../XV/VanGogh'; // Ejemplo de otro diseño
+import VanGogh from '../XV/VanGogh'; 
+import GodGarden from '../Bautizo/GodGarden';
+import NuvoleBlu from '../Bautizo/NuvoleBlu';
 import IframeContent from './IframeContent';
 
 // Mapeo de componentes por diseño
@@ -9,7 +11,12 @@ const COMPONENTS_MAP = {
     'RoseGarden': RoseGarden2,
     'vangogh': VanGogh,
     'VanGogh': VanGogh,
-    // Agregar más diseños aquí
+    'GodGarden': GodGarden,
+    'godgarden': GodGarden,
+    'NuvoleBlu': NuvoleBlu,
+    'nuvoleblu': NuvoleBlu,
+    'Nuvole Blu': NuvoleBlu,
+    'nuvole-blu': NuvoleBlu,
 };
 
 const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
@@ -32,8 +39,8 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
         }
 
         // 2. Lógica fallback basada en ID Cliente o Tipo
-        // Por ahora, default a RoseGarden2 para XV
         if (tipoEvento === 'xv') return <RoseGarden2 previewData={data} />;
+        if (tipoEvento === 'bautizo') return <GodGarden previewData={data} />;
 
         // Retornar un default genérico
         return <RoseGarden2 previewData={data} />;
@@ -86,9 +93,9 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
             alignItems: 'center'
         }}>
             <div
-                className={tipoEvento === 'xv' ? "modal-fullscreen-isolated" : "modal-frame"}
+                className={(tipoEvento === 'xv' || tipoEvento === 'bautizo') ? "modal-fullscreen-isolated" : "modal-frame"}
                 onClick={e => e.stopPropagation()}
-                style={tipoEvento === 'xv' ? {
+                style={(tipoEvento === 'xv' || tipoEvento === 'bautizo') ? {
                     width: '100%',
                     height: '100%',
                     background: 'white',
@@ -98,7 +105,7 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
                     position: 'relative'
                 } : {}}
             >
-                {tipoEvento === 'xv' && (
+                {(tipoEvento === 'xv' || tipoEvento === 'bautizo') && (
                     <button
                         onClick={onClose}
                         style={{
@@ -125,13 +132,13 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
                     </button>
                 )}
 
-                {tipoEvento !== 'xv' && <span className="modal-close-icon" onClick={onClose}>&times;</span>}
+                {(tipoEvento !== 'xv' && tipoEvento !== 'bautizo') && <span className="modal-close-icon" onClick={onClose}>&times;</span>}
 
                 <div
-                    style={tipoEvento === 'xv' ? { width: '100%', height: '100%' } : {}}
-                    className={tipoEvento === 'xv' ? "iframe-container" : "modal-content"}
+                    style={(tipoEvento === 'xv' || tipoEvento === 'bautizo') ? { width: '100%', height: '100%' } : {}}
+                    className={(tipoEvento === 'xv' || tipoEvento === 'bautizo') ? "iframe-container" : "modal-content"}
                 >
-                    {tipoEvento !== 'xv' && (
+                    {(tipoEvento !== 'xv' && tipoEvento !== 'bautizo') && (
                         <>
                             <h2 style={{ textAlign: 'center', color: '#D4AF37', fontFamily: 'serif', marginBottom: '20px' }}>Previsualización</h2>
                             <hr style={{ border: '0', borderTop: '1px solid #D4AF37', marginBottom: '20px' }} />
@@ -140,7 +147,7 @@ const ModalPrevisualizacion = ({ onClose, data, tipoEvento }) => {
 
                     {renderContent()}
 
-                    {tipoEvento !== 'xv' && (
+                    {(tipoEvento !== 'xv' && tipoEvento !== 'bautizo') && (
                         <div style={{ marginTop: '30px', textAlign: 'center' }}>
                             <button className="btn-gold" onClick={onClose}>Cerrar</button>
                         </div>

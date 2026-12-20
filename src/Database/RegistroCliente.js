@@ -102,6 +102,7 @@ const RegistroCliente = ({ onLogin }) => {
         <option value="Baby Shower">Baby Shower</option>
         <option value="Graduación">Graduación</option>
         <option value="Fiestas">Fiestas/Cumpleaños</option>
+        <option value="Bautizos">Bautizos</option>
       </select>
 
       <input

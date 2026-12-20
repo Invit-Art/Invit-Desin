@@ -1,126 +1,109 @@
 import React, { useState, useEffect } from "react";
 import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../Database/firebaseConfig";
-import { compartirPorWhatsApp, copiarAlPortapapeles } from "../Component/component";
-
+import { compartirPorWhatsApp } from "../Component/component";
+import "./MostrarInvitaciones.css";
 
 const MostrarInvitaciones = ({ CATEGORIA_EVENTO, NOMBRE_CLIENTE, setListaInvitaciones, setLinkPrevisualizacion }) => {
-
   const [invitaciones, setInvitaciones] = useState([]);
 
-
   useEffect(() => {
-    if (!CATEGORIA_EVENTO || !NOMBRE_CLIENTE) {
-      console.warn("⚠️ `CATEGORIA_EVENTO` o `NOMBRE_CLIENTE` están vacíos. No se puede obtener invitaciones.");
-      return;
-    }
+    if (!CATEGORIA_EVENTO || !NOMBRE_CLIENTE) return;
 
     const invitacionesRef = collection(db, CATEGORIA_EVENTO, NOMBRE_CLIENTE, "invitaciones");
-
-    // ✅ Escuchar cambios en tiempo real con `onSnapshot()`
     const unsubscribe = onSnapshot(invitacionesRef, (querySnapshot) => {
       const data = querySnapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data(),
       }));
-
-      console.log(`✅ Invitaciones actualizadas en tiempo real para ${CATEGORIA_EVENTO} - ${NOMBRE_CLIENTE}:`, data);
       setInvitaciones(data);
-      setListaInvitaciones && setListaInvitaciones(data);
+      if (setListaInvitaciones) setListaInvitaciones(data);
     });
-
-    // 📌 Limpiar suscripción al desmontar el componente
     return () => unsubscribe();
   }, [CATEGORIA_EVENTO, NOMBRE_CLIENTE]);
 
-
-  const compartirInvitacion = (link, nombre) => {
-    const mensaje = `¡Hola! Te comparto tu invitación personalizada: ${link}`;
-    const whatsappURL = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
-    window.open(whatsappURL, "_blank");
-  };
-
-  const copiarAlPortapapeles = (link) => {
-    navigator.clipboard.writeText(link);
-    alert("✅ Enlace copiado al portapapeles.");
-  };
-
-
   const eliminarInvitacion = async (id) => {
-    if (!CATEGORIA_EVENTO || !NOMBRE_CLIENTE) {
-      console.error("⚠️ No se puede eliminar una invitación sin un evento definido.");
-      return;
-    }
-
+    if (!window.confirm("¿Seguro que quieres eliminar esta invitación?")) return;
     try {
-      const idNormalizado = id.replace(/\s+/g, "").toLowerCase();
-      const docRef = doc(db, CATEGORIA_EVENTO, NOMBRE_CLIENTE, "invitaciones", idNormalizado);
-      
+      const docRef = doc(db, CATEGORIA_EVENTO, NOMBRE_CLIENTE, "invitaciones", id);
       await deleteDoc(docRef);
-      console.log(`✅ Invitación con ID ${idNormalizado} eliminada correctamente.`);
-      
-      // 📌 Ya no es necesario actualizar manualmente el estado, `onSnapshot()` lo hace automáticamente
     } catch (error) {
-      console.error("❌ Error al eliminar la invitación:", error);
+      console.error("Error al eliminar:", error);
     }
   };
+
+  const totalN = invitaciones.reduce((t, i) => t + (i.invitadosNiños || 0), 0);
+  const totalA = invitaciones.reduce((t, i) => t + (i.invitadosAdultos || 0), 0);
+  const totalG = totalN + totalA;
 
   return (
-    <div className="desing-table">
-      <h2 className="table">Numero Total de invitados:</h2>
+    <div className="admin-tables-container glass">
+      <section className="stats-cards">
+        <div className="stat-item glass gold-border">
+          <span className="stat-label">👥 Adultos</span>
+          <span className="stat-value">{totalA}</span>
+        </div>
+        <div className="stat-item glass gold-border">
+          <span className="stat-label">👶 Niños</span>
+          <span className="stat-value">{totalN}</span>
+        </div>
+        <div className="stat-item glass highlight">
+          <span className="stat-label">✨ Total General</span>
+          <span className="stat-value">{totalG}</span>
+        </div>
+      </section>
 
-      {/* Tabla con los Totales de Invitados */}
-      <table className="tabla-invitaciones">
-        <thead>
-          <tr>
-            <th>Invitados Niños</th>
-            <th>Invitados Adultos</th>
-            <th>Total Invitados</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>{invitaciones.reduce((total, invitacion) => total + (invitacion.invitadosNiños || 0), 0)}</td>
-            <td>{invitaciones.reduce((total, invitacion) => total + (invitacion.invitadosAdultos || 0), 0)}</td>
-            <td>{invitaciones.reduce((total, invitacion) => total + ((invitacion.invitadosNiños || 0) + (invitacion.invitadosAdultos || 0)), 0)}</td>
-          </tr>
-        </tbody>
-      </table>
-      <h2 className="table">Lista de Invitaciones Guardadas</h2>
-      {!CATEGORIA_EVENTO || !NOMBRE_CLIENTE ? (
-        <p>⚠️ No hay un evento definido para mostrar las invitaciones.</p>
-      ) : (
-        <table className="tabla-invitaciones2">
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Adultos</th>
-              <th>Niños</th>
-              <th>Enlace</th>
-              <th>Acciones</th>
-              <th>Compartir</th>
-            </tr>
-          </thead>
-          <tbody>
-            {invitaciones.length > 0 ? (
-              invitaciones.map((invitacion) => (
-                <tr key={invitacion.id}>
-                  <td>{invitacion.nombre}</td>
-                  <td>{invitacion.invitadosAdultos}</td>
-                  <td>{invitacion.invitadosNiños}</td>
-                  <td><button onClick={() => setLinkPrevisualizacion(invitacion.link)}>👁️ Ver Invitación</button></td>
-                  <td><button onClick={() => eliminarInvitacion(invitacion.id)}>❌ Eliminar</button></td>
-                  <td><button onClick={() => compartirPorWhatsApp(invitacion.link, invitacion.nombre)}>📱 Compartir</button></td>
-                </tr>
-              ))
-            ) : (
+      <section className="invitations-table-section glass">
+        <div className="table-header">
+          <h2>Lista de Invitaciones Guardadas</h2>
+          <span className="count-badge">{invitaciones.length} Registros</span>
+        </div>
+
+        <div className="table-responsive">
+          <table className="modern-table">
+            <thead>
               <tr>
-                <td colSpan="6">No hay invitaciones registradas aún.</td>
+                <th>Invitado</th>
+                <th>Pases</th>
+                <th>Estado</th>
+                <th>Acciones</th>
               </tr>
-            )}
-          </tbody>
-        </table>
-      )}
+            </thead>
+            <tbody>
+              {invitaciones.length > 0 ? (
+                invitaciones.map((invit) => (
+                  <tr key={invit.id}>
+                    <td className="col-name">
+                      <strong>{invit.nombre}</strong>
+                      {invit.mesaAsignada && <span className="mesa-tag">Mesa {invit.mesaAsignada}</span>}
+                    </td>
+                    <td>
+                      <div className="pases-info">
+                        <span>{invit.invitadosAdultos} Ad.</span>
+                        {invit.invitadosNiños > 0 && <span>{invit.invitadosNiños} Niñ.</span>}
+                      </div>
+                    </td>
+                    <td>
+                      <span className={`status-pill ${invit.confirmado ? "confirmed" : "pending"}`}>
+                        {invit.confirmado ? "Confirmado" : "Pendiente"}
+                      </span>
+                    </td>
+                    <td className="actions-cell">
+                      <button className="btn-actions view" title="Ver" onClick={() => setLinkPrevisualizacion(invit.link)}>👁️ Ver</button>
+                      <button className="btn-actions zap" title="WhatsApp" onClick={() => compartirPorWhatsApp(invit.link, invit.nombre)}>📱 Compartir</button>
+                      <button className="btn-actions del" title="Eliminar" onClick={() => eliminarInvitacion(invit.id)}>❌</button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="4" className="empty-msg">No hay invitaciones registradas todavía.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 };

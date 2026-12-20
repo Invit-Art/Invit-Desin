@@ -132,52 +132,68 @@ const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
     : imagen;
 
   const [imgSrc, setImgSrc] = React.useState(srcImagenInicial);
+  const [imgVisible, setImgVisible] = React.useState(true);
   const [finalTitulo, setFinalTitulo] = React.useState(titulo);
   const [finalDireccion, setFinalDireccion] = React.useState(direccion);
+  const hasFetchedRef = React.useRef(false);
+
+  const fetchFromApi = React.useCallback(async () => {
+    if (hasFetchedRef.current) return;
+    hasFetchedRef.current = true;
+    try {
+      const CF_BASE = 'https://us-central1-invitdesingart-invitations.cloudfunctions.net';
+      const response = await fetch(`${CF_BASE}/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
+      if (response.ok) {
+        const result = await response.json();
+        if (result.photoUrl) {
+          const absolutePhotoUrl = result.photoUrl.startsWith('/')
+            ? `${CF_BASE}${result.photoUrl}`
+            : result.photoUrl;
+          setImgSrc(absolutePhotoUrl);
+          setImgVisible(true);
+        } else {
+          setImgVisible(false);
+        }
+        if (result.name) setFinalTitulo(result.name);
+        if (result.address) setFinalDireccion(result.address);
+      } else {
+        setImgVisible(false);
+      }
+    } catch (err) {
+      console.error("Error fetching map photo:", err);
+      setImgVisible(false);
+    }
+  }, [titulo, link]);
 
   React.useEffect(() => {
-    const fetchMapOriginal = async () => {
-      // Si la imagen es un blob local o una cadena vacía, no cancelamos la búsqueda:
-      const hasValidImage = srcImagenInicial && typeof srcImagenInicial === 'string' && srcImagenInicial.startsWith('http') && !srcImagenInicial.includes('maps.googleapis.com');
+    hasFetchedRef.current = false;
+    const hasValidImage = srcImagenInicial && typeof srcImagenInicial === 'string'
+      && srcImagenInicial.startsWith('http')
+      && !srcImagenInicial.includes('maps.googleapis.com');
 
-      if (!hasValidImage && (titulo || link)) {
-        try {
-          const response = await fetch(`/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`);
-          if (response.ok) {
-            const result = await response.json();
-            if (result.photoUrl) {
-              setImgSrc(result.photoUrl);
-            }
-            if (result.name) setFinalTitulo(result.name);
-            if (result.address) setFinalDireccion(result.address);
-          }
-        } catch (err) {
-          console.error("Error fetching map photo:", err);
-        }
-      } else {
-        setImgSrc(srcImagenInicial);
-      }
-    };
-
-    fetchMapOriginal();
-  }, [titulo, link, srcImagenInicial]);
+    if (hasValidImage) {
+      setImgSrc(srcImagenInicial);
+      setImgVisible(true);
+    } else if (titulo || link) {
+      fetchFromApi();
+    } else {
+      setImgVisible(false);
+    }
+  }, [titulo, link, srcImagenInicial, fetchFromApi]);
 
   return (
     <div className="vangogh-theme">
       <a className="ubicacion" href={link || "#"} target="_blank" rel="noopener noreferrer">
         <div>
-          {imgSrc && (
+          {imgVisible && imgSrc && (
             <img
               className="foto aparecer"
               src={imgSrc}
               alt={`Ubicación: ${finalTitulo}`}
-              onError={(e) => {
-                console.error(`❌ [VanGogh] Error al cargar imagen de ${finalTitulo}. Cayendo a versión original.`);
-                if (srcImagenInicial && e.target.src !== srcImagenInicial) {
-                  e.target.src = srcImagenInicial;
-                } else {
-                  e.target.style.display = 'none';
-                }
+              onError={() => {
+                // La imagen inicial falló → intentar con el API
+                setImgVisible(false);
+                fetchFromApi();
               }}
             />
           )}

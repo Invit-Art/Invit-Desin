@@ -1811,8 +1811,8 @@ h2.nombre-principal {
     outline: none;
     position: absolute;
     object-fit: contain;
-    width: 14dvw;
-    height: 15dvw;
+    width: 12dvw;
+    height: 12dvw;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.7);
     padding: 5px;

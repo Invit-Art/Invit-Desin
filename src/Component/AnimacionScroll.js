@@ -3,6 +3,12 @@ import React, { useEffect, useRef, useState } from "react";
 function AnimacionScroll({ className, children }) {
   const ref = useRef(null);
   const [activeClass, setActiveClass] = useState("");
+  const activeClassRef = useRef(""); // ref para leer en el observer sin re-crear el effect
+
+  // Mantener la ref sincronizada con el state
+  useEffect(() => {
+    activeClassRef.current = activeClass;
+  }, [activeClass]);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -21,28 +27,25 @@ function AnimacionScroll({ className, children }) {
           const { isIntersecting, boundingClientRect } = entry;
 
           if (isIntersecting) {
-            // Si el elemento entra en pantalla y NO está activo aún
-            if (!activeClass) {
+            // Solo activar si aún no tiene clase activa
+            if (!activeClassRef.current) {
               const animationClass = getAnimationClass(className);
               if (animationClass) {
-                // Solo activamos si viene desde abajo o si el scroll es hacia abajo
-                // Usualmente, si boundingClientRect.top está cerca del final de la ventana, es entrada desde abajo.
-                // Sin embargo, para simplificar lo que pide el usuario:
-                // "animación solo cuando se hace scroll hacia abajo"
                 timer = setTimeout(() => {
-                  if (ref.current) setActiveClass(animationClass);
+                  if (ref.current) {
+                    activeClassRef.current = animationClass;
+                    setActiveClass(animationClass);
+                  }
                 }, 100);
               }
             }
           } else {
-            // El elemento SALE de pantalla
-            // Si sale por ABAJO (boundingClientRect.top > window.innerHeight), reseteamos.
-            // Esto cumple con: "al hacer scroll hacia arriba y desaparezca la seccion por abajo, quiero que vuelva a hacer la animacion"
+            // Sale por abajo → resetear para que vuelva a animar al bajar
             if (boundingClientRect.top > 0) {
+              clearTimeout(timer);
+              activeClassRef.current = "";
               setActiveClass("");
             }
-            // Si sale por ARRIBA (boundingClientRect.top < 0), lo dejamos activo para que cuando bajemos
-            // de nuevo (scroll hacia abajo), ya esté fijo como pidió el usuario.
           }
         },
         {
@@ -59,7 +62,8 @@ function AnimacionScroll({ className, children }) {
       clearTimeout(timer);
       if (observer) observer.disconnect();
     };
-  }, [className, activeClass]); // Agregado activeClass para que el observer re-evalue con el estado actual
+  // Solo depende de className — NO de activeClass → evita recrear el observer
+  }, [className]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div ref={ref} className={`${className} ${activeClass}`}>

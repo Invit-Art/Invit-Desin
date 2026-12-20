@@ -131,11 +131,43 @@ const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
         : imagen;
 
     const [imgSrc, setImgSrc] = React.useState(srcImagenInicial || null);
+    const [imgVisible, setImgVisible] = React.useState(true);
     const [finalTitulo, setFinalTitulo] = React.useState(titulo);
     const [finalDireccion, setFinalDireccion] = React.useState(direccion);
+    const hasFetchedRef = React.useRef(false);
+
+    const fetchFromApi = React.useCallback(async () => {
+        if (hasFetchedRef.current) return;
+        hasFetchedRef.current = true;
+        try {
+            const CF_BASE = 'https://us-central1-invitdesingart-invitations.cloudfunctions.net';
+            const response = await fetch(
+                `${CF_BASE}/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`
+            );
+            if (response.ok) {
+                const result = await response.json();
+                if (result.photoUrl) {
+                    const absolutePhotoUrl = result.photoUrl.startsWith('/')
+                        ? `${CF_BASE}${result.photoUrl}`
+                        : result.photoUrl;
+                    setImgSrc(absolutePhotoUrl);
+                    setImgVisible(true);
+                } else {
+                    setImgVisible(false);
+                }
+                if (result.name) setFinalTitulo(result.name);
+                if (result.address) setFinalDireccion(result.address);
+            } else {
+                setImgVisible(false);
+            }
+        } catch (err) {
+            console.error('[RoseGarden2] Error obteniendo foto de ubicación:', err);
+            setImgVisible(false);
+        }
+    }, [titulo, link]);
 
     React.useEffect(() => {
-        // Imagen válida = URL de Firebase Storage u otra URL https que no sea placeholder de Maps
+        hasFetchedRef.current = false;
         const isValidUrl = srcImagenInicial &&
             typeof srcImagenInicial === 'string' &&
             srcImagenInicial.startsWith('http') &&
@@ -143,44 +175,27 @@ const Ubicacion = ({ titulo, direccion, hora, imagen, link }) => {
 
         if (isValidUrl) {
             setImgSrc(srcImagenInicial);
+            setImgVisible(true);
         } else if (titulo || link) {
-            // No hay imagen válida → buscar via API
-            const fetchMapPhoto = async () => {
-                try {
-                    const response = await fetch(
-                        `/api/search?q=${encodeURIComponent(titulo || '')}&url=${encodeURIComponent(link || '')}`
-                    );
-                    if (response.ok) {
-                        const result = await response.json();
-                        if (result.photoUrl) setImgSrc(result.photoUrl);
-                        if (result.name && !titulo) setFinalTitulo(result.name);
-                        if (result.address && !direccion) setFinalDireccion(result.address);
-                    }
-                } catch (err) {
-                    console.error('[RoseGarden2] Error obteniendo foto de ubicación:', err);
-                }
-            };
-            fetchMapPhoto();
+            fetchFromApi();
+        } else {
+            setImgVisible(false);
         }
-    }, [titulo, link, srcImagenInicial]);
+    }, [titulo, link, srcImagenInicial, fetchFromApi]);
 
     return (
         <div className="rosegarden-theme">
             <a className="ubicacion" href={link} target="_blank" rel="noopener noreferrer">
                 <div>
-                    {imgSrc ? (
+                    {imgVisible && imgSrc ? (
                         <img
                             className="foto aparecer"
                             src={imgSrc}
                             alt={`Ubicación: ${finalTitulo}`}
-                            onError={(e) => {
-                                console.warn(`[RoseGarden2] Error cargando imagen de API para ${finalTitulo}. Cayendo a versión original.`);
-                                if (imgSrc !== srcImagenInicial && srcImagenInicial) {
-                                    setImgSrc(srcImagenInicial);
-                                } else {
-                                    // Si no hay default, forzar ocultarlo para no mostrar icono roto
-                                    e.target.style.display = 'none';
-                                }
+                            onError={() => {
+                                // La imagen inicial falló → intentar con el API
+                                setImgVisible(false);
+                                fetchFromApi();
                             }}
                         />
                     ) : (
@@ -947,7 +962,16 @@ function RoseGarden({ totalInvitadosInvitacion, previewData }) { // Accept previ
                                 <Ubicacion
                                     titulo={notas.lugarEvento}
                                     direccion={notas.direccionEvento || ""}
-                                    hora={fechaEvento.horaFechaDelux || "16:00 PM"}
+                                    hora={(() => {
+                                        const raw = fechaEvento.horaFechaDelux || "16:00HRS";
+                                        const match = raw.match(/^(\d{1,2}):(\d{2})/);
+                                        if (!match) return raw;
+                                        let h = parseInt(match[1], 10);
+                                        const m = match[2];
+                                        const ampm = h >= 12 ? "PM" : "AM";
+                                        h = h % 12 || 12;
+                                        return `${h}:${m} ${ampm}`;
+                                    })()}
                                     imagen={notas.fotoEvento || imagenes.Salon22}
                                     link={notas.mapsUrlEvento || "#"}
                                 />

@@ -14,12 +14,28 @@ import ApiLocations from './Component/APIS/ApiLocations';
 // Lazy loading templates
 const RoseGarden2 = lazy(() => import('./XV/RoseGarden2'));
 const VanGogh = lazy(() => import('./XV/VanGogh'));
+const GodGarden = lazy(() => import('./Bautizo/GodGarden'));
+const NuvoleBlu = lazy(() => import('./Bautizo/NuvoleBlu'));
 const FormularioMaestro = lazy(() => import('./FormClient/FormularioMaestro'));
+const App = lazy(() => import('./App'));
+const Hostess = lazy(() => import('./ClientUser/Hostess/Hostess'));
+const Salon = lazy(() => import('./ClientUser/Salon/Salon'));
 
-// Mapping of invitation templates
 const TEMPLATES_MAP = {
   "RoseGarden": RoseGarden2,
-  "VanGogh": VanGogh
+  "VanGogh": VanGogh,
+  "GodGarden": GodGarden,
+  "NuvoleBlu": NuvoleBlu
+};
+
+/**
+ * Domain-based design restrictions mapping.
+ */
+const DOMAIN_RESTRICTIONS = {
+  'invitdesingart-btzo.web.app': ['GodGarden', 'NuvoleBlu'],
+  'invitdesingart-xv.web.app': ['RoseGarden', 'VanGogh'],
+  // Allow all during local development
+  'localhost': ['GodGarden', 'NuvoleBlu', 'RoseGarden', 'VanGogh']
 };
 
 /**
@@ -56,7 +72,20 @@ const DynamicLoader = ({ mode }) => {
       if (!currentSlug || !currentToken) {
         if (mode !== 'invitacion' || (!slug || !token)) {
           // If we don't have slug/token and it's not a direct param match, error out
-          // But let's try to query first
+        }
+      }
+
+      // Domain-Based Security Check
+      if (mode === 'invitacion') {
+        const hostname = window.location.hostname;
+        const allowedDesigns = DOMAIN_RESTRICTIONS[hostname] || [];
+        
+        // If the design is NOT allowed for this domain AND it's not localhost, error out
+        if (hostname !== 'localhost' && !allowedDesigns.includes(tipoInvitacion)) {
+           console.warn(`Access denied: Design '${tipoInvitacion}' is not allowed for domain '${hostname}'`);
+           setError(true);
+           setLoading(false);
+           return;
         }
       }
 
@@ -123,6 +152,25 @@ const DynamicLoader = ({ mode }) => {
 };
 
 /**
+ * Localhost-only preview loader so templates can be styled/edited without a Firestore ConfigAccesos entry.
+ */
+const LocalPreviewLoader = () => {
+  const { tipoInvitacion } = useParams();
+  if (window.location.hostname !== 'localhost') {
+    return <Navigate to="/404" replace />;
+  }
+
+  const Componente = TEMPLATES_MAP[tipoInvitacion];
+  if (!Componente) return <Navigate to="/404" replace />;
+
+  return (
+    <Suspense fallback={<Loader />}>
+      <Componente />
+    </Suspense>
+  );
+};
+
+/**
  * NotFoundPage Component
  * Handles the error view when a route is invalid or metadata doesn't match.
  */
@@ -163,14 +211,30 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <BrowserRouter>
     <Routes>
-      {/* Route for Invitations: site.com/RoseGarden/mi-invitacion/TOKEN */}
+      {/* Client Dashboard / Login */}
+      <Route path="/" element={<Suspense fallback={<Loader />}><App /></Suspense>} />
+
+      {/* Localhost-only design preview without Firestore ConfigAccesos */}
+      <Route path="/preview/:tipoInvitacion" element={<LocalPreviewLoader />} />
+
+      {/* Route for Invitations: site.com/RoseGarden/mi-invitacion/TOKEN/inv?id=GUESTID */}
       <Route path="/:tipoInvitacion/:slug/:token" element={<DynamicLoader mode="invitacion" />} />
+      <Route path="/:tipoInvitacion/:slug/:token/inv" element={<DynamicLoader mode="invitacion" />} />
 
       {/* Route for Forms (Admin): site.com/InvitForm/slug-token */}
       <Route path="/InvitForm/:slugToken" element={<DynamicLoader mode="admin" />} />
 
+      {/* Fallback route for legacy form links: site.com/Design/slug-token */}
+      <Route path="/:tipoInvitacion/:slugToken" element={<DynamicLoader mode="admin" />} />
+
       {/* Fallback for details */}
       <Route path="/detalles/:id" element={<ApiLocations />} />
+
+      {/* Hostess Route */}
+      <Route path="/Hostess/:idSalon/:token" element={<Suspense fallback={<Loader />}><Hostess /></Suspense>} />
+
+      {/* Salon Route */}
+      <Route path="/SalonADM/:idSalon/:token" element={<Suspense fallback={<Loader />}><Salon /></Suspense>} />
 
       {/* 404 Page Route */}
       <Route path="/404" element={<NotFoundPage />} />

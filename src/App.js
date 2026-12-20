@@ -46,8 +46,9 @@ const App = () => {
   const [linkAcortado, setLinkAcortado] = useState("");
   const [mostrarMensaje, setMostrarMensaje] = useState(false);
   const [listaInvitaciones, setListaInvitaciones] = useState([]);
-  const [nombreCliente, setNombreCliente] = useState("Invitado");
-  const [categoriaEvento, setCategoriaEvento] = useState("XV Años");  // valor default temporal
+  const [nombreCliente, setNombreCliente] = useState("CIE-0014-EJHW"); // ID de prueba para el Salon
+  const [categoriaEvento, setCategoriaEvento] = useState("XV Años");
+  const [invitationConfig, setInvitationConfig] = useState({ slug: '', token: '', design: '' });
   // Guardar datos del remitente en tiempo real
   useEffect(() => {
     localStorage.setItem("nombreInvitado", nombre);
@@ -57,9 +58,9 @@ const App = () => {
   }, [nombre, invitadosAdultos, invitadosNiños, incluirNiños]);
 
   const [linkPrevisualizacion, setLinkPrevisualizacion] = useState(false);
-  const [usuarioActual, setUsuarioActual] = useState(null);
+  const [usuarioActual, setUsuarioActual] = useState(null); 
   const [menuVisible, setMenuVisible] = useState(false);
-  const [verificandoSesion, setVerificandoSesion] = useState(true);
+  const [verificandoSesion, setVerificandoSesion] = useState(true); 
 
   // Manejo de Sesion
   useEffect(() => {
@@ -138,7 +139,7 @@ const App = () => {
       if (!usuarioActual?.email) return;
 
       try {
-        const categoriasPosibles = ["XV Años", "Empresas", "Bodas", "Baby Shower", "Fiestas"]; // ajusta las que uses
+        const categoriasPosibles = ["XV Años", "Empresas", "Bodas", "Baby Shower", "Fiestas", "Bautizos"]; // añadimos Bautizos
         for (const categoria of categoriasPosibles) {
           const clientesRef = collection(db, "Clientes", "Categorias", categoria);
           const snapshot = await getDocs(clientesRef);
@@ -146,8 +147,25 @@ const App = () => {
           for (const docSnap of snapshot.docs) {
             const data = docSnap.data();
             if (data.correo === usuarioActual.email) {
-              setNombreCliente(docSnap.id);
+              const idFinal = docSnap.id;
+              setNombreCliente(idFinal);
               setCategoriaEvento(categoria);
+
+              // 🔍 Buscar Config de Invitación (Slug, Token, Diseño)
+              try {
+                const qConfig = query(collection(db, "ConfigAccesos"), where("idCliente", "==", idFinal));
+                const snapConfig = await getDocs(qConfig);
+                if (!snapConfig.empty) {
+                  const configData = snapConfig.docs[0].data();
+                  setInvitationConfig({
+                    slug: configData.slug || '',
+                    token: configData.token || '',
+                    design: configData.tipoInvitacion || (categoria === "Bautizos" ? "GodGarden" : "RoseGarden")
+                  });
+                }
+              } catch (e) {
+                console.error("Error fetching config:", e);
+              }
               return;
             }
           }
@@ -170,7 +188,19 @@ const App = () => {
 
     let nombreLimpio = nuevoNombre.replace(/\s+/g, " ").trim();
     const idInvitacion = generarID(nombreInvitado);
-    const nuevoLink = `https://rose-garden.web.app/${NOMBRE_CLIENTE}/invitaciones?id=${idInvitacion}`;
+    
+    // 🔗 Nueva estructura de Link: /Diseño/slug/token?id=idInvitacion
+    const DOMAINS_MAP = {
+      "Bautizos": "invitdesingart-btzo.web.app",
+      "XV Años": "invitdesingart-xv.web.app"
+    };
+
+    const host = DOMAINS_MAP[CATEGORIA_EVENTO] || "invitdesingart-btzo.web.app";
+    const design = invitationConfig.design || (CATEGORIA_EVENTO === "Bautizos" ? "GodGarden" : "RoseGarden");
+    const slug = invitationConfig.slug || NOMBRE_CLIENTE;
+    const token = invitationConfig.token || "guest";
+    
+    const nuevoLink = `https://${host}/${design}/${slug}/${token}/inv?id=${idInvitacion}`;
     const totalInvitadosCalculado = nuevaCantidadAdultos + (incluirNiños ? nuevaCantidadNiños : 0);
 
     // 📌 Corregir la asignación de estados
@@ -251,7 +281,7 @@ const App = () => {
       }
 
       try {
-        const categorias = ["XV Años", "Empresas", "Bodas", "Baby Shower"];
+        const categorias = ["XV Años", "Empresas", "Bodas", "Baby Shower", "Bautizos"];
 
         for (const categoria of categorias) {
           const clientesRef = collection(db, "Clientes", "Categorias", categoria);
@@ -278,13 +308,13 @@ const App = () => {
             }));
 
             setCategoriaEvento(categoria);
-            setNombreCliente(docSnap.id);
             return;
           }
         }
 
         setUsuarioActual((prev) => ({ ...prev, tieneAcceso: false }));
       } catch (error) {
+        console.error("Error validando acceso:", error);
       }
     };
 
@@ -299,19 +329,11 @@ const App = () => {
           <p>Cargando...</p>
         </div>
       ) : !usuarioActual ? (
-        <>
-          <Login
-            onLogin={(user) => setUsuarioActual(user)}
-            setVerificandoSesion={setVerificandoSesion}
-            setUsuarioActual={setUsuarioActual}
-          />
-          <RegistroCliente
-            onLogin={(user) => {
-              setUsuarioActual(user);
-              setVerificandoSesion(false);
-            }}
-          />
-        </>
+        <Login 
+          setVerificandoSesion={setVerificandoSesion} 
+          setUsuarioActual={setUsuarioActual} 
+          onLogin={() => console.log("Login exitoso")} 
+        />
       ) : (
         <div className="App">
           {mostrarMensaje && (
@@ -321,56 +343,66 @@ const App = () => {
           )}
 
           {menuVisible && (
-            <div className="sidebar menu">
-              <div className="logo_content">
-                <div className="logo">
-                  <i className="fa-solid fa-user"></i>
-                  <p className="logo_name">{usuarioActual.email}</p>
+            <div className="sidebar-overlay" onClick={() => setMenuVisible(false)}>
+              <div className="admin-sidebar glass" onClick={e => e.stopPropagation()}>
+                <div className="sidebar-header">
+                  <div className="user-info">
+                    <div className="avatar">🤴</div>
+                    <div className="user-details">
+                      <p className="user-email">{usuarioActual?.email || "Anfitrión"}</p>
+                      <span className="event-tag">{categoriaEvento} - {nombreCliente}</span>
+                    </div>
+                  </div>
+                  <button className="close-btn" onClick={() => setMenuVisible(false)}>×</button>
                 </div>
-                <i className="fa-solid fa-bars" id="btn" onClick={() => setMenuVisible(false)}></i>
-              </div>
 
-              <ul className="nav">
-                <li>
-                  <a href="#">
-                    <i className="fa-solid fa-key"></i>
-                    <span className="link_name">Cambiar Contraseña</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#">
-                    <i className="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span className="link_name" onClick={handleLogout}>Cerrar sesión</span>
-                  </a>
-                </li>
-              </ul>
+                <ul className="sidebar-nav">
+                  <li className="nav-item active" onClick={() => setMenuVisible(false)}>
+                    <i className="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard Central</span>
+                  </li>
+                  <li className="nav-item" onClick={() => {
+                    window.open(`/Hostess/XV-MI-KGZCFQ-SH/GJA9U6`, "_blank");
+                    setMenuVisible(false);
+                  }}>
+                    <i className="fa-solid fa-qrcode"></i>
+                    <span>Escáner Hostess</span>
+                  </li>
+                  <li className="nav-item" onClick={() => {
+                    window.open(`/SalonADM/XV-MI-KGZCFQ-SH/GJA9U6`, "_blank");
+                    setMenuVisible(false);
+                  }}>
+                    <i className="fa-solid fa-chart-line"></i>
+                    <span>Vista Salón</span>
+                  </li>
+                  <li className="nav-divider"></li>
+                  <li className="nav-item logout" onClick={handleLogout}>
+                    <i className="fa-solid fa-power-off"></i>
+                    <span>Cerrar Gestión</span>
+                  </li>
+                </ul>
+                
+                <div className="sidebar-footer">
+                  <p>© 2026 Invit-Desin Art</p>
+                  <small>Versión 2.5 Admin</small>
+                </div>
+              </div>
             </div>
           )}
 
           {!menuVisible && (
-            <div className="toggle-menu">
-              <i className="fa-solid fa-bars" onClick={() => setMenuVisible(true)}></i>
-            </div>
+            <button className="hamburger-btn glass" onClick={() => setMenuVisible(true)}>
+              <div className="bar"></div>
+              <div className="bar"></div>
+              <div className="bar"></div>
+            </button>
           )}
 
-          {/* ✅ Validación dinámica por fecha */}
-          {usuarioActual?.tieneAcceso ? (
-            <FormGen
-              actualizarDatos={actualizarDatos}
-              handleCompartir={handleCompartir}
-              linkGenerado={linkGenerado}
-            />
-          ) : (
-            <div className="bloqueado">
-              🚫 Tu acceso ha expirado. Por favor, contacta para renovarlo.
-            </div>
-          )}
-
-
-          <MostrarInvitaciones
-            CATEGORIA_EVENTO={CATEGORIA_EVENTO}
-            NOMBRE_CLIENTE={NOMBRE_CLIENTE}
-            setListaInvitaciones={setListaInvitaciones}
+          {/* ✅ Dashboard Central del Anfitrión (Todo en uno) */}
+          <FormGen
+            actualizarDatos={actualizarDatos}
+            idCliente={nombreCliente} 
+            categoriaEvento={categoriaEvento}
             setLinkPrevisualizacion={setLinkPrevisualizacion}
           />
 
@@ -391,7 +423,6 @@ const App = () => {
       )}
     </div>
   );
-
 };
 
 export default App;
