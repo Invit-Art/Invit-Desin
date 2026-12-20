@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400..700;1,400..700&family=Marcellus&display=swap');
+
+/* MARK: Contenido */
+.GodGarden {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.Contendo-BlueArt {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.FondMarmol {
+  background-repeat: repeat-y;
+  background-size: contain;
+  background-position: top center;
+  background-attachment: scroll;
+  z-index: 0;
+}
+
+.FondMarmol::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* MARK: Sobre (Envelope) */
+.sobre {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.sobre .up {
+  background-color: #f3f3f3;
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  border-bottom: #997852 solid 2px;
+  transform: translateY(0%);
+  transition: transform 3s ease-in-out;
+}
+
+.sobre .down {
+  background-color: #f3f3f3;
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  border-top: #997852 solid 2px;
+  transform: translateY(0%);
+  transition: transform 3s ease-in-out;
+}
+
+.sobre.abierto .up { transform: translateY(-100%); }
+.sobre.abierto .down { transform: translateY(100%); }
+
+.blason {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.blason.oculto { opacity: 0; pointer-events: none; }
+
+.sello {
+  width: 100px;
+  height: 100px;
+  margin-top: 10px;
+}
+
+/* MARK: Flower Decor */
+.flowers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.above { position: fixed; top: -5%; right: 38%; width: 100%; transform: rotate(10deg); }
+.blow { position: fixed; bottom: -7%; right: 38%; width: 100%; transform: rotate(-30deg); }
+.left { position: fixed; bottom: -6%; left: 35%; width: 100%; transform: rotate(200deg); }
+.right { position: fixed; top: -6%; left: 35%; width: 100%; transform: rotate(165deg); }
+
+.above img, .blow img, .left img, .right img {
+  width: 45%;
+  animation: floatLeaf 6s ease-in-out infinite;
+}
+
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* MARK: Hero Section */
+.FirtSection {
+  padding: 100px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.TitleBtzo {
+  font-family: 'Marcellus', serif;
+  font-size: 3rem;
+  color: #997852;
+  margin: 0;
+}
+
+.Caption {
+  font-family: 'Lora', serif;
+  font-size: 1.2rem;
+  color: #997852;
+  font-style: italic;
+}
+
+.NameBaby {
+  font-family: 'Alex Brush', cursive;
+  font-size: 4rem;
+  color: #000;
+  margin: 0;
+}
+
+.circleBtzo {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto;
+}
+
+.Aro {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
+
+.Baby {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.details {
+  position: relative;
+  height: 100px;
+}
+
+.PositonCruz, .PositonCruzFlor, .PositonPaloma {
+  position: absolute;
+  width: 60px;
+}
+
+.PositonCruz { top: -250px; left: 10%; }
+.PositonCruzFlor { top: -250px; right: 10%; }
+.PositonPaloma { bottom: 0; left: 50%; transform: translateX(-50%); }
+
+.PositonCruz img, .PositonCruzFlor img, .PositonPaloma img { width: 100%; }
+
+/* MARK: Sections */
+.Oracion, .Countdown, .Family, .Places, .Photo-Album {
+  padding: 40px 20px;
+}
+
+.TextOracion {
+  font-family: 'Lora', serif;
+  font-size: 1.2rem;
+  color: #997852;
+  line-height: 1.6;
+}
+
+.SectionsTitle {
+  font-family: 'Marcellus', serif;
+  font-size: 2rem;
+  color: #997852;
+  margin-bottom: 20px;
+}
+
+.icono-Btzo {
+  width: 50px;
+  height: 50px;
+  background-color: #997852;
+  margin: 20px auto;
+}
+
+.Phrase, .Phrase2 {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  color: #997852;
+}
+
+.Name, .Name2 {
+  font-family: 'Marcellus', serif;
+  font-size: 1.5rem;
+  color: #997852;
+  margin: 10px 0;
+}
+
+.parents.texto {
+  font-family: 'Lora', serif;
+  font-size: 1.2rem;
+  color: #000;
+  line-height: 1.4;
+}
+
+.FotoCircular {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin: 20px auto;
+  object-fit: cover;
+}
+
+/* Animations Scroll Classes */
+.show-p-x, .show-n-x, .show-p-y {
+  transition: all 1s ease-out;
+}
+

@@ -1,12 +1,14 @@
-﻿# Dependencias
+# Dependencias
 node_modules/
 
 # Builds
 dist/
 build/
+build*/
 
 # Cachés y temporales
 .cache/
+.firebase/
 *.log
 *.pack
 .eslintcache

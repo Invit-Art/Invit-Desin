@@ -1,0 +1,559 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400..700;1,400..700&family=Marcellus&display=swap');
+
+/* ============================================================
+   NUVOLE BLU - VARIABLES INDEPENDIENTES DEL TEMA
+   Todas las variables usan el prefijo --nb-* y están encapsuladas
+   dentro de .nuvoleblu-theme para no afectar a GodGarden ni otras plantillas.
+   ============================================================ */
+.nuvoleblu-theme {
+  /* Paleta principal */
+  --nb-color-primario: #997852;
+  --nb-color-secundario: #000000;
+  --nb-color-blanco: #ffffff;
+  --nb-color-sobre-fondo: #f3f3f3;
+  --nb-color-velo-fondo: rgba(255, 255, 255, 0.2);
+  --nb-color-sombra: rgba(0, 0, 0, 0.2);
+  --nb-color-sombra-suave: rgba(0, 0, 0, 0.1);
+  --nb-color-cuenta-fondo: rgba(255, 255, 255, 0.9);
+  --nb-color-cuenta-texto: #2c2c2c;
+  --nb-color-bocina-fondo: rgba(255, 255, 255, 0.75);
+  --nb-color-album-slide: #fdf8f3;
+
+  /* Tipografías */
+  --nb-fuente-titulo: 'Marcellus', serif;
+  --nb-fuente-cuerpo: 'Lora', serif;
+  --nb-fuente-cursiva: 'Alex Brush', cursive;
+
+  /* Tamaños de texto */
+  --nb-tam-titulo: 3rem;
+  --nb-tam-subtitulo: 1.2rem;
+  --nb-tam-nombre-bebe: 4rem;
+  --nb-tam-titulo-seccion: 2rem;
+  --nb-tam-oracion: 1.2rem;
+  --nb-tam-frase: 1.1rem;
+  --nb-tam-etiqueta-familia: 1.5rem;
+  --nb-tam-nombres-familia: 1.2rem;
+
+  /* Dimensiones y espaciado */
+  --nb-sobre-borde: 2px solid var(--nb-color-primario);
+  --nb-sobre-transicion: 3s ease-in-out;
+  --nb-blason-tam: 200px;
+  --nb-sello-tam: 100px;
+  --nb-circulo-tam: 280px;
+  --nb-icono-detalle-tam: 60px;
+  --nb-separador-tam: 50px;
+  --nb-foto-madrina-tam: 150px;
+  --nb-padding-seccion: 40px 20px;
+  --nb-padding-hero: 100px 20px;
+  --nb-bocina-tam: 48px;
+  --nb-bocina-margen: 16px;
+}
+
+/* MARK: Contenedor Raíz */
+.nuvoleblu-theme {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.nuvoleblu-theme .nb-contenido {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.nuvoleblu-theme .nb-lienzo {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.nuvoleblu-theme .nb-fondo {
+  background-repeat: repeat-y;
+  background-size: contain;
+  background-position: top center;
+  background-attachment: scroll;
+  z-index: 0;
+}
+
+.nuvoleblu-theme .nb-fondo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--nb-color-velo-fondo);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* MARK: Sobre (Envelope) */
+.nuvoleblu-theme .nb-sobre {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.nuvoleblu-theme .nb-sobre-arriba {
+  background-color: var(--nb-color-sobre-fondo);
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  border-bottom: var(--nb-sobre-borde);
+  transform: translateY(0%);
+  transition: transform var(--nb-sobre-transicion);
+}
+
+.nuvoleblu-theme .nb-sobre-abajo {
+  background-color: var(--nb-color-sobre-fondo);
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  border-top: var(--nb-sobre-borde);
+  transform: translateY(0%);
+  transition: transform var(--nb-sobre-transicion);
+}
+
+.nuvoleblu-theme .nb-sobre.nb-sobre-abierto .nb-sobre-arriba {
+  transform: translateY(-100%);
+}
+
+.nuvoleblu-theme .nb-sobre.nb-sobre-abierto .nb-sobre-abajo {
+  transform: translateY(100%);
+}
+
+.nuvoleblu-theme .nb-blason {
+  background: var(--nb-color-blanco);
+  border: none;
+  border-radius: 50%;
+  position: absolute;
+  width: var(--nb-blason-tam);
+  height: var(--nb-blason-tam);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--nb-color-sombra);
+}
+
+.nuvoleblu-theme .nb-blason.nb-oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nuvoleblu-theme .nb-sello {
+  width: var(--nb-sello-tam);
+  height: var(--nb-sello-tam);
+  margin-top: 10px;
+}
+
+.nuvoleblu-theme .nb-click-texto {
+  margin: 4px 0 0;
+  font-family: var(--nb-fuente-cuerpo);
+  color: var(--nb-color-primario);
+}
+
+.nuvoleblu-theme .nb-portada-invitado {
+  margin: 4px 0 0;
+  font-family: var(--nb-fuente-cuerpo);
+  color: var(--nb-color-primario);
+}
+
+/* MARK: Decoración Floral */
+.nuvoleblu-theme .nb-flores {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.nuvoleblu-theme .nb-flor-arriba {
+  position: fixed;
+  top: -5%;
+  right: 38%;
+  width: 100%;
+  transform: rotate(10deg);
+}
+
+.nuvoleblu-theme .nb-flor-abajo {
+  position: fixed;
+  bottom: -7%;
+  right: 38%;
+  width: 100%;
+  transform: rotate(-30deg);
+}
+
+.nuvoleblu-theme .nb-flor-izq {
+  position: fixed;
+  bottom: -6%;
+  left: 35%;
+  width: 100%;
+  transform: rotate(200deg);
+}
+
+.nuvoleblu-theme .nb-flor-der {
+  position: fixed;
+  top: -6%;
+  left: 35%;
+  width: 100%;
+  transform: rotate(165deg);
+}
+
+.nuvoleblu-theme .nb-flor-arriba img,
+.nuvoleblu-theme .nb-flor-abajo img,
+.nuvoleblu-theme .nb-flor-izq img,
+.nuvoleblu-theme .nb-flor-der img {
+  width: 45%;
+  animation: nbFloatLeaf 6s ease-in-out infinite;
+}
+
+@keyframes nbFloatLeaf {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* MARK: Hero Section */
+.nuvoleblu-theme .nb-hero {
+  position: relative;
+  z-index: 1;
+  padding: var(--nb-padding-hero);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nuvoleblu-theme .nb-titulo {
+  font-family: var(--nb-fuente-titulo);
+  font-size: var(--nb-tam-titulo);
+  color: var(--nb-color-primario);
+  margin: 0;
+}
+
+.nuvoleblu-theme .nb-subtitulo {
+  font-family: var(--nb-fuente-cuerpo);
+  font-size: var(--nb-tam-subtitulo);
+  color: var(--nb-color-primario);
+  font-style: italic;
+}
+
+.nuvoleblu-theme .nb-nombre-bebe {
+  font-family: var(--nb-fuente-cursiva);
+  font-size: var(--nb-tam-nombre-bebe);
+  color: var(--nb-color-secundario);
+  margin: 0;
+}
+
+.nuvoleblu-theme .nb-marco-foto {
+  position: relative;
+}
+
+.nuvoleblu-theme .nb-circulo {
+  position: relative;
+  width: var(--nb-circulo-tam);
+  height: var(--nb-circulo-tam);
+  margin: 0 auto;
+}
+
+.nuvoleblu-theme .nb-aro {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
+
+.nuvoleblu-theme .nb-foto-bebe {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.nuvoleblu-theme .nb-detalles {
+  position: relative;
+  height: 100px;
+}
+
+.nuvoleblu-theme .nb-cruz-dorada,
+.nuvoleblu-theme .nb-cruz-flor,
+.nuvoleblu-theme .nb-paloma {
+  position: absolute;
+  width: var(--nb-icono-detalle-tam);
+}
+
+.nuvoleblu-theme .nb-cruz-dorada {
+  top: -250px;
+  left: 10%;
+}
+
+.nuvoleblu-theme .nb-cruz-flor {
+  top: -250px;
+  right: 10%;
+}
+
+.nuvoleblu-theme .nb-paloma {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nuvoleblu-theme .nb-cruz-dorada img,
+.nuvoleblu-theme .nb-cruz-flor img,
+.nuvoleblu-theme .nb-paloma img {
+  width: 100%;
+}
+
+/* MARK: Secciones Generales */
+.nuvoleblu-theme .nb-oracion,
+.nuvoleblu-theme .nb-contador-seccion,
+.nuvoleblu-theme .nb-familia,
+.nuvoleblu-theme .nb-ubicacion,
+.nuvoleblu-theme .nb-album,
+.nuvoleblu-theme .nb-boleto,
+.nuvoleblu-theme .nb-despedida {
+  position: relative;
+  z-index: 1;
+  padding: var(--nb-padding-seccion);
+}
+
+.nuvoleblu-theme .nb-texto-oracion {
+  font-family: var(--nb-fuente-cuerpo);
+  font-size: var(--nb-tam-oracion);
+  color: var(--nb-color-primario);
+  line-height: 1.6;
+}
+
+.nuvoleblu-theme .nb-titulo-seccion {
+  font-family: var(--nb-fuente-titulo);
+  font-size: var(--nb-tam-titulo-seccion);
+  color: var(--nb-color-primario);
+  margin-bottom: 20px;
+}
+
+.nuvoleblu-theme .nb-separador {
+  width: var(--nb-separador-tam);
+  height: var(--nb-separador-tam);
+  background-color: var(--nb-color-primario);
+  margin: 20px auto;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.nuvoleblu-theme .nb-frase,
+.nuvoleblu-theme .nb-frase-secundaria {
+  font-family: var(--nb-fuente-cuerpo);
+  font-size: var(--nb-tam-frase);
+  color: var(--nb-color-primario);
+}
+
+.nuvoleblu-theme .nb-etiqueta-familia,
+.nuvoleblu-theme .nb-etiqueta-padrinos {
+  font-family: var(--nb-fuente-titulo);
+  font-size: var(--nb-tam-etiqueta-familia);
+  color: var(--nb-color-primario);
+  margin: 10px 0;
+}
+
+.nuvoleblu-theme .nb-nombres-familia {
+  font-family: var(--nb-fuente-cuerpo);
+  font-size: var(--nb-tam-nombres-familia);
+  color: var(--nb-color-secundario);
+  line-height: 1.4;
+}
+
+.nuvoleblu-theme .nb-foto-circular {
+  width: var(--nb-foto-madrina-tam);
+  height: var(--nb-foto-madrina-tam);
+  border-radius: 50%;
+  border: 4px solid var(--nb-color-blanco);
+  box-shadow: 0 4px 10px var(--nb-color-sombra-suave);
+  margin: 20px auto;
+  object-fit: cover;
+}
+
+/* MARK: Cuenta Regresiva (Scoped) */
+.nuvoleblu-theme .cuenta {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--nb-color-cuenta-fondo);
+  border: 1px solid var(--nb-color-primario);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 auto 24px;
+  max-width: 440px;
+  box-shadow: 0 4px 12px var(--nb-color-sombra-suave);
+}
+
+.nuvoleblu-theme .cuenta .segmento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  min-width: 65px;
+}
+
+.nuvoleblu-theme .cuenta .numero {
+  font-family: var(--nb-fuente-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--nb-color-primario);
+}
+
+.nuvoleblu-theme .cuenta .unidad {
+  font-family: var(--nb-fuente-cuerpo);
+  font-size: 0.8rem;
+  color: var(--nb-color-cuenta-texto);
+}
+
+/* MARK: Ubicación (Scoped) */
+.nuvoleblu-theme .ubicacionBD {
+  display: block;
+  max-width: 400px;
+  margin: 0 auto;
+  text-decoration: none;
+  color: var(--nb-color-secundario);
+}
+
+.nuvoleblu-theme .ubicacionBD .fotoBD {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--nb-color-sombra-suave);
+  margin-bottom: 12px;
+}
+
+.nuvoleblu-theme .ubicacionBD .lugarBD {
+  font-family: var(--nb-fuente-titulo);
+  font-size: 1.4rem;
+  color: var(--nb-color-primario);
+  margin: 8px 0 4px;
+}
+
+.nuvoleblu-theme .ubicacionBD .direccionBD,
+.nuvoleblu-theme .ubicacionBD .horaBD {
+  display: block;
+  font-family: var(--nb-fuente-cuerpo);
+  font-size: 1rem;
+  color: var(--nb-color-cuenta-texto);
+  margin-top: 4px;
+}
+
+/* MARK: Álbum Carousel (Scoped overrides) */
+.nuvoleblu-theme .carousel-box {
+  border-color: var(--nb-color-primario);
+}
+
+.nuvoleblu-theme .carousel-slide {
+  background-color: var(--nb-color-album-slide);
+}
+
+.nuvoleblu-theme .controls button {
+  border-color: var(--nb-color-primario);
+  color: var(--nb-color-primario);
+}
+
+.nuvoleblu-theme .controls button:hover {
+  background-color: var(--nb-color-primario);
+  color: var(--nb-color-blanco);
+}
+
+/* MARK: Boleto Digital (Scoped) */
+.nuvoleblu-theme .nb-boleto-card {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: var(--nb-color-cuenta-fondo);
+  border: 1px solid var(--nb-color-primario);
+  box-shadow: 0 6px 18px var(--nb-color-sombra-suave);
+  font-family: var(--nb-fuente-cuerpo);
+}
+
+.nuvoleblu-theme .nb-boleto-info h3 {
+  font-family: var(--nb-fuente-titulo);
+  color: var(--nb-color-primario);
+  margin: 0 0 8px;
+}
+
+.nuvoleblu-theme .nb-mesa-numero {
+  font-family: var(--nb-fuente-titulo);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--nb-color-secundario);
+  margin-bottom: 10px;
+}
+
+.nuvoleblu-theme .nb-boleto-invitado {
+  font-weight: 600;
+  color: var(--nb-color-secundario);
+  margin: 4px 0;
+}
+
+.nuvoleblu-theme .nb-qr-contenedor {
+  margin: 16px 0 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.nuvoleblu-theme .nb-qr-nota {
+  display: block;
+  color: var(--nb-color-primario);
+  font-size: 0.85rem;
+}
+
+/* MARK: Control de Audio (Scoped) */
+.nuvoleblu-theme #toggleButton {
+  position: fixed;
+  left: var(--nb-bocina-margen);
+  bottom: var(--nb-bocina-margen);
+  width: var(--nb-bocina-tam);
+  height: var(--nb-bocina-tam);
+  border: 1px solid var(--nb-color-primario);
+  background: var(--nb-color-bocina-fondo);
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  z-index: 50;
+}
+
+.nuvoleblu-theme #toggleButton img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* MARK: Animaciones Scroll */
+.nuvoleblu-theme .show-p-x,
+.nuvoleblu-theme .show-n-x,
+.nuvoleblu-theme .show-p-y {
+  transition: all 1s ease-out;
+}

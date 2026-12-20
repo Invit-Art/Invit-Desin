@@ -1,0 +1,115 @@
+/* Salon.css */
+.salon-container {
+  background: #0d0d0d;
+  color: #fff;
+  min-height: 100vh;
+  padding: 3rem;
+}
+
+.salon-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.salon-header h1 {
+  background: linear-gradient(135deg, #ffd700, #daa520);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 6rem;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.1);
+  padding: 2.5rem;
+  border-radius: 28px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.stat-card h3 {
+  color: #daa520;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stat-value {
+  font-size: 3.5rem;
+  font-weight: 900;
+  display: block;
+}
+
+.stat-sub {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.floor-plan {
+  margin-top: 6rem;
+}
+
+.floor-plan h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2rem;
+  color: #ffd700;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 3rem;
+}
+
+.mesa-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 2rem;
+  border-radius: 24px;
+}
+
+.mesa-circle {
+  width: 120px;
+  height: 120px;
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 2rem;
+  font-weight: bold;
+}
+
+.cuadrada .mesa-circle {
+  border-radius: 12px;
+}
+
+.mesa-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.mesa-details li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
